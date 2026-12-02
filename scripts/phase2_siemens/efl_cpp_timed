@@ -1,0 +1,6 @@
+#!/bin/sh
+# Measurement wrapper: records wall time and peak RSS of each efl_cpp call to $W/logs/cpp_time.tsv.
+R="$(cd "$(dirname "$0")/../.." && pwd)"
+W="${W:-$R/work/siemens}"
+mkdir -p "$W/logs"
+exec /usr/bin/time -a -o "$W/logs/cpp_time.tsv" -f "%e	%M	%x	%C" "$R/efl/efl/cpp/build/release/efl_cpp" "$@"
