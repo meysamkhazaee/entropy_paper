@@ -1,0 +1,15 @@
+[submodule "efl"]
+	path = efl
+	url = git@github.com:meysamkhazaee/efl.git
+[submodule "benchmarks_datasets/siemens_instrumenter"]
+	path = benchmarks_datasets/siemens_instrumenter
+	url = git@github.com:meysamkhazaee/siemens_instrumenter.git
+[submodule "benchmarks_datasets/defects4j_instrumenter"]
+	path = benchmarks_datasets/defects4j_instrumenter
+	url = git@github.com:meysamkhazaee/defects4j_instrumenter.git
+[submodule "benchmarks_datasets/bugsinpy_instrumenter"]
+	path = benchmarks_datasets/bugsinpy_instrumenter
+	url = git@github.com:meysamkhazaee/bugsinpy_instrumenter.git
+[submodule "benchmarks_datasets/growingbugs_instrumenter"]
+	path = benchmarks_datasets/growingbugs_instrumenter
+	url = git@github.com:meysamkhazaee/growingbugs_instrumenter.git

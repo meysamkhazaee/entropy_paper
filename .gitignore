@@ -1,0 +1,41 @@
+# Thesis/source documents (large binaries, kept out of git)
+docs/
+
+# Work / scratch / output dirs
+work/
+**/work/
+output/
+**/output/
+
+# Python
+.venv/
+**/.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+
+# Build dirs
+build/
+**/build/
+dist/
+cmake-build-*/
+
+# Archives
+*.zip
+*.tar.gz
+*.tgz
+
+# graphify output (kept out of git)
+graphify-out/
+
+# OS / editor junk
+.DS_Store
+Thumbs.db
+*~
+*.swp
+*.swo
+.idea/
+.vscode/
+*.code-workspace
