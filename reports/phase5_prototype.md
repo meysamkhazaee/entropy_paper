@@ -2,7 +2,87 @@
 
 Date: 2026-12-02. Code: `experiments/phase5/` (entry `run_all.sh`, see its README). Figures and CSVs: `experiments/phase5/results/{ceiling,lmce,thesis_metric}/`. Intermediates (55 MB): `work/phase5/`.
 Nothing under `efl/`, `benchmarks_datasets/`, `docs/` or `work/siemens/` was modified, and nothing was committed.
+
+**Sections 0-3 below describe the original run on the pre-fix dataset. The section "Update: re-run after the fault-mapping fix" just below gives the numbers on the regenerated dataset, which supersede them.**
 Compute: Python 3.12 + numpy/scipy/pandas, venv `work/phase5/.venv`, 8-10 worker processes with BLAS pinned to 1 thread each.
+
+## Update: re-run after the fault-mapping fix (2026-12-02)
+
+The unreachable-`IfMerge` oracle bug (section 0, "Data finding") is fixed in `siemens_instrumenter` v1.3.0 (`8bb218e`); see `reports/phase2_siemens.md` §10. Fault predicates are now mapped structurally from the changed statement:
+
+- a changed condition maps to its branch predicates plus the predicate under which it is evaluated;
+- a merge marker is never chosen over a statement-level predicate;
+- `#define`/global changes map to their use sites;
+- comment-only hunks are ignored.
+
+68/132 versions got new fault predicates, and 25 changed `cc` labels. The pipeline was re-run unchanged with `JOBS=10 ./run_all.sh`, using the same LOPO protocol and exclusions, on the regenerated `work/siemens/01-instrumentation` and EFL outputs. The old intermediates are kept in `work/phase5/pre-fix/`, and `results/` was overwritten.
+
+Population changes:
+
+- The 5 never-executed versions now have executed fault predicates, so the **predicate-level FL population is 127, not 122**.
+- The CC population is still 127.
+- Fault predicate sets are larger (2.08 vs 1.31 predicates per version), so raw SBFL ranks are better than before.
+- The phase-5 venv (`work/phase5/.venv`) was used, because the efl venv has no numpy/scipy/pandas.
+
+### Before / after
+
+| Quantity | before | after |
+|---|---|---|
+| FL population (predicate level) | 122 | 127 |
+| raw Ochiai MFR / Top-5 (predicate level) | 13.74 / 0.443 | 9.17 / 0.512 |
+| raw DStar2 MFR | 13.61 | 9.07 |
+| **Ceiling, relabel, Bonferroni-significant: min precision (random FPs)** | p ≥ 0.8 at every recall | **p ≥ 0.9** (0.8 only at r = 0.1) |
+| Ceiling, relabel, min precision (similar FPs) | p ≥ 0.9 | **p = 1.0** (0.9 only at r = 0.1) |
+| Ceiling, hard, min precision at r = 1.0 (random / similar) | 0.6 / 0.7 | 0.7 / 0.8 |
+| Ceiling, Ochiai MFR at relabel p=1, r=0.1 / hard p=1, r=1 | 3.70 / 8.47 | 3.13 / 5.10 (raw 9.17) |
+| OLS slope of gain on precision / recall (relabel, random) | 2.06 / 0.01 | 3.47 / 0.005 |
+| **LM-CE LOPO CC (127 versions): P / R / F1 micro [F1 macro]** | 0.508 / 0.743 / **0.604** [0.642] | 0.607 / 0.788 / **0.686** [0.698] |
+| LM-CE global best CC (optimistic), `add, N=2, tmean, fo=1, otsu` | F1 0.624 [0.668] | F1 0.698 [0.722] |
+| enhanced EFL N=1 CC: P / R / F1 micro [macro] | 0.655 / 0.655 / 0.655 [0.640] | 0.771 / 0.665 / 0.714 [0.690] |
+| LM-CE vs enhanced N=1, per-version F1 (two-sided Wilcoxon) | p = 0.051 (n.s.) | p = 0.34 (n.s., mean ΔF1 +0.009) |
+| LM-CE vs enhanced N=3 / N=5 | p = 0.11 / 0.024 | p = 0.047 / 0.011 (LM-CE better) |
+| best macro AUC of s(t) | 0.72 | 0.73 (wb, pooled, N=5) |
+| **FL: LM-CE LOPO (FL-selected) Ochiai MFR vs raw** | 13.77 vs 13.74 (+0.03, n.s.) | **10.09 vs 9.17 (+0.93, n.s., two-sided p = 0.09; 23 better / 26 worse)** |
+| FL: LM-CE LOPO (FL-selected) DStar2 MFR vs raw | 13.83 vs 13.61 (n.s.) | **13.70 vs 9.07: significantly worse** (two-sided p = 1e-4) |
+| FL: LM-CE LOPO vs enhanced N=1 hard cleansing (Ochiai) | −1.96 ranks, p = 5e-4, δ = 0.13 | −2.32 ranks, p = 0.001, δ = 0.13 |
+| FL: LM-CE LOPO vs enhanced N=1 hard cleansing (DStar2) | −1.70, p = 0.001 | +1.74, n.s. |
+| FL: enhanced N=1 hard cleansing vs raw (Ochiai) | +1.99 (worse) | +3.25 (worse, two-sided p = 2e-4) |
+| FL: LM-CE global best (optimistic), Ochiai | 12.57 (−1.18, n.s.) | 8.35 (−0.82, n.s., p = 0.09) |
+| Top-q relabel (LOPO) Ochiai / best top-q micro precision | 14.81 (worse) / 0.68 | 8.95 (−0.22, n.s.) / 0.77 (wb, N=5, pooled, q=0.5 %; still < 0.9) |
+| Top-q hard (LOPO) Ochiai | 13.54 (−0.20, p = 0.009) | 9.17 (−0.00, n.s.) |
+| Realised relabel ΔMFR, enhanced N=1 / N=3 (Ochiai) | +16.0 / +10.9 | +16.8 / +12.0 |
+| Thesis metric `ranked_best`, legacy N=3 (thesis: 0.947) | 118/130 = 0.91 | **128/130 = 0.985** |
+| Thesis metric, fault executed by a failing test (upper bound) | 119/130 | 128/130 |
+| Legacy N=3 Top-5 / Top-10 over any target | 0.45 / 0.61 | 0.55 / 0.71 |
+
+LOPO choices after the fix:
+
+- **CC objective:** again the same family in all 7 folds, **N=2, tmean, fail-observed, Otsu, no purification**. Smoothing is `add` in 4 folds and `kn` in 3.
+- **FL objective, Ochiai:** WB with the logistic soft weight w=1 in every fold, but N, variant and decision vary by fold.
+- **FL objective, DStar2:** the selected treatment is unstable across folds (hard cleansing for held-out schedule, `soft_gmm` for schedule2). That drives its significant degradation.
+
+Held-out micro F1, LM-CE vs enhanced N=1:
+
+| program | LM-CE | enhanced N=1 |
+|---|---|---|
+| printtokens | 0.45 | 0.48 |
+| printtokens2 | 0.57 | 0.76 |
+| replace | 0.61 | 0.62 |
+| schedule | 0.77 | 0.82 |
+| schedule2 | **0.92** | 0.76 |
+| tcas | 0.78 | 0.79 |
+| totinfo | 0.79 | 0.78 |
+
+**What changes in the conclusions:**
+
+1. **Ceiling.** The precision bar is *higher* than first reported. Relabelling needs per-set precision ≥ 0.9 with random FPs and essentially 1.0 with similar FPs to be Bonferroni-significant, and hard cleansing needs r = 1.0 with p ≥ 0.7-0.8. Precision still dominates recall (relabel slope_p 3.47 vs slope_r 0.005). The raw baseline is stronger now (MFR 9.17), so the attainable headroom is smaller in absolute ranks: relabel at p = 1 reaches 2.8-3.1.
+2. **LM-CE as a CC detector improves** to micro F1 0.686 / macro 0.698 under LOPO. It is on par with enhanced EFL N=1 (n.s.) and significantly better than enhanced N=3-5 and legacy. Both detectors gain from the corrected labels. The schedule/schedule2 versions with the broken oracle were exactly the ones where every predicted CC test counted as a false positive.
+3. **LM-CE for FL is still not a win.**
+   - Ochiai with the LOPO-selected soft weighting is n.s. vs raw (+0.93 ranks).
+   - DStar2 with fold-unstable treatment choice is significantly worse.
+   - It is still significantly better than enhanced EFL's own hard cleansing for Ochiai (−2.3 ranks).
+   - No CC treatment from any detector significantly improves raw Ochiai or DStar2.
+4. The **thesis "detected" figure** is now reproduced almost exactly by the near-trivial definition: 0.985 vs 0.947. The schedule/schedule2 shortfall in Part 3 was the oracle bug. This reinforces the point that it measures "fault executed and present in EFL's output", not localisation.
 
 ## 0. Setup and populations
 
@@ -18,7 +98,7 @@ Compute: Python 3.12 + numpy/scipy/pandas, venv `work/phase5/.venv`, 8-10 worker
 
   Raw Ochiai gives MFR 13.74 and Top-5 0.443; raw DStar2 gives MFR 13.61.
 - **Statistics:** Wilcoxon signed-rank, paired per version, one-sided "treatment better" unless stated. Cliff's δ > 0 means the treatment ranks better.
-- **Data finding (please forward to the instrumenter owner):** in 5 versions the `summary.json` fault predicate is **never executed by any test**, although tests fail. These are schedule v1, v4, v6 and schedule2 v2, v3. In all five the fault predicate is an `IfMerge` block a few lines *above* the changed line, e.g. schedule v1 maps changed line 105 (`for (...)`) to P11 `IfMerge` at line 103. So the fallback "resolve basic-block fault predicate from summary.json" picks an unreachable merge block. As a result these versions have `cc = 0` for every test, which is probably wrong. I excluded them only from predicate-level FL, where their rank is undefined; their CC labels are used as given.
+- **Data finding (fixed in siemens_instrumenter v1.3.0, see the Update section):** in 5 versions the `summary.json` fault predicate is **never executed by any test**, although tests fail. These are schedule v1, v4, v6 and schedule2 v2, v3. In all five the fault predicate is an `IfMerge` block a few lines *above* the changed line, e.g. schedule v1 maps changed line 105 (`for (...)`) to P11 `IfMerge` at line 103. So the fallback "resolve basic-block fault predicate from summary.json" picks an unreachable merge block. As a result these versions have `cc = 0` for every test, which is probably wrong. I excluded them only from predicate-level FL, where their rank is undefined; their CC labels are used as given.
 
 ## PART 1: ceiling / noise study (`ceiling.py`)
 
@@ -288,4 +368,4 @@ So the thesis number is reproducible only as **"fault executed and present in EF
   - Report the ceiling grid, especially the precision-dominance and recall-cliff results, as the motivation.
   - Be explicit that predicted-CC cleansing does not significantly beat raw SBFL on Siemens for any detector tested.
   - Replace the thesis "detected fault" column by Top-k / EXAM, or describe it explicitly as "fault executed and present in n-gram output".
-- **Before the line-level re-run:** fix the instrumenter's unreachable-`IfMerge` fault-predicate fallback (5 versions), because it also corrupts the `cc` ground truth there.
+- **Before the line-level re-run:** fix the instrumenter's unreachable-`IfMerge` fault-predicate fallback (5 versions), because it also corrupts the `cc` ground truth there. *Done (siemens_instrumenter `8bb218e`, efl `1cc2216`); see the Update section.*

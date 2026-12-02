@@ -391,3 +391,165 @@ The full tables are in `work/siemens/logs/paper_aggregate_mar_{enhanced_ngram-1,
 **Disk.** First a dry run: a pruned copy of `02-efl-enhanced` N=1 (only the 3 JSON files per dataset) was evaluated with `--evaluation-cache refresh`, and every metric matched `03-eval-enhanced/ngram-1`. Then the real prune ran: `02-efl-basic` 15.1 GB → 0.94 GB and `02-efl-enhanced` 12.8 GB → 1.16 GB, all 1350 dataset dirs kept. `work/siemens/scratch_zip` and the follow-up scratch roots were deleted. `work/siemens` went from 29.6 GB to 3.0 GB. The "Output size" column of the runtime table above shows the pre-prune sizes.
 
 **Scripts.** The table scripts and driver scripts are now in `scripts/phase2_siemens/` (`collect_results.py`, `dataset_stats.py`, `parity_diff.py`, `run_tests.sh`, `run_analysis.sh`, `run_python_parity.sh`, `run_evaluation.sh`, `efl_cpp_timed`). Their paths derive from the repo root, and `W` (default `<repo>/work/siemens`) and `CPP_BINARY` can be overridden. The replace wrapper is no longer used.
+
+
+## 10. Fault-mapping fix and re-run (2026-12-02)
+
+Phase 5 found five versions (schedule v1/v4/v6, schedule2 v2/v3) whose fault predicate was never executed by any test, so their `cc` labels were all 0 and the FL ground truth pointed at dead code. I audited all 132 versions, fixed the mapping in `siemens_instrumenter` (v1.3.0), made the efl evaluator use the dataset mapping, and re-ran Stage 1, both C++ EFL algorithms at N=1..5 and the strict evaluation.
+
+### 10.1 Root cause
+
+`run_test_scenarios.get_project_fault_markers` took, for each diff hunk, every marker whose *insertion line* was a changed line. If there was none, `_map_line_to_point` took the nearest marker on a **preceding line in file order**. Markers sit where the instrumenter inserts them, not on the statement they guard. For example, a `for` header has its Body/Exit markers on the next line. So the fallback fired for every changed loop or if condition without a marker on that line. It then picked whatever came before:
+
+- **Dead merge markers.** An unbraced `if (c) return x;` gets an `IfMerge` marker. `instrument_source` emits that marker *inside* the braces it generates around the then-statement, after the `return`, so it never runs. schedule v1 mapped line 105 (`for (i=1; f_list->first && (i<n); i++)`) to P11, the `IfMerge` of `if (!f_list) return NULL;` on line 103.
+- **Merge markers that sit on the changed line next to statement-level ones** (for example `IfElse` + `IfMerge` on one line).
+- **The wrong branch.** A changed `else if` condition mapped to the `IfThen` of the previous branch (replace v9/v10/v11/v32).
+- **`P1` or a marker in another function** for changes outside any function. These were `#define` constants, global array sizes, and comment-only hunks such as the "Last-Edit" header comment in tcas v9/v12/v39/v40/v41.
+
+The efl evaluator then derived its own oracle again: every source_map predicate on a changed line, merges included, with summary.json only as a fallback for lines that had no predicate.
+
+### 10.2 Fix (source + diff only, no test outcomes)
+
+Changed lines are mapped by structure. Points now carry metadata (owning statement, header lines, region, scope, function), and the instrumented output is byte-identical (verified on all 139 targets). The rules, recorded per change and per version as `fault_mapping` in `summary.json`, `metadata.json` and `source_changes.json`, are:
+
+- **`enclosing_statement`:** the changed line is in an if, loop or switch condition. It maps to that statement's branch predicates (Then/Else, loop Body/Exit, Case) plus the predicate under which the condition is evaluated. That predicate is the statement's own IfBlock/LoopHeader if it has one, otherwise the live dominator of the statement. This keeps the false or zero-iteration outcome; without it, totinfo v15 would have had no executed fault predicate. A changed function signature (including K&R parameter declarations) maps to the function entry.
+- **`exact_line`:** non-merge markers on the changed line.
+- **`definition_use`:** a changed `#define` or global declaration maps to its use sites, followed transitively.
+- **`nearest_fallback`:** the live dominating marker in the same function. This is the innermost region entry or preceding anchor whose block contains the line. Merge/exit markers emitted inside generated braces count only for that body. Deletions and commented-out ("MISSING CODE") lines use the dominator of the gap.
+- **`unmapped`.**
+
+Comment-only hunks are `cosmetic` and ignored. Header-file changes stay `header` with no predicate. The executed check is used only in the audit (`audit_fault_mapping.py`).
+
+The efl evaluator (`ground_truth.py`) now uses `summary.json` `fault_predicate_ids` as the oracle when the dataset declares `fault_mapping`. Fault locations are those predicates' lines; `unmapped` and header changes give `partial`. Older datasets keep the old derivation.
+
+Commits: siemens_instrumenter `8bb218e` (with `tests/test_fault_mapping.py`, 11 tests), efl `1cc2216` (2 tests). `./scripts/test_all.sh` passes.
+
+### 10.3 Audit (`reports/data/siemens_fault_mapping_audit_{prefix,after}.csv`)
+
+| Category (stored fault predicates) | before fix | after fix |
+|---|---|---|
+| ok (statement-level, executed by a failing test) | 110 | 128 |
+| never executed by any test | 5 (schedule v1/v4/v6, schedule2 v2/v3) | **0** |
+| merge marker selected although a statement-level predicate exists | 7 | 0 |
+| off the changed statement (wrong block / previous branch) | 6 | 0 |
+| not executed by a failing test | 2 | 2 (replace v32, schedule2 v9: zero failing tests) |
+| header-only change, no predicate | 2 (printtokens v4/v6) | 2 |
+
+Why the stored mapping differed from the fixed one (68 of 132 versions changed):
+
+| Reason | Versions |
+|---|---|
+| condition change lacked branch or condition-evaluation predicates | 30 |
+| global (`#define` or global array) or comment-only change mapped to P1 or similar | 15 |
+| merge marker selected | 10 |
+| wrong block or branch | 8 |
+| stored predicate never executed | 5 |
+| unchanged | 64 |
+
+Rule used after the fix: exact_line 39, enclosing_statement 42, definition_use 10, nearest_fallback 39, header 2.
+
+**Effect on the regenerated data** (`reports/data/siemens_regenerated_vs_prefix.csv`). The source map was identical in 132/132 versions. `fault_predicate_ids` changed in 68 versions, and the `cc` column changed in 25. Total CC among passing tests went from 161,246 to 188,027. Versions whose CC labels changed:
+
+| Version | Reason | Old → new fault predicates | Rule | CC old → new |
+|---|---|---|---|---|
+| schedule v1, v6 | never executed | P11@103 IfMerge → P9@102 FunctionEntry, P12/P13@106 For Body/Exit | enclosing_statement | 0 → 1824 |
+| schedule v4 | never executed | P35@202 IfMerge → P33@201 FunctionEntry, P36@208 IfThen | enclosing_statement | 0 → 1521 |
+| schedule2 v2 / v3 | never executed | P83@292 / P81@291 IfMerge → P79@291 FunctionEntry | nearest_fallback (commented-out code) | 0 → 2636 / 2633 |
+| schedule2 v1 | merge in another function | P34@125 IfMerge → P35@136 FunctionEntry | nearest_fallback | 90 → 1802 |
+| schedule2 v7 | dead merge | P82+P83@292 → P79@291, P82@292 | enclosing_statement | 173 → 2636 |
+| schedule2 v8 | merge in another function | P73@262 SwitchExit → P74@277 FunctionEntry | nearest_fallback | 2533 → 2613 |
+| schedule v7 | dead merges (inserted `if(ratio == 1.0) n--;`) | P37/38@210, P42/43@233 → P36, P37, P41, P42 | enclosing_statement | 11 → 1804 |
+| printtokens2 v4 / v8 | merge selected | + dominator, − IfMerge | enclosing_statement | 1099 → 3722 / 2685 → 3284 |
+| replace v9, v10, v11, v32 | previous branch (`else if` changed) | P18@114 IfThen → P15 WhileBody, P19 IfThen, P22 IfElse | enclosing_statement | 96 → ~2856 |
+| replace v23 | wrong branch | P7@72 → P6, P8, P9 | enclosing_statement | 4809 → 5185 |
+| replace v2 | commented-out if | P14@105 FunctionEntry → P15@111 WhileStmtBody | nearest_fallback | 2853 → 2825 |
+| replace v12 | `#define MAXPAT` | P1@45 → 12 use-site predicates | definition_use | 4365 → 5211 |
+| totinfo v16 | wrong block | P16@91 ForStmtExit → P12, P17, P18 | enclosing_statement | 789 → 805 |
+| totinfo v21 | `#define MAXTBL` | P1 MainEntry → 20 use-site predicates | definition_use | 937 → 934 |
+| tcas v9, v39, v40, v41 | comment-only hunk added P1 | P1 dropped | exact_line | 1571/1574/1455/1555 → 879/404/763/385 |
+| tcas v36 | `#define DOWNWARD_RA` | P1@50 → P18@136 IfThen (its only use) | definition_use | 1455 → **0** |
+
+**Nondeterminism (not caused by the fix).** In 4 versions the regenerated traces differ from the Phase 2 ones although the instrumented sources and binaries are identical:
+
+- printtokens2 v10: 21 tests, same statuses, different paths;
+- replace v13: 7 tests, same statuses, different paths;
+- replace v15: 1 test, same status, different path;
+- replace v23: 36 tests differ, and **26 change status F↔T**.
+
+These faulty versions behave nondeterministically (probably undefined behaviour), so reruns are not bit-reproducible for them.
+
+### 10.4 Re-run
+
+Stage 1 (`scripts/phase2_siemens/rerun_fault_mapping_fix.sh`) took 4.5 s to instrument (139/139) and 313 s to run the tests (-j 12), with 0 failures. The C++ analysis used jobs 6 × threads 2 and summary-only output: legacy took 46-271 s and enhanced 4-9 s; 130 datasets were analysed fresh in every run, all with exit code 0.
+
+Evaluation was strict: all 10 runs had `records=130, missing=0`. The population is unchanged: **127 exact**, plus printtokens v4/v6 `unavailable` and totinfo v2 `partial`; replace v32 and schedule2 v9 are skipped (no failing test). EFL predictions are essentially unchanged; the differences are only in the 4 nondeterministic versions.
+
+**Caveat when comparing with §5:** the ground truth itself changed. Mean fault lines per version went from 1.22 to 2.04 (more lines in 50 versions, fewer in 5). Branch and condition lines now count as faulty locations, which makes first-rank metrics easier for **every** ranker, raw SBFL included. Compare methods within one table, not across the before/after tables.
+
+#### Main EFL results after the fix (same columns as §5)
+
+| Algorithm | N | Versions | Top-1 | Top-3 | Top-5 | Top-10 | MRR | EXAM | MFR (paper) | Top-1 (paper) | Top-5 (paper) | CC P | CC R | CC F1 [macro F1] | Pred. CC total |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| basic | 1 | 127 | 0.055 | 0.165 | 0.197 | 0.346 | 0.166 | 0.447 | 20.09 | 0.055 | 0.205 | 0.652 | 0.116 | 0.197 [0.171] | 32451 |
+| basic | 2 | 127 | 0.024 | 0.126 | 0.236 | 0.394 | 0.151 | 0.411 | 15.50 | 0.063 | 0.228 | 0.698 | 0.092 | 0.163 [0.147] | 24026 |
+| basic | 3 | 127 | 0.024 | 0.220 | 0.299 | 0.378 | 0.162 | 0.403 | 16.82 | 0.118 | 0.307 | 0.743 | 0.085 | 0.153 [0.139] | 20820 |
+| basic | 4 | 127 | 0.024 | 0.126 | 0.268 | 0.394 | 0.149 | 0.428 | 17.09 | 0.102 | 0.276 | 0.772 | 0.081 | 0.147 [0.133] | 19089 |
+| basic | 5 | 127 | 0.024 | 0.102 | 0.260 | 0.386 | 0.145 | 0.413 | 17.65 | 0.102 | 0.276 | 0.789 | 0.079 | 0.144 [0.131] | 18207 |
+| enhanced | 1 | 127 | 0.118 | 0.346 | 0.496 | 0.669 | 0.297 | 0.308 | 10.26 | 0.260 | 0.535 | 0.771 | 0.665 | 0.714 [0.662] | 156837 |
+| enhanced | 2 | 127 | 0.142 | 0.378 | 0.504 | 0.661 | 0.337 | 0.294 | 10.36 | 0.252 | 0.512 | 0.783 | 0.581 | 0.667 [0.626] | 135131 |
+| enhanced | 3 | 127 | 0.157 | 0.354 | 0.472 | 0.630 | 0.331 | 0.296 | 9.65 | 0.244 | 0.496 | 0.799 | 0.548 | 0.650 [0.593] | 124890 |
+| enhanced | 4 | 127 | 0.142 | 0.362 | 0.480 | 0.598 | 0.325 | 0.308 | 10.33 | 0.228 | 0.488 | 0.817 | 0.531 | 0.643 [0.581] | 118266 |
+| enhanced | 5 | 127 | 0.134 | 0.354 | 0.465 | 0.606 | 0.316 | 0.313 | 10.69 | 0.236 | 0.472 | 0.831 | 0.516 | 0.637 [0.572] | 112954 |
+
+#### SBFL baselines after the fix
+
+| Formula | raw MFR | raw EXAM | raw Top-1 | raw Top-5 | oracle-cleansed MFR | oracle-cleansed Top-1 | oracle-cleansed Top-5 | oracle-relabelled MFR | oracle-relabelled Top-5 |
+|---|---|---|---|---|---|---|---|---|---|
+| ochiai | 8.58 | 0.173 | 0.252 | 0.551 | 3.87 | 0.591 | 0.795 | 2.43 | 0.906 |
+| dstar2 | 8.49 | 0.171 | 0.260 | 0.551 | 3.87 | 0.591 | 0.795 | 2.43 | 0.906 |
+| tarantula | 11.21 | 0.204 | 0.220 | 0.520 | 6.67 | 0.472 | 0.748 | 7.29 | 0.724 |
+| barinel | 11.21 | 0.204 | 0.220 | 0.520 | 6.67 | 0.472 | 0.748 | 7.29 | 0.724 |
+| op2 | 9.46 | 0.162 | 0.283 | 0.583 | 6.74 | 0.551 | 0.740 | 5.57 | 0.843 |
+| jaccard | 10.69 | 0.198 | 0.236 | 0.535 | 3.87 | 0.591 | 0.795 | 2.43 | 0.906 |
+
+#### SBFL cleansed with EFL-predicted CC vs raw (after the fix)
+
+| Algorithm | N | ochiai | dstar2 | tarantula | barinel | op2 | jaccard |
+|---|---|---|---|---|---|---|---|
+| raw | - | 8.58 (0.55) | 8.49 (0.55) | 11.21 (0.52) | 11.21 (0.52) | 9.46 (0.58) | 10.69 (0.54) |
+| basic | 1 | 8.80 (0.54) n.s. | 8.78 (0.54) n.s. | 11.53 (0.51) n.s. | 11.53 (0.51) n.s. | 9.46 (0.58) n.s. | 10.87 (0.53) n.s. |
+| basic | 2 | 8.80 (0.55) n.s. | 8.76 (0.54) n.s. | 11.47 (0.50) n.s. | 11.47 (0.50) n.s. | 9.46 (0.58) n.s. | 10.88 (0.53) n.s. |
+| basic | 3 | 8.68 (0.55) n.s. | 8.61 (0.54) n.s. | 11.44 (0.50) n.s. | 11.44 (0.50) n.s. | 9.46 (0.58) n.s. | 10.91 (0.53) n.s. |
+| basic | 4 | 8.68 (0.55) n.s. | 8.61 (0.55) n.s. | 11.35 (0.50) n.s. | 11.35 (0.50) n.s. | 9.46 (0.58) n.s. | 10.74 (0.53) n.s. |
+| basic | 5 | 8.69 (0.55) n.s. | 8.63 (0.54) n.s. | 11.35 (0.50) n.s. | 11.35 (0.50) n.s. | 9.46 (0.58) n.s. | 10.79 (0.53) n.s. |
+| enhanced | 1 | 10.88 (0.54) n.s. | 10.44 (0.54) n.s. | 13.88 (0.48) n.s. | 13.88 (0.48) n.s. | 10.69 (0.54) n.s. | 11.03 (0.54) n.s. |
+| enhanced | 2 | 10.22 (0.59) n.s. | 9.84 (0.58) n.s. | 12.40 (0.53) n.s. | 12.40 (0.53) n.s. | 10.24 (0.57) n.s. | 10.52 (0.58) n.s. |
+| enhanced | 3 | 10.24 (0.56) n.s. | 9.85 (0.56) n.s. | 12.16 (0.53) n.s. | 12.16 (0.53) n.s. | 10.33 (0.56) n.s. | 10.73 (0.56) n.s. |
+| enhanced | 4 | 9.98 (0.55) n.s. | 9.68 (0.55) n.s. | 11.82 (0.52) n.s. | 11.82 (0.52) n.s. | 10.21 (0.57) n.s. | 10.44 (0.55) n.s. |
+
+Relabelling with predicted CC is still significantly **worse** than raw for enhanced at every N (Ochiai MFR 18.0-24.3 vs 8.58). Direct EFL vs raw SBFL: basic is significantly worse at every N; enhanced is n.s. against every formula (MFR 9.65-10.69).
+
+#### Before / after (127 exact-oracle versions)
+
+| Metric | before | after |
+|---|---|---|
+| enhanced N=1: Top-1 / Top-5 / MFR / CC F1 micro [macro] | 0.071 / 0.441 / 13.18 / 0.655 [0.595] | 0.118 / 0.496 / 10.26 / **0.714 [0.662]** |
+| enhanced N=2: Top-1 / Top-5 / MFR / CC F1 micro [macro] | 0.079 / 0.449 / 13.68 / 0.597 [0.549] | 0.142 / 0.504 / 10.36 / 0.667 [0.626] |
+| enhanced N=1: CC P / R | 0.655 / 0.655 | 0.771 / 0.665 |
+| legacy N=3: Top-1 / Top-5 / MFR / CC F1 micro [macro] | 0.016 / 0.268 / 21.47 / 0.158 [0.132] | 0.024 / 0.299 / 16.82 / 0.153 [0.139] |
+| Ochiai raw: MFR / Top-1 / Top-5 | 13.52 / 0.150 / 0.465 | 8.58 / 0.252 / 0.551 |
+| Ochiai oracle-CC cleansed: MFR / Top-1 / Top-5 | 7.30 / 0.614 / 0.803 | 3.87 / 0.591 / 0.795 |
+| Ochiai oracle-CC relabelled: MFR | 4.13 | 2.43 |
+| Ochiai predicted-CC cleansed (enhanced N=1 / legacy N=3): MFR | 14.92 / 13.61 | 10.88 / 8.68 |
+| MAR: EFL enhanced N=1 / Ochiai raw / Ochiai oracle-cleansed | 14.98 / 15.54 / 8.93 | 14.56 / 14.68 / 8.62 |
+
+**Reading.** The conclusions of §5 hold:
+
+- Enhanced EFL is level with raw Ochiai/DStar2 as a direct ranker (n.s.).
+- Basic EFL is significantly worse.
+- Predicted-CC cleansing gives no significant gain; relabelling is harmful.
+- The oracle ceiling is still large: cleansing halves Ochiai MFR, relabelling cuts it by about 3.5×.
+
+The clearest effect of the fix is on **CC detection**. The fixed CC ground truth agrees much better with enhanced EFL: precision rises from 0.655 to 0.771 at N=1, micro F1 from 0.655 to 0.714. The per-program gain is concentrated where the oracle was broken: schedule CC F1 0.588 → 0.824 and schedule2 0.504 → 0.761. The rest of the improvement in FL numbers comes from the larger fault-location sets (see the caveat above).
+
+**Not fixed (needs a decision).** `instrument_source` emits `after-statement` markers (IfMerge, loop Exit, SwitchExit) *inside* the braces it generates for an unbraced body. The source comment says this is intended for loop exits. The effect: the IfMerge after `if (c) return x;` is dead code, and the `*Exit` of an unbraced loop fires once per iteration instead of on exit. The mapping now works around this, but the traces still carry these markers. Fixing the placement would change predicate semantics and traces for many versions and would require another full re-run.
