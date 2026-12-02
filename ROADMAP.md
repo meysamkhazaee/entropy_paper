@@ -23,13 +23,18 @@ summary tables.
 
 | # | Phase | Deliverables kept in git | Status |
 |---|---|---|---|
-| 0 | Setup: umbrella repo, ignore rules, code graph, baseline health check | `ROADMAP.md`, `.gitignore`, `reports/phase0_health.md` | in progress |
+| 0 | Setup: umbrella repo, ignore rules, code graph, baseline health check | `ROADMAP.md`, `.gitignore`, `reports/phase0_health.md` | done |
 | 1 | Literature review 2024–2026: CC detection, FL baselines, benchmarks, metrics; final RQs and venue | `paper/related_work_matrix.md`, `RESEARCH_QUESTIONS.md` | in progress |
-| 2 | Dataset generation: Siemens (full), Defects4J (staged), BugsInPy/GrowingBugs, extra benchmarks from Phase 1; dataset statistics | scripts, manifests, stats tables | pending |
+| 2 | Dataset generation: Siemens (full), Defects4J (staged), BugsInPy/GrowingBugs, extra benchmarks from Phase 1; dataset statistics | scripts, manifests, stats tables | Siemens done (`reports/phase2_siemens.md`, `scripts/phase2_siemens/`); Defects4J pending |
 | 3 | Baselines: re-implement CC-detection baselines on the same traces; reuse published code/results where available | `baselines/` + tests | pending |
 | 4 | Main experiments: datasets × N=1..5 × basic/enhanced × baselines; Wilcoxon + Cliff's δ | generated tables/figures + scripts | pending |
-| 5 | Method improvement: error analysis, adaptive clustering threshold, smoothing, EFL+SBFL fusion, multi-fault; one branch + ablation per idea; tuning on held-out split | ablation tables | pending |
+| 5 | Method improvement: error analysis, adaptive clustering threshold, smoothing, EFL+SBFL fusion, multi-fault; one branch + ablation per idea; tuning on held-out split | ablation tables | started early: CC-detection improvement on Siemens before Defects4J; Defects4J is the held-out test set |
 | 6 | Paper: LaTeX in venue template, threats to validity, reproducibility package | `paper/` | pending |
+
+## Status notes
+
+- Phase 5 was pulled ahead of Phases 3/4: CC-detection improvements are developed on Siemens only;
+  Defects4J results are produced afterwards and serve as the held-out test set (no tuning on it).
 
 ## Open decisions
 
