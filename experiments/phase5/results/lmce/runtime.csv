@@ -1,0 +1,10 @@
+,selected_config_s,selected_config_s,full_grid_per_version_s,full_grid_per_version_s
+,median,max,median,max
+prog,,,,
+printtokens,0.232,0.280,233.089,245.726
+printtokens2,0.341,0.447,243.975,255.818
+replace,0.241,0.620,300.947,414.877
+schedule,0.046,0.078,112.230,133.849
+schedule2,0.112,0.179,149.712,161.597
+tcas,0.001,0.002,0.891,1.445
+totinfo,0.040,0.072,32.067,38.125
