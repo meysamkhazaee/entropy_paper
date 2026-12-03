@@ -1,22 +1,22 @@
 held_out,objective,config,train_value
-printtokens,CC micro F1,"('add', 2, 'tmean', 1, 'otsu', 0)",0.7119354338041285
-printtokens,FL mean rank ochiai,"('wb', 1, 'tmax', 0, 'gmm', 0) / soft_sig_1.0",8.545081967213115
-printtokens,FL mean rank dstar2,"('wb', 1, 'tmax', 0, 'gmm', 0) / soft_sig_1.0",8.479508196721312
-printtokens2,CC micro F1,"('add', 2, 'tmean', 1, 'otsu', 0)",0.7155780468572785
-printtokens2,FL mean rank ochiai,"('wb', 4, 'tmax', 1, 'gmm', 1) / soft_sig_1.0",8.534188034188034
-printtokens2,FL mean rank dstar2,"('wb', 4, 'tmax', 1, 'gmm', 0) / soft_sig_1.0",8.457264957264957
-replace,CC micro F1,"('add', 2, 'tmean', 1, 'otsu', 0)",0.7533837376150472
-replace,FL mean rank ochiai,"('wb', 4, 'tmean', 1, 'gmm', 1) / soft_sig_1.0",7.875
-replace,FL mean rank dstar2,"('wb', 2, 'tmean', 1, 'otsu', 0) / soft_sig_1.0",7.71875
-schedule,CC micro F1,"('kn', 2, 'tmean', 1, 'otsu', 0)",0.689682044109199
-schedule,FL mean rank ochiai,"('wb', 1, 'tmax', 0, 'gmm', 0) / soft_sig_1.0",8.80084745762712
-schedule,FL mean rank dstar2,"('wb', 5, 'tmean', 0, 'gmm', 1) / hard",8.652542372881356
-schedule2,CC micro F1,"('add', 2, 'tmean', 1, 'otsu', 0)",0.6716823008428171
-schedule2,FL mean rank ochiai,"('wb', 2, 'tmean', 0, 'gmm', 1) / soft_sig_1.0",7.241525423728813
-schedule2,FL mean rank dstar2,"('wb', 5, 'tmean', 0, 'otsu', 1) / soft_gmm_1.0",7.1991525423728815
-tcas,CC micro F1,"('kn', 2, 'tmean', 1, 'otsu', 0)",0.6766414850476493
-tcas,FL mean rank ochiai,"('wb', 1, 'tmax', 0, 'gmm', 0) / soft_sig_1.0",8.372093023255815
-tcas,FL mean rank dstar2,"('wb', 1, 'tmax', 0, 'gmm', 0) / soft_sig_1.0",8.348837209302326
-totinfo,CC micro F1,"('kn', 2, 'tmean', 1, 'otsu', 0)",0.6884958528696249
-totinfo,FL mean rank ochiai,"('wb', 1, 'tmax', 0, 'gmm', 0) / soft_sig_1.0",8.438095238095238
-totinfo,FL mean rank dstar2,"('wb', 1, 'tmax', 0, 'gmm', 0) / soft_sig_1.0",8.371428571428572
+printtokens,CC micro F1,"('add', 2, 'tmax', 1, 'otsu', 0)",0.6922209146972687
+printtokens,FL mean rank ochiai,"('wb', 4, 'tmax', 1, 'gmm', 0) / soft_sig_1.0",8.004098360655737
+printtokens,FL mean rank dstar2,"('add', 1, 'tmax', 0, 'gmm', 0) / soft_sig_1.0",8.004098360655737
+printtokens2,CC micro F1,"('add', 2, 'tmax', 1, 'otsu', 0)",0.6935695072776179
+printtokens2,FL mean rank ochiai,"('add', 1, 'tmax', 0, 'gmm', 0) / soft_sig_1.0",8.2991452991453
+printtokens2,FL mean rank dstar2,"('add', 1, 'tmax', 0, 'gmm', 0) / soft_sig_1.0",8.286324786324787
+replace,CC micro F1,"('add', 2, 'tmean', 1, 'otsu', 0)",0.7546115062984571
+replace,FL mean rank ochiai,"('add', 3, 'tmean', 0, 'otsu', 0) / soft_sig_1.0",8.171875
+replace,FL mean rank dstar2,"('add', 5, 'tmax', 0, 'otsu', 0) / soft_sig_1.0",8.09375
+schedule,CC micro F1,"('wb', 5, 'tmax', 1, 'zero', 1)",0.6744855132052501
+schedule,FL mean rank ochiai,"('wb', 4, 'tmax', 1, 'gmm', 0) / soft_sig_1.0",7.927966101694915
+schedule,FL mean rank dstar2,"('wb', 2, 'tmean', 0, 'otsu', 0) / soft_sig_1.0",7.9576271186440675
+schedule2,CC micro F1,"('add', 1, 'tmax', 1, 'zero', 1)",0.6564333048864791
+schedule2,FL mean rank ochiai,"('wb', 2, 'tmean', 0, 'gmm', 1) / soft_gmm_1.0",6.601694915254237
+schedule2,FL mean rank dstar2,"('wb', 2, 'tmean', 0, 'gmm', 1) / soft_gmm_1.0",6.508474576271187
+tcas,CC micro F1,"('add', 2, 'tmax', 1, 'otsu', 0)",0.6541057609087857
+tcas,FL mean rank ochiai,"('wb', 4, 'tmax', 1, 'gmm', 0) / soft_sig_1.0",7.656976744186046
+tcas,FL mean rank dstar2,"('wb', 4, 'tmax', 1, 'gmm', 0) / soft_sig_1.0",7.732558139534884
+totinfo,CC micro F1,"('wb', 5, 'tmax', 1, 'zero', 1)",0.6704762717651076
+totinfo,FL mean rank ochiai,"('add', 1, 'tmax', 0, 'gmm', 0) / soft_sig_1.0",7.728571428571429
+totinfo,FL mean rank dstar2,"('add', 1, 'tmax', 0, 'gmm', 0) / soft_sig_1.0",7.70952380952381

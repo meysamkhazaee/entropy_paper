@@ -3,8 +3,65 @@
 Date: 2026-12-02. Code: `experiments/phase5/` (entry `run_all.sh`, see its README). Figures and CSVs: `experiments/phase5/results/{ceiling,lmce,thesis_metric}/`. Intermediates (55 MB): `work/phase5/`.
 Nothing under `efl/`, `benchmarks_datasets/`, `docs/` or `work/siemens/` was modified, and nothing was committed.
 
-**Sections 0-3 below describe the original run on the pre-fix dataset. The section "Update: re-run after the fault-mapping fix" just below gives the numbers on the regenerated dataset, which supersede them.**
+**Current numbers: "Update 2" and "Selective CC treatment" just below. "Update: re-run after the fault-mapping fix" and sections 0-3 are history on older datasets and are superseded.**
 Compute: Python 3.12 + numpy/scipy/pandas, venv `work/phase5/.venv`, 8-10 worker processes with BLAS pinned to 1 thread each.
+
+## Update 2: re-run after the marker, input and determinism fixes (2026-12-03)
+
+Data: `reports/phase2_siemens.md` §11 (three data changes confounded, including an un-approved restore of missing replace inputs). 127 versions; predicate-level FL on all 127. Same protocol and code as the first update.
+
+### CC detection with trivial baselines (`results/cc_baselines/cc_table.csv`)
+
+CC prevalence among passing tests is 52.4 % pooled, 59.2 % mean per version. Macro values use the 122 versions with at least one CC test; precision per version uses versions with a non-empty set. MCC is 0 where undefined. p is the two-sided per-version Wilcoxon on F1 against "all passing".
+
+| method | P / R / F1 micro | F1 macro | MCC micro [macro] | per-version P mean | F1 better/worse than all-CC, p |
+|---|---|---|---|---|---|
+| **trivial: every passing test is CC** | 0.524 / 1.000 / **0.688** | 0.708 | 0.000 [0.000] | 0.592 | |
+| trivial: executes ≥ 1 predicate common to all failing tests | 0.524 / 1.000 / 0.688 | 0.708 | 0.000 [0.000] | 0.592 | identical to all-CC |
+| same, ignoring predicates executed by every test | 0.528 / 1.000 / 0.691 | 0.712 | 0.094 [0.286] | 0.598 | 117/3, p < 1e-4 (tiny) |
+| `core_all`: executes **all** predicates common to all failing tests | **1.000** / 0.387 / 0.558 | 0.501 | 0.481 [0.362] | 1.000 | 35/87, p < 1e-4 (worse) |
+| enhanced EFL N=1 | 0.825 / 0.680 / 0.746 | 0.720 | 0.526 [0.504] | 0.836 | 66/56, **p = 0.26** |
+| enhanced EFL N=2 | 0.855 / 0.627 / 0.723 | 0.689 | 0.524 [0.479] | 0.871 | 58/64, p = 0.80 |
+| enhanced EFL N=5 | 0.874 / 0.548 / 0.674 | 0.624 | 0.490 [0.429] | 0.891 | 49/73, p = 0.02 (worse) |
+| legacy EFL N=3 | 0.719 / 0.093 / 0.165 | 0.149 | 0.105 [0.074] | 0.696 | 6/116, worse |
+| **LM-CE LOPO (all N)** | 0.554 / 0.783 / **0.649** | 0.679 | 0.101 [0.186] | 0.658 | 54/52, p = 0.27 |
+| LM-CE LOPO N=2 | 0.569 / 0.793 / 0.663 | 0.694 | 0.149 [0.314] | 0.669 | 53/49, p = 0.90 |
+| LM-CE LOPO N=1 (counts, no order) | 0.549 / 0.859 / 0.670 | 0.713 | 0.105 [0.229] | 0.695 | 52/48, p = 0.92 |
+| **LM-CE LOPO, set of predicates (coverage only)** | 0.667 / 0.734 / **0.699** | 0.697 | 0.335 [0.355] | 0.746 | 54/52, p = 0.60 |
+| LM-CE global best (optimistic) | 0.563 / 0.855 / 0.679 | 0.713 | | | |
+
+Plain reading:
+
+- **On F1, no detector we ran beats "every passing test is CC" significantly.** LM-CE (0.649, even its optimistic best 0.679) is *below* the trivial 0.688; enhanced N=1 (0.746) is above it but n.s. per version.
+- **F1 is a poor criterion at this prevalence.** On MCC and precision, enhanced EFL clearly carries information (MCC 0.526 vs 0, per-version Wilcoxon p < 1e-4; pooled precision 0.825 vs 0.524). LM-CE's MCC is only 0.10.
+- **LM-CE is now significantly worse than enhanced N=1** per version (F1 p = 0.019; n.s. vs N=2-5). On the previous data it was level; the parity claim does not hold on the corrected data.
+- **Execution order does not help LM-CE.** With equal 108-configuration grids and LOPO, the coverage-only set model is numerically better than every N≥2 on micro F1 and MCC. Per version, vs the set model: N=2 F1 p = 0.70 / MCC p = 0.10; N=3 and N=4 worse in MCC (p < 1e-4); N=5 F1 p = 0.53 / MCC p = 0.079. The full grid (540 configurations) is worse in MCC (p < 1e-4). This ablation covers CC detection only, not FL.
+- `core_all` has precision 1.0 **partly by definition**: CC means "executes a fault predicate", and in 126 of 127 versions some fault predicate is executed by every failing test. It is nevertheless label-free. It is empty in 18 versions.
+- LOPO selection is **no longer stable**: `add N=2 tmax fo Otsu` in 3 folds, `add N=2 tmean fo Otsu` in 1, `wb N=5 tmax fo zero` (purified) in 2; see `results/lmce/lopo_choices.csv` (schedule2 held out: `add N=1 tmax fo zero`).
+
+Pooled per-program precision (and mean per-version precision); TriCoCo and EVANS report pooled:
+
+| program | all-CC | enhanced N=1 | legacy N=3 | LM-CE LOPO | LM-CE set |
+|---|---|---|---|---|---|
+| printtokens | 0.272 (0.272) | 0.666 (0.628) | 0.234 (0.278) | 0.278 (0.287) | 0.508 (0.515) |
+| printtokens2 | 0.383 (0.385) | 0.764 (0.583) | 0.406 (0.450) | 0.391 (0.394) | 0.536 (0.500) |
+| replace | 0.436 (0.436) | 0.737 (0.779) | 0.493 (0.459) | 0.467 (0.464) | 0.528 (0.543) |
+| schedule | 0.641 (0.639) | 0.841 (0.848) | 0.778 (0.629) | 0.611 (0.609) | 0.765 (0.775) |
+| schedule2 | 0.943 (0.942) | 0.996 (0.996) | 0.940 (0.973) | 0.925 (0.908) | 0.982 (0.945) |
+| tcas | 0.665 (0.664) | 0.928 (0.907) | 1.000 (1.000) | 0.867 (0.861) | 0.936 (0.922) |
+| totinfo | 0.695 (0.680) | 0.939 (0.870) | 0.642 (0.755) | 0.666 (0.674) | 0.887 (0.773) |
+
+### Ceiling, FL and thesis metric
+
+- Raw MFR: Ochiai 8.82, DStar2 8.72, Tarantula 11.70, Op2 6.80 (predicate level; phase 2's 8.05 is line level).
+- Ceiling, Ochiai: relabel p=1, r=0.1 -> 3.27; hard p=1, r=1 -> 5.17. Bonferroni-significant relabel needs p ≥ 0.9 (random FPs) or p = 1.0 (similar FPs). Hard needs p ≥ 0.8 at r ≥ 0.9 (random) or p ≥ 0.9 at r = 1 (similar).
+- **The ceiling assumes the true positives are a random sample of CC tests.** `core_all` violates that: precision 1.0 at recall 0.39, yet relabelling gives Ochiai 8.04, not about 3. High precision is therefore *not sufficient* for the ceiling gain; which CC tests are found matters.
+- LM-CE LOPO (FL-selected): Ochiai 9.53 vs 8.82 (n.s., p = 0.083); DStar2 10.06 vs 8.72 (**worse**, p = 0.032). CC-selected hard cleansing is much worse (15.20). Enhanced N=1 hard cleansing 10.54 (worse, p = 0.013).
+- LM-CE vs enhanced N=1 hard cleansing, Ochiai: -1.00, p = 0.066; no longer significant.
+- Top-q relabel LOPO Ochiai 10.43 (worse, p = 0.041).
+- Optimistic global best FL, Ochiai: 7.87 (uncorrected p = 0.009, chosen on the same data).
+- Thesis `ranked_best` legacy N=3: 128/130 = 0.985 (unchanged).
+- Best threshold-free macro AUC 0.733.
 
 ## Update: re-run after the fault-mapping fix (2026-12-02)
 
@@ -148,7 +205,7 @@ DStar2 behaves like Ochiai. Op2 and Tarantula need p = 1.0 for relabel.
 
 ### Precision vs recall
 
-The hypothesis holds: **the gain depends far more on precision than on recall.** An OLS fit of relative MFR gain on (p, r) over the grid, Ochiai, random FPs, gives:
+In this grid **the gain depends far more on precision than on recall.** This replicates TriCoCo RQ2 (TSE 2024), which already showed with synthetic precision/recall that FL is more sensitive to precision; what this adds is the similar-FP model, the relabel/hard/soft contrast and the N=127 Siemens data. An OLS fit of relative MFR gain on (p, r) over the grid, Ochiai, random FPs, gives:
 
 - hard: slope_p = 0.49, slope_r = 0.12;
 - relabel: slope_p = 2.06, slope_r = 0.01;
@@ -353,19 +410,19 @@ So the thesis number is reproducible only as **"fault executed and present in EF
 
 1. **Ceiling.** CC-aware SBFL has a large ceiling: relabel at p = 1 takes Ochiai MFR from 13.7 to 2.9-3.7. Reaching it requires **precision ≥ 0.8 (random FPs) or ≥ 0.9 (realistic, similar FPs), and it must hold per version**. Recall is almost irrelevant for relabelling (r = 0.1 suffices). Hard cleansing needs recall close to 1.0 together with p ≥ 0.6-0.7, and is harmful elsewhere. Soft weighting is safe but gains ≤ 5 %.
 2. **LM-CE as a CC detector.** It is a principled, position-invariant entropy score with exact LOO. Under honest LOPO it reaches **micro F1 0.604 / macro F1 0.642**. That is on par with enhanced EFL N=1 per version (macro 0.640, p = 0.051 n.s.) and far above legacy (0.16). Its threshold-free separability is only AUC ≈ 0.72, and its best top-0.5 % precision is 0.68.
-3. **LM-CE for FL.** Neither LM-CE nor any EFL variant clears the precision bar, so **no CC treatment significantly improves raw Ochiai/DStar2**. LM-CE with LOPO-selected soft weighting is neutral (13.77 vs 13.74). It is significantly better than enhanced EFL's own cleansing (−1.96 ranks vs N=1, p = 5e-4, small effect), because it degrades gracefully instead of hurting.
-4. **The bottleneck.** Ground-truth CC means "executes the fault predicate". A passing test executes the fault predicate whether or not its trace *looks* failure-like, so any failure-likeness score, including EFL's, is capped well below the precision needed. A detector that reaches per-version precision ≥ 0.8 essentially has to know the fault location, so CC detection and FL are nearly circular.
+3. **LM-CE for FL.** None of the detectors we ran (LM-CE, legacy/enhanced EFL) clears the precision bar in every version, so **no CC treatment significantly improves raw Ochiai/DStar2**. LM-CE with LOPO-selected soft weighting is neutral (13.77 vs 13.74). It is significantly better than enhanced EFL's own cleansing (−1.96 ranks vs N=1, p = 5e-4, small effect), because it degrades gracefully instead of hurting.
+4. **The bottleneck.** Ground-truth CC means "executes the fault predicate". A passing test executes the fault predicate whether or not its trace *looks* failure-like, so any failure-likeness score, including EFL's, is capped well below the precision needed. ~~A detector that reaches per-version precision ≥ 0.8 essentially has to know the fault location, so CC detection and FL are nearly circular.~~ *Withdrawn: `core_all` (Update 2) has precision 1.0 without knowing the fault location, and TriCoCo reports pooled precision .90/.96/.93 on Chart/Lang/Math.*
 
 ## What to port into efl
 
-- **Port (low risk, useful):** the `lm.Corpus` exact-LOO n-gram LM, about 150 lines; KN or WB, both fine. Use the **tmean + fail-observed, N = 2, Otsu** configuration for CC prediction, since it was LOPO-stable in 7/7 folds. Its CC F1 matches enhanced EFL, it is principled (cross-entropy difference), it has no position dependence, and it is cheap.
+- **Port (superseded by Update 2: do not port, order adds nothing and LM-CE is below the all-CC baseline):** the `lm.Corpus` exact-LOO n-gram LM, about 150 lines; KN or WB, both fine. Use the **tmean + fail-observed, N = 2, Otsu** configuration for CC prediction, since it was LOPO-stable in 7/7 folds. Its CC F1 matches enhanced EFL, it is principled (cross-entropy difference), it has no position dependence, and it is cheap.
 - **Change in the evaluator / pipeline:**
   - Use CC predictions only through **soft weighting with w ≤ 0.5**, or with the calibrated probability, never through relabelling. Relabel is the most harmful option for every realistic detector (+67…+116 % MFR with enhanced EFL).
   - Hard cleansing should be optional and off by default.
   - Report per-version precision, not only micro.
 - **Do not port:** iterative purification (no gain); per-target max (worse than mean); additive smoothing as anything but a baseline.
 - **For the paper:**
-  - Report the ceiling grid, especially the precision-dominance and recall-cliff results, as the motivation.
+  - Report the ceiling grid as a replication/extension of TriCoCo RQ2 (precision dominance is theirs), not as a new finding.
   - Be explicit that predicted-CC cleansing does not significantly beat raw SBFL on Siemens for any detector tested.
   - Replace the thesis "detected fault" column by Top-k / EXAM, or describe it explicitly as "fault executed and present in n-gram output".
 - **Before the line-level re-run:** fix the instrumenter's unreachable-`IfMerge` fault-predicate fallback (5 versions), because it also corrupts the `cc` ground truth there. *Done (siemens_instrumenter `8bb218e`, efl `1cc2216`); see the Update section.*

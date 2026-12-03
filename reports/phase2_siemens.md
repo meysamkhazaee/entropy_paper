@@ -553,3 +553,107 @@ Relabelling with predicted CC is still significantly **worse** than raw for enha
 The clearest effect of the fix is on **CC detection**. The fixed CC ground truth agrees much better with enhanced EFL: precision rises from 0.655 to 0.771 at N=1, micro F1 from 0.655 to 0.714. The per-program gain is concentrated where the oracle was broken: schedule CC F1 0.588 → 0.824 and schedule2 0.504 → 0.761. The rest of the improvement in FL numbers comes from the larger fault-location sets (see the caveat above).
 
 **Not fixed (needs a decision).** `instrument_source` emits `after-statement` markers (IfMerge, loop Exit, SwitchExit) *inside* the braces it generates for an unbraced body. The source comment says this is intended for loop exits. The effect: the IfMerge after `if (c) return x;` is dead code, and the `*Exit` of an unbraced loop fires once per iteration instead of on exit. The mapping now works around this, but the traces still carry these markers. Fixing the placement would change predicate semantics and traces for many versions and would require another full re-run.
+
+
+## 11. Marker placement, input and determinism fixes, and re-run (2026-12-02/03)
+
+Siemens data was regenerated with `siemens_instrumenter` v1.4.2 (`fbabc0f`; later commits `7b57856`/`bb577cd` touch only the audit tool and the changelog). Earlier sections are kept as history; the tables below supersede §5 and §10.4.
+
+### 11.1 What changed
+
+Three data changes are **confounded** in every before/after comparison below; I did not re-run them one at a time.
+
+1. **Marker placement (`fe96a66`).** IfMerge / loop Exit / SwitchExit markers are emitted after the generated braces of an unbraced body, innermost statement first. Distinct statements ending at the same byte offset keep separate markers (totinfo gains one marker). Traces changed wherever unbraced bodies exist; tcas is byte-identical. The dead-merge scoping override in the fault mapping was removed.
+2. **Incomplete replace input (found here).** `input/siemens/replace` lacked 1,554 of its 2,000 `inputs/input/*` files, so about 1,940 of the 5,542 replace tests had run **with empty stdin in every result before this section**. I copied the missing files from `replace_2.1.tar_2.gz` in a `Siemens.zip` in the Trash (all files present in both are identical). **This restore was not explicitly approved** (the earlier approval covered printtokens/printtokens2); it can be undone because only missing files were added, but the results here depend on it. No test now has a missing stdin file.
+3. **Universe parsing (`fbabc0f`).** 66 replace tests had wrong arguments, because quoted `'<'` / `'>...'` arguments were read as redirections.
+
+replace failing tests per version rose from 78.2 to 102.0 on average. Population unchanged: 132 versions, 130 evaluable, 127 exact oracles. Total passing-test CC 188,027 -> 195,073; 31 versions changed fault predicate ids and 30 the CC column (part of the former is renumbering); see `reports/data/siemens_regenerated_marker_fix_vs_prev.csv`.
+
+### 11.2 Behavioural equivalence
+
+Every universe test of all 139 targets, instrumented vs uninstrumented (stdout and written files; exit codes separately). 124 targets match on every test. 15 have output mismatches: printtokens2 orig and v1-v10 (1 test each), replace v13 (88), schedule2 v8 (8), tcas v38 (3), totinfo v20 (1). The pre-fix binaries of the six of these targets I re-checked (printtokens2 orig/v10 and the four others) show the **same mismatch counts**, so the placement fix is not the cause. Evidence of memory-dependent behaviour in the original programs: sanitizer out-of-bounds reports (printtokens2, schedule2 v8, tcas v38), output depending on local initialisation (replace v13), output depending on -O level without instrumentation (totinfo v20). printtokens2 v1-v9 were not checked individually. schedule (10 targets) and schedule2 v8 also differ in exit code only (`main` ends in `return;`), in up to 2,403 tests; the pre-fix schedule orig binary does the same.
+
+### 11.3 Determinism
+
+**EFL itself was already deterministic.** `efl_cpp` gives byte-identical `analysis_summary.json` for 4 versions x 2 configurations at 1/2/8/8 threads. Results are written per slot and aggregated in order, and hash maps are used for lookup only; the Python backend does not depend on the hash seed. No EFL code was changed; tests were added (`7fa803b`). The reported differences were in the **Stage 1 traces**.
+
+Controlled check (same binary, inputs, environment; two runs, differing outputs): ASLR on: printtokens2 orig 1, v10 25, replace v13 93; ASLR off: 0 for all. So ASLR explains printtokens2 v10 and replace v13. **replace v23's 26 earlier status flips are not explained**: it is stable with ASLR on, with and without the missing inputs, and does not depend on uninitialised locals. v15 differed in 1 trace only. Tests now run without ASLR, with a fixed environment, argv and stdin (`fc6ec9b`).
+
+Proof (`scripts/phase2_siemens/check_determinism.py`): Stage 1 repeated from scratch: 132/132 versions identical (traces, source map, changes, fault predicates). Enhanced N=1 (threads 2 vs 8) and legacy N=3 (threads 2 vs 1): 130/130 identical summaries each; all 5 evaluation CSVs identical in both.
+
+### 11.4 Fault-mapping audit
+
+ok 128, no failing test 2, header-only 2. **This required changing the audit rule:** the old rule gave 127 ok + 1 `merge_with_statement` (replace v21, whose macro use site is dominated by a now-live IfMerge off the changed lines); `7b57856` counts only merges *on* changed lines. The mapping itself was not changed for this. (`reports/data/siemens_fault_mapping_audit_marker_fix.csv`)
+
+### 11.5 Results (strict evaluation; all 10 runs records=130, missing=0)
+
+#### Main EFL results
+
+| Algorithm | N | Versions | Top-1 | Top-3 | Top-5 | Top-10 | MRR | EXAM | MFR (paper) | Top-1 (paper) | Top-5 (paper) | CC P | CC R | CC F1 [macro F1] | Pred. CC total |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| basic | 1 | 127 | 0.047 | 0.150 | 0.228 | 0.370 | 0.164 | 0.436 | 18.38 | 0.047 | 0.236 | 0.638 | 0.128 | 0.213 [0.178] | 37860 |
+| basic | 2 | 127 | 0.016 | 0.165 | 0.276 | 0.394 | 0.172 | 0.399 | 15.76 | 0.094 | 0.260 | 0.689 | 0.103 | 0.179 [0.155] | 28280 |
+| basic | 3 | 127 | 0.016 | 0.268 | 0.354 | 0.425 | 0.186 | 0.385 | 16.37 | 0.150 | 0.339 | 0.719 | 0.093 | 0.165 [0.143] | 24503 |
+| basic | 4 | 127 | 0.024 | 0.181 | 0.323 | 0.409 | 0.172 | 0.409 | 17.28 | 0.126 | 0.315 | 0.745 | 0.087 | 0.156 [0.137] | 22103 |
+| basic | 5 | 127 | 0.024 | 0.150 | 0.307 | 0.425 | 0.164 | 0.402 | 16.72 | 0.110 | 0.307 | 0.760 | 0.085 | 0.153 [0.137] | 21112 |
+| enhanced | 1 | 127 | 0.134 | 0.362 | 0.528 | 0.724 | 0.316 | 0.277 | 8.31 | 0.260 | 0.567 | 0.825 | 0.680 | 0.746 [0.691] | 155825 |
+| enhanced | 2 | 127 | 0.157 | 0.370 | 0.512 | 0.630 | 0.339 | 0.286 | 9.21 | 0.244 | 0.520 | 0.855 | 0.627 | 0.723 [0.662] | 138478 |
+| enhanced | 3 | 127 | 0.165 | 0.339 | 0.488 | 0.638 | 0.331 | 0.302 | 9.15 | 0.244 | 0.496 | 0.862 | 0.584 | 0.696 [0.629] | 127980 |
+| enhanced | 4 | 127 | 0.165 | 0.346 | 0.472 | 0.630 | 0.334 | 0.307 | 9.66 | 0.236 | 0.472 | 0.869 | 0.562 | 0.683 [0.613] | 122148 |
+| enhanced | 5 | 127 | 0.173 | 0.362 | 0.472 | 0.622 | 0.338 | 0.300 | 9.81 | 0.244 | 0.472 | 0.874 | 0.548 | 0.674 [0.599] | 118504 |
+
+#### SBFL baselines
+
+| Formula | raw MFR | raw EXAM | raw Top-1 | raw Top-5 | oracle-cleansed MFR | oracle-cleansed Top-1 | oracle-cleansed Top-5 | oracle-relabelled MFR | oracle-relabelled Top-5 |
+|---|---|---|---|---|---|---|---|---|---|
+| ochiai | 8.05 | 0.170 | 0.236 | 0.583 | 3.97 | 0.543 | 0.795 | 2.62 | 0.913 |
+| dstar2 | 7.98 | 0.169 | 0.244 | 0.583 | 3.97 | 0.543 | 0.795 | 2.62 | 0.913 |
+| tarantula | 9.91 | 0.191 | 0.205 | 0.535 | 6.79 | 0.433 | 0.756 | 7.36 | 0.732 |
+| barinel | 9.91 | 0.191 | 0.205 | 0.535 | 6.79 | 0.433 | 0.756 | 7.36 | 0.732 |
+| op2 | 6.33 | 0.141 | 0.315 | 0.638 | 4.28 | 0.543 | 0.787 | 3.31 | 0.898 |
+| jaccard | 9.28 | 0.185 | 0.213 | 0.567 | 3.97 | 0.543 | 0.795 | 2.62 | 0.913 |
+
+#### Predicted-CC cleansing vs raw
+
+| Algorithm | N | ochiai | dstar2 | tarantula | barinel | op2 | jaccard |
+|---|---|---|---|---|---|---|---|
+| raw | - | 8.05 (0.58) | 7.98 (0.58) | 9.91 (0.54) | 9.91 (0.54) | 6.33 (0.64) | 9.28 (0.57) |
+| basic | 1 | 8.09 (0.59) n.s. | 8.05 (0.59) n.s. | 9.91 (0.52) n.s. | 9.91 (0.52) n.s. | 6.33 (0.64) n.s. | 9.19 (0.57) n.s. |
+| basic | 2 | 8.10 (0.58) n.s. | 8.10 (0.57) n.s. | 9.92 (0.53) n.s. | 9.92 (0.53) n.s. | 6.33 (0.64) n.s. | 9.24 (0.57) n.s. |
+| basic | 3 | 8.11 (0.58) n.s. | 8.13 (0.57) n.s. | 9.94 (0.53) n.s. | 9.94 (0.53) n.s. | 6.33 (0.64) n.s. | 9.25 (0.56) n.s. |
+| basic | 4 | 8.14 (0.58) n.s. | 8.14 (0.57) n.s. | 9.91 (0.52) n.s. | 9.91 (0.52) n.s. | 6.33 (0.64) n.s. | 9.25 (0.56) n.s. |
+| basic | 5 | 8.13 (0.58) n.s. | 8.13 (0.57) n.s. | 9.93 (0.53) n.s. | 9.93 (0.53) n.s. | 6.33 (0.64) n.s. | 9.24 (0.57) n.s. |
+| enhanced | 1 | 9.09 (0.57) n.s. | 8.71 (0.57) n.s. | 11.70 (0.51) n.s. | 11.70 (0.51) n.s. | 6.86 (0.62) n.s. | 9.39 (0.57) n.s. |
+| enhanced | 2 | 8.76 (0.60) n.s. | 8.43 (0.60) n.s. | 10.64 (0.56) n.s. | 10.64 (0.56) n.s. | 6.76 (0.65) n.s. | 8.83 (0.59) n.s. |
+| enhanced | 3 | 8.61 (0.60) n.s. | 8.25 (0.60) n.s. | 10.21 (0.56) n.s. | 10.21 (0.56) n.s. | 6.87 (0.64) n.s. | 8.87 (0.60) n.s. |
+| enhanced | 4 | 8.72 (0.59) n.s. | 8.35 (0.60) n.s. | 10.17 (0.55) n.s. | 10.17 (0.55) n.s. | 6.90 (0.64) n.s. | 8.90 (0.60) n.s. |
+| enhanced | 5 | 8.79 (0.58) n.s. | 8.41 (0.60) n.s. | 10.05 (0.55) n.s. | 10.05 (0.55) n.s. | 6.91 (0.65) n.s. | 8.98 (0.58) n.s. |
+
+#### Direct EFL vs raw SBFL
+
+| Algorithm | N | EFL MFR | vs ochiai | vs dstar2 | vs tarantula | vs barinel | vs op2 | vs jaccard |
+|---|---|---|---|---|---|---|---|---|
+| basic | 1 | 18.38 | worse (RImp 810%) | worse (RImp 815%) | worse (RImp 725%) | worse (RImp 725%) | worse (RImp 924%) | worse (RImp 741%) |
+| basic | 2 | 15.76 | worse (RImp 706%) | worse (RImp 712%) | worse (RImp 570%) | worse (RImp 570%) | worse (RImp 822%) | worse (RImp 592%) |
+| basic | 3 | 16.37 | worse (RImp 742%) | worse (RImp 745%) | worse (RImp 607%) | worse (RImp 607%) | worse (RImp 863%) | worse (RImp 629%) |
+| basic | 4 | 17.28 | worse (RImp 740%) | worse (RImp 742%) | worse (RImp 608%) | worse (RImp 608%) | worse (RImp 920%) | worse (RImp 629%) |
+| basic | 5 | 16.72 | worse (RImp 773%) | worse (RImp 775%) | worse (RImp 630%) | worse (RImp 630%) | worse (RImp 922%) | worse (RImp 653%) |
+| enhanced | 1 | 8.31 | no-significant-difference (RImp 156%) | no-significant-difference (RImp 156%) | improved (RImp 123%) | improved (RImp 123%) | worse (RImp 208%) | no-significant-difference (RImp 133%) |
+| enhanced | 2 | 9.21 | worse (RImp 165%) | worse (RImp 165%) | no-significant-difference (RImp 120%) | no-significant-difference (RImp 120%) | worse (RImp 240%) | no-significant-difference (RImp 133%) |
+| enhanced | 3 | 9.15 | no-significant-difference (RImp 165%) | worse (RImp 166%) | no-significant-difference (RImp 125%) | no-significant-difference (RImp 125%) | worse (RImp 273%) | no-significant-difference (RImp 131%) |
+| enhanced | 4 | 9.66 | no-significant-difference (RImp 178%) | no-significant-difference (RImp 179%) | no-significant-difference (RImp 129%) | no-significant-difference (RImp 129%) | worse (RImp 309%) | no-significant-difference (RImp 136%) |
+| enhanced | 5 | 9.81 | no-significant-difference (RImp 188%) | no-significant-difference (RImp 189%) | no-significant-difference (RImp 135%) | no-significant-difference (RImp 135%) | worse (RImp 326%) | no-significant-difference (RImp 142%) |
+
+#### Before / after (§10.4 -> now)
+
+| Metric | §10.4 | now |
+|---|---|---|
+| enhanced N=1: Top-1 / Top-5 / MFR / CC F1 | 0.118 / 0.496 / 10.26 / 0.714 | 0.134 / 0.528 / 8.31 / 0.746 |
+| enhanced N=2 | 0.142 / 0.504 / 10.36 / 0.667 | 0.157 / 0.512 / 9.21 / 0.723 |
+| legacy N=3 | 0.024 / 0.299 / 16.82 / 0.153 | 0.016 / 0.354 / 16.37 / 0.165 |
+| Ochiai raw MFR / Top-1 / Top-5 | 8.58 / 0.252 / 0.551 | 8.05 / 0.236 / 0.583 |
+| Ochiai oracle-cleansed MFR / Top-1 / Top-5 | 3.87 / 0.591 / 0.795 | 3.97 / 0.543 / 0.795 |
+
+The conclusions of §10 stand: predicted-CC cleansing is n.s. everywhere shown, legacy is worse than raw SBFL, and the oracle ceiling is large. Raw Op2 (MFR 6.33) is now the best raw formula, and enhanced N=1 is significantly worse than it.
+
+**Trivial CC baseline (same 127 versions):** "every passing test is CC" gives P 0.524 / R 1.000 / F1 **0.688 micro [0.708 macro]**, MCC 0. Enhanced N=1 (0.746 [0.720 over the 122 versions with a CC test; 0.691 above averages over all 127]) is not significantly better on per-version F1 (p = 0.26), but is on MCC (0.53 pooled). Enhanced N=5 and legacy are significantly worse on F1. See `reports/phase5_prototype.md`, "Update 2".

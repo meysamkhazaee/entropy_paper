@@ -1,10 +1,10 @@
 ,selected_config_s,selected_config_s,full_grid_per_version_s,full_grid_per_version_s
 ,median,max,median,max
 prog,,,,
-printtokens,0.232,0.355,210.585,262.627
-printtokens2,0.410,0.484,244.514,268.477
-replace,0.295,0.500,363.596,438.254
-schedule,0.082,0.124,135.318,165.172
-schedule2,0.116,0.184,162.637,203.048
-tcas,0.001,0.002,1.207,3.238
-totinfo,0.047,0.104,33.097,51.399
+printtokens,0.169,0.191,160.119,168.855
+printtokens2,0.292,0.424,200.030,252.373
+replace,0.539,1.012,479.145,593.656
+schedule,0.145,1.083,101.574,119.665
+schedule2,0.221,0.248,127.165,145.668
+tcas,0.001,0.002,0.955,2.094
+totinfo,0.086,0.177,24.853,37.886
