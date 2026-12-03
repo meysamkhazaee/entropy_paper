@@ -1,0 +1,63 @@
+{
+ "n_versions": 127,
+ "n_single_direct_mapping": 76,
+ "combinations_searched_per_fold_and_formula": {
+  "all": 8401,
+  "grid": 8401
+ },
+ "signals": [
+  "lmce_add:otsu_eta",
+  "lmce_add:bimodality",
+  "lmce_add:gmm_sep",
+  "lmce_add:margin",
+  "lmce_add:neg_frac_pred",
+  "lmce_kn:otsu_eta",
+  "lmce_kn:bimodality",
+  "lmce_kn:gmm_sep",
+  "lmce_kn:margin",
+  "lmce_kn:neg_frac_pred",
+  "enh1:neg_frac_pred",
+  "enh2:neg_frac_pred",
+  "lmce_add:jaccard_enh1",
+  "lmce_kn:jaccard_enh1"
+ ],
+ "prediction_sets": [
+  "lmce_add",
+  "lmce_add_gmm0.9",
+  "lmce_add_gmm0.95",
+  "lmce_add_gmm0.99",
+  "lmce_add_top0.1",
+  "lmce_add_top0.25",
+  "lmce_add_top0.5",
+  "lmce_add_top1.0",
+  "lmce_kn",
+  "lmce_kn_gmm0.9",
+  "lmce_kn_gmm0.95",
+  "lmce_kn_gmm0.99",
+  "lmce_kn_top0.1",
+  "lmce_kn_top0.25",
+  "lmce_kn_top0.5",
+  "lmce_kn_top1.0",
+  "enh1",
+  "enh2",
+  "lmce_add&enh1",
+  "lmce_kn&enh1"
+ ],
+ "treatments": [
+  "relabel",
+  "hard",
+  "soft0.5"
+ ],
+ "tau_quantiles": [
+  0.0,
+  0.1,
+  0.2,
+  0.3,
+  0.4,
+  0.5,
+  0.6,
+  0.7,
+  0.8,
+  0.9
+ ]
+}

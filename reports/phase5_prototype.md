@@ -63,6 +63,44 @@ Pooled per-program precision (and mean per-version precision); TriCoCo and EVANS
 - Thesis `ranked_best` legacy N=3: 128/130 = 0.985 (unchanged).
 - Best threshold-free macro AUC 0.733.
 
+## Selective CC treatment (2026-12-03, `selective.py`, `results/selective/`)
+
+**Question.** Can CC treatment be applied only to versions where a label-free signal says the prediction is precise, with raw SBFL elsewhere?
+
+**Setup.** 14 signals x 20 prediction sets x 3 treatments (relabel, hard, soft0.5) x 10 thresholds + "never" = **8,401 policies searched per fold and formula** (4 formulas). Selected by LOPO on mean first-fault rank. Ranks are predicate level, 127 versions; Bonferroni over the 4 formulas.
+
+**Leakage checks.** (1) Flipping every CC label in 4 versions leaves signals, sets and ranks unchanged (`leaktest`). (2) Destroying the held-out program's outcomes leaves the selected policy unchanged, for every fold and formula (asserted in `analyse`). **Caveat:** the LM-CE family (N=2, tmean, fo, Otsu, add/kn) was fixed from LOPO results on the *previous* data, which used all programs. It wins only 1 of 7 folds on the new data, so the family itself is not strictly held-out.
+
+**Signals vs true per-version precision (Spearman).** LM-CE add: Jaccard with enhanced N=1 +0.46, bimodality +0.33, Otsu eta +0.26, margin -0.14. Enhanced N=1: margin -0.39, Otsu eta +0.33 (kn: +0.35), bimodality +0.32, Jaccard +0.26. Margin has the opposite sign to the one hypothesised. Correlations are moderate; none isolates P ≥ 0.9.
+
+**Prediction sets (pooled P / R; mean per-version P; share of versions P ≥ 0.9).** all passing 0.524 / 1.000; 0.592; 31 %. LM-CE add 0.582 / 0.813; 0.681; 47 %. LM-CE ∩ enhanced N=1 0.836 / 0.624; 0.845; 72 %. GMM ≥ 0.9 / 0.95 / 0.99 (add) 0.578 / 0.571 / 0.505. Top-k (add, 0.25 x #failing) 0.480, *below* the trivial precision. Enhanced N=2 alone 0.855 / 0.627; 0.871; 73 %. Intersection, posterior and top-k do not beat it. Pooled per-program precision is in `prediction_set_precision.csv`.
+
+| formula | raw MFR / MAR / Top-1 / Top-5 | **selective LOPO** | p two-sided (Bonf.) | Cliff's d | coverage | pooled / mean P of applied sets | better / worse |
+|---|---|---|---|---|---|---|---|
+| Ochiai | 8.82 / 15.04 / 0.213 / 0.528 | 10.74 / 16.47 / 0.197 / 0.496 | 0.0004 (0.0016) **worse** | -0.06 | 49 % | 0.879 / 0.802 | 13 / 39 |
+| DStar2 | 8.72 / 14.95 / 0.221 / 0.528 | 9.30 / 15.46 / 0.197 / 0.528 | 0.040 (0.16) | -0.03 | 43 % | 0.865 / 0.848 | 16 / 31 |
+| Tarantula | 11.70 / 17.40 / 0.189 / 0.488 | 11.41 / 17.15 / 0.189 / 0.504 | 0.50 (1.0) | +0.02 | 17 % | 0.872 / 0.888 | 10 / 6 |
+| Op2 | 6.80 / 13.85 / 0.252 / 0.583 | 9.26 / 16.31 / 0.228 / 0.551 | 0.81 (1.0) | -0.04 | 23 % | 0.825 / 0.939 | 8 / 4 |
+
+Top-3 / Top-10 and EXAM are in `selective_results.csv`. Negative Cliff's d means worse than raw. All worsened versions are treated ones (39, 31, 6, 4); untreated versions equal raw by construction.
+
+**Sensitivity subset** (76 versions, one exact_line/enclosing_statement change): Ochiai 8.55 vs 6.97 (p = 0.032, Bonf. 0.13), DStar2 7.13 vs 6.83 (p = 0.25), Tarantula 9.99 vs 9.96, Op2 9.35 vs 5.18 (p = 0.37). Same direction.
+
+**Optimistic global best (chosen on all data, not a result):** Ochiai 8.35 (p = 0.52), DStar2 8.02 (p = 0.70), Tarantula 10.88 (p = 0.16), Op2 6.49 (p < 1e-4, Bonf. 0.0005; 30 better / 2 worse). **The Op2 policy does not survive LOPO** (9.26), so it is selection noise over 8,401 candidates.
+
+**Always-on soft0.5** is the only harmless treatment (Ochiai +0.09 to +0.14, n.s.) and gains nothing.
+
+**Post-hoc: `core_all`** (no training, no threshold; `core_all_fl.py`). I tested this *after* seeing its precision, as 12 (formula, treatment) tests.
+
+| rule | Ochiai MFR (8.82) / Top-1 / Top-5 | DStar2 MFR (8.72) / Top-1 / Top-5 | Op2 (6.80) | Tarantula (11.70) |
+|---|---|---|---|---|
+| relabel | 8.04 / 0.252 / 0.575; 33 better, 20 worse, p = 0.11 | 7.79 / 0.252 / 0.575; 40 / 15, p = 0.014 (Bonf. 0.17) | 6.77 | 11.99 |
+| hard | 8.54 / 0.260 / 0.543, p = 0.97 | 8.40 / 0.260 / 0.543, p = 0.76 | 6.80 | 10.89 |
+
+It improves the mean for Ochiai/DStar2 but is **not significant after correction** (Cliff's d ≤ 0.07). It is the only promising direction here and needs a fresh benchmark.
+
+**Conclusion.** Selective treatment fails. The LOPO policy never significantly beats raw SBFL, is significantly worse for Ochiai, and harms 39 versions for 13 gained. Recommendation: do not put selective treatment in the paper as a method; report it as a negative result. Report CC detection with MCC, precision and the all-CC baseline, not F1 alone. If one follow-up is pursued, pre-register the training-free `core_all` relabel rule on Defects4J, with the coverage-only baselines above.
+
 ## Update: re-run after the fault-mapping fix (2026-12-02)
 
 The unreachable-`IfMerge` oracle bug (section 0, "Data finding") is fixed in `siemens_instrumenter` v1.3.0 (`8bb218e`); see `reports/phase2_siemens.md` §10. Fault predicates are now mapped structurally from the changed statement:

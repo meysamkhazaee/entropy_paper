@@ -23,6 +23,8 @@ To run one step, call it with the venv python (`$EP_ROOT/work/phase5/.venv/bin/p
 | 4 | `lmce_analyse.py` does the PART 2 analysis: LOPO selection, global best, comparisons and figures | ~1 min | `results/lmce/` |
 | 5 | `lmce_topk.py` runs PART 2b: relabel or cleanse only the top-q % most failure-like passing tests (LOPO). `python lmce_topk.py analyse` re-runs only the analysis | ~10 min | `work/phase5/lmce_topk/`, `results/lmce/topk_*` |
 | 6 | `thesis_metric.py` runs PART 3 (reconciling the old "detected fault" metric) | seconds | `results/thesis_metric/` |
+| 7 | `cc_baselines.py` (trivial CC baselines, MCC, per-program tables, coverage-only ablation) and `core_all_fl.py` (FL effect of the core_all rule) | ~5 min | `work/phase5/cc_baselines_versions/`, `results/cc_baselines/` |
+| 8 | `selective.py` runs PART 4, selective CC treatment: label-free per-version reliability signals, precision-raising prediction sets (LM-CE ∩ enhanced EFL, GMM posterior ≥ c, top-k), and a policy "apply relabel/hard/soft only if signal ≥ τ, else raw SBFL" chosen by LOPO. `python selective.py analyse` re-runs only the analysis | ~3 min | `work/phase5/selective_versions/`, `results/selective/` |
 
 ## Modules
 
