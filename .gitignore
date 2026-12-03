@@ -39,3 +39,6 @@ Thumbs.db
 .idea/
 .vscode/
 *.code-workspace
+
+# Downloaded papers (copyrighted, kept out of git)
+new_paper/
