@@ -4,7 +4,7 @@ Old thesis table (per program, detected / faults): printtokens 10/11, printtoken
 schedule 10/10, schedule2 10/10, totinfo 20/23, tcas 48/51, replace 35/36, total 143/151.
 
 For the legacy (and, for reference, enhanced) EFL outputs we evaluate several candidate
-definitions of "detected" per version (fault = any summary.json fault_predicate_id):
+definitions of "detected" per version (fault = any fault.json fault_point_id):
   cand_any   : a fault predicate occurs in the max-score candidate n-grams of ANY failing target
   cand_best  : ... of the best target (the one with most detected CC)
   topK_best  : fault predicate within the top-K of the best target's predicate ranking
@@ -22,7 +22,7 @@ import json
 import numpy as np
 import pandas as pd
 
-from common import DATA, EXCLUDED, PROGRAMS, RESULTS, load_efl_cache, version_dirs
+from common import DATA, EXCLUDED, fault_point_ids, PROGRAMS, RESULTS, load_efl_cache, version_dirs
 
 THESIS = {"printtokens": (10, 11), "printtokens2": (10, 10), "schedule": (10, 10), "schedule2": (10, 10),
           "totinfo": (20, 23), "tcas": (48, 51), "replace": (35, 36)}
@@ -47,8 +47,7 @@ def evaluate(alg, n):
         key = f"{prog}/v{ver}"
         if key not in cache:
             continue
-        summ = json.loads((DATA / prog / f"v{ver}" / "full/summary.json").read_text())
-        faults = {f"P{x}" for x in summ.get("fault_predicate_ids", [])}
+        faults = {f"P{x}" for x in fault_point_ids(prog, ver)}
         rec = cache[key]
         tg = rec["targets"]
         best = next((t for t in tg if t["name"] == rec["best_target"]), None)

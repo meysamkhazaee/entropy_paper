@@ -43,7 +43,7 @@ from concurrent.futures import ProcessPoolExecutor
 import numpy as np
 import pandas as pd
 
-from common import (DATA, EXCLUDED, FORMULAS, PROGRAMS, RESULTS, WORK, cliffs_delta, load_efl_cache, load_version,
+from common import (DATA, EXCLUDED, fault_mapping_rules, FORMULAS, PROGRAMS, RESULTS, WORK, cliffs_delta, load_efl_cache, load_version,
                     sbfl, version_dirs)
 from lm import Corpus
 from lmce import Scorer, gmm2, otsu
@@ -267,8 +267,7 @@ def summarise(rk, raw, applied, sets_used, cc_info, label, formula):
 
 def single_direct_mapping(prog, ver):
     """Exactly one non-cosmetic change, mapped by exact_line or enclosing_statement."""
-    meta = json.loads((DATA / prog / f"v{ver}" / "full/metadata.json").read_text())
-    rules = [r for r in meta["fault_mapping_rules"] if r != "cosmetic"]
+    rules = [r for r in fault_mapping_rules(prog, ver) if r != "cosmetic"]
     return len(rules) == 1 and rules[0] in ("exact_line", "enclosing_statement")
 
 

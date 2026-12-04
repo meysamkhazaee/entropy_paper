@@ -2,7 +2,7 @@
 
 All FL evaluation here is at PREDICATE level:
   * candidates = predicates executed by at least one test (union of traces)
-  * fault      = any predicate in summary.json ``fault_predicate_ids``
+  * fault      = any point in fault.json ``fault_point_ids`` (efl-dataset-v3)
   * rank       = tie-averaged rank of the first tied group containing a fault predicate
                  (same semantics as efl_evaluation.metrics.ranking_metrics, average_rank)
   * EXAM       = rank / #candidates
@@ -14,13 +14,17 @@ import _threads  # noqa: F401  (must precede numpy)
 import gzip
 import json
 import os
+import sys
 from dataclasses import dataclass, field
 from pathlib import Path
 
 import numpy as np
 
 ROOT = Path(os.environ.get("EP_ROOT", "/home/meysam/workspace/codes/personal/entropy_paper"))
-DATA = ROOT / "work/siemens/01-instrumentation/results"
+# efl-dataset-v3 Siemens datasets: <DATA>/<program>/v<k>/full/ (converted from the v2 data by work/v3)
+DATA = Path(os.environ.get("EP_DATA", ROOT / "work/v3/siemens/results/siemens"))
+sys.path.insert(0, str(ROOT / "efl/efl/python/src/efl"))
+import dataset_v3  # noqa: E402  (verbatim reference reader; uses zstandard or the zstd program)
 WORK = ROOT / "work/phase5"
 RESULTS = ROOT / "experiments/phase5/results"
 
@@ -52,25 +56,42 @@ def version_dirs():
     out = []
     for prog in PROGRAMS:
         for d in (DATA / prog).glob("v*"):
-            if (d / "full/traces.tsv.gz").exists():
+            if (d / "full/manifest.json").exists():
                 out.append((prog, int(d.name[1:])))
     return sorted(out)
 
 
+def _dataset(prog: str, ver: int) -> "dataset_v3.Dataset":
+    return dataset_v3.Dataset(DATA / prog / f"v{ver}" / "full")
+
+
+def _fault(prog: str, ver: int) -> dict:
+    return json.loads((DATA / prog / f"v{ver}" / "full" / "fault.json").read_text())
+
+
+def fault_point_ids(prog: str, ver: int) -> list[int]:
+    """fault.json ``fault_point_ids`` (v2: summary.json ``fault_predicate_ids``)."""
+    return list(_fault(prog, ver)["fault_point_ids"])
+
+
+def fault_mapping_rules(prog: str, ver: int) -> list[str]:
+    """Mapping rule of every change hunk, in hunk order (v2: metadata.json ``fault_mapping_rules``)."""
+    return [loc["lines"][0]["rule"] for loc in _fault(prog, ver)["locations"]]
+
+
 def load_version(prog: str, ver: int) -> Version:
-    d = DATA / prog / f"v{ver}" / "full"
-    summ = json.loads((d / "summary.json").read_text())
-    fault = {int(x) for x in summ.get("fault_predicate_ids", [])}
+    ds = _dataset(prog, ver)
+    fault = {int(x) for x in ds.fault["fault_point_ids"]}
+    unique = [np.frombuffer(ds.trace(i).tobytes(), dtype=ds.trace(i).typecode).astype(np.int32)
+              for i in range(len(ds.lengths))]
     ids, failed, cc, traces = [], [], [], []
-    with gzip.open(d / "traces.tsv.gz", "rt") as fh:
-        fh.readline()
-        for line in fh:
-            parts = line.rstrip("\n").split("\t")
-            ids.append(parts[0])
-            failed.append(parts[1] == "F")
-            cc.append(parts[2] == "1")
-            path = parts[3] if len(parts) > 3 else ""
-            traces.append(np.array(path.split(), dtype=np.int32) if path else np.zeros(0, np.int32))
+    for test in ds.tests:
+        if not test.included:
+            continue
+        ids.append(test.test_id)
+        failed.append(test.status == "F")
+        cc.append(test.cc == 1)
+        traces.append(unique[test.trace_index])
     v = Version(prog, ver, ids, np.array(failed), np.array(cc), traces, fault)
     allp = np.unique(np.concatenate([t for t in traces if len(t)] or [np.zeros(0, np.int32)]))
     v.preds = allp
