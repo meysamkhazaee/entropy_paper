@@ -107,7 +107,8 @@ def load(path: Path) -> Bug:
 
 def bug_paths(root: Path = FEATURES, benchmark: str | None = None) -> list[Path]:
     base = root / benchmark if benchmark else root
-    return sorted(base.glob("*/v*.npz"), key=lambda p: (p.parent.name, int(p.stem[1:])))
+    return sorted((p for p in base.glob("*/v*.npz") if ".tmp" not in p.name),
+                  key=lambda p: (p.parent.name, int(p.stem[1:])))
 
 
 # ---------------------------------------------------------------- CC metrics
