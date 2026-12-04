@@ -25,12 +25,16 @@ def paths(which: str):
     if which == "siemens":
         return H.bug_paths(H.FEATURES, "Siemens")
     if which == "d4jdev":
-        ps = H.bug_paths(H.FEATURES_D4J, "defects4j")
-        return [p for p in ps if role(p.parent.name, int(p.stem[1:])) == "dev"]
+        ps = [p for p in H.bug_paths(H.FEATURES_D4J, "defects4j") if role(p.parent.name, int(p.stem[1:])) == "dev"]
+        have = {(p.parent.name, p.stem) for p in ps}
+        # dev bugs of the 19-bug sample (same instrumenter) until the full run has produced them
+        extra = [p for p in H.bug_paths(H.FEATURES, "defects4j")
+                 if role(p.parent.name, int(p.stem[1:])) == "dev" and (p.parent.name, p.stem) not in have]
+        return ps + extra
     raise ValueError(which)
 
 
-def run(which: str, cfgs: dict, name: str, with_baselines=False, treatments=("relabel", "clean", "soft"), jobs=6):
+def run(which: str, cfgs: dict, name: str, with_baselines=False, treatments=("relabel", "clean", "soft", "srelabel"), jobs=6):
     preds = {k: functools.partial(predictor, cfg=c) for k, c in cfgs.items()}
     if with_baselines:
         preds = {**B.BASELINES, **preds}

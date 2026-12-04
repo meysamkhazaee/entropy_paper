@@ -169,6 +169,9 @@ def weights(bug: Bug, treatment: str, pred: np.ndarray | None = None, prob: np.n
         return f + q, p - q
     if treatment == "clean":
         return f, p - q
+    if treatment == "srelabel":
+        pr = np.clip(prob, 0, 1) * bug.passing
+        return f + pr, p * (1.0 - pr)
     if treatment == "soft":
         pr = np.clip(prob, 0, 1) * bug.passing
         return f, p * (1.0 - pr)

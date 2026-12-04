@@ -40,7 +40,7 @@ def _one(args):
         row = dict(base, method=name, n_pred=int(pred.sum()), **H.confusion(pred, bug), sec=time.time() - t0)
         if with_fl and orig is not None:
             for t in treatments:
-                if t == "soft" and prob is None:
+                if t in ("soft", "srelabel") and prob is None:
                     continue
                 r = H.fl(bug, t, pred, prob)
                 for f, d in r.items():

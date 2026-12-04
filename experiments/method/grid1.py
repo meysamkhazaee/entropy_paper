@@ -10,4 +10,4 @@ for f in ("dstar2", "ochiai"):
             for dec, tau in (("ef1", 0), ("tau", 0.3), ("tau", 0.5)):
                 k = f"R{f[0]}g{g}c{c:g}{dec}{tau if dec == 'tau' else ''}"
                 cfgs[k] = M.Cfg(mode="rank", formula=f, gamma=g, core=c, decision=dec, tau=tau)
-dev.run(sys.argv[1], cfgs, sys.argv[2], with_baselines=True, treatments=("relabel", "clean", "soft"))
+dev.run(sys.argv[1], cfgs, sys.argv[2], with_baselines=True, treatments=("relabel", "clean", "soft", "srelabel"))

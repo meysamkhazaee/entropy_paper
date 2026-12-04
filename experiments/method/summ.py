@@ -9,5 +9,5 @@ df = df[~df.bug.isin(excl)]
 fs = tuple(sys.argv[2].split(",")) if len(sys.argv) > 2 and not sys.argv[2].startswith("--") else ("dstar2",)
 cs = E.cc_summary(df, by_project="--proj" in sys.argv)
 print(cs.round(3).to_string())
-ft = E.fl_table(df, formulas=fs, treatments=("relabel", "clean", "soft"))
+ft = E.fl_table(df, formulas=fs, treatments=("relabel", "clean", "soft", "srelabel"))
 print(ft[["method", "treatment", "formula", "bugs", "Top1", "Top3", "Top5", "Top10", "MFR", "MAR", "better", "worse", "p"]].round(3).to_string())
