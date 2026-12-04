@@ -39,6 +39,7 @@ class Cfg:
     ngram: int = 0              # 0: off; 2/3: add fail-enrichment evidence of n-grams through the element
     ng_w: float = 0.0
     level: str = "pt"           # "pt" | "line"
+    cap: float = 0.0            # >0: keep at most ceil(cap * #failing) predicted tests (highest p first)
     temp: str = "1"             # likelihood temperature: "1", "F" (divide log L by #failing), "sqrtF"
     mode: str = "bayes"         # "bayes" (Beta-binomial likelihood) | "rank" (pi ~ SBFL rank^-gamma)
     formula: str = "dstar2"     # SBFL formula for mode="rank"
@@ -249,7 +250,15 @@ def predict(bug: Bug, cfg: Cfg, cache=None):
         raise ValueError(cfg.decision)
     sel &= passing_tr
     p = p_tr[bug.trace] * bug.passing
-    return sel[bug.trace] & bug.passing, p
+    pred = sel[bug.trace] & bug.passing
+    if cfg.cap > 0:
+        k = int(np.ceil(cfg.cap * bug.failing.sum()))
+        idx = np.flatnonzero(pred)
+        if idx.size > k:
+            keep = idx[np.argsort(-p[idx], kind="stable")[:k]]
+            pred = np.zeros_like(pred)
+            pred[keep] = True
+    return pred, p
 
 
 def llr_scores(bug: Bug, n: int = 2, k: float = 0.5, restrict: str = "fail"):

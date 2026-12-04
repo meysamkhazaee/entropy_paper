@@ -79,7 +79,7 @@ class Bug:
             return self.uni
         r = self.raw
         ptr = r[f"ng{n}_ptr"]
-        return sp.csr_matrix((r[f"ng{n}_cnt"].astype(np.float64), r[f"ng{n}_idx"], ptr),
+        return sp.csr_matrix((r[f"ng{n}_cnt"].astype(np.float32), r[f"ng{n}_idx"], ptr),
                              shape=(len(ptr) - 1, len(r[f"ng{n}_vocab"])))
 
     @property
@@ -88,9 +88,22 @@ class Bug:
             and bool(self.failing.any())
 
 
+class _Lazy(dict):
+    """npz members loaded on first access (n-gram arrays are large and often unused)."""
+
+    def __init__(self, z):
+        super().__init__()
+        self._z = z
+
+    def __missing__(self, key):
+        v = self._z[key]
+        self[key] = v
+        return v
+
+
 def load(path: Path) -> Bug:
     z = np.load(path, allow_pickle=False)
-    r = {k: z[k] for k in z.files}
+    r = _Lazy(z)
     meta = json.loads(str(r["meta"]))
     npts = int(r["n_points"])
     uptr = r["uni_ptr"]
