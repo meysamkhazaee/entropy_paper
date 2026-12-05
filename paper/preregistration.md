@@ -115,3 +115,30 @@ Statistics:
 ## 6. Deviations
 
 Any deviation from this plan is listed here with its date and reason.
+
+- 2026-12-05. Data: all Defects4J numbers use the final full run ("run 2", `defects4j_instrumenter` 2.0.1, ef58d43,
+  388/388 bugs). Early dev explorations on run-1 data and on the 19-bug sample (`work/d4j_fix`) are superseded and not
+  used for selection. Siemens is read from `work/v3/siemens/results` (content-identical to the native v3 run).
+- 2026-12-05. Siemens population: section 2 says 127 versions with `fault.json` status `ok`; the general inclusion rule
+  would also admit totinfo-2 (status `partial`). Siemens is reported on the 127 (`ok`) as stated.
+- 2026-12-05. Bugs whose fault is not executed by any failing test (Closure-119, Mockito-5, -15, -28 per the dataset
+  report) stay in the CC metrics (their CC labels are valid); in FL they count when a faulty line is executed by some
+  test, otherwise they leave the FL population (count reported). Bugs with `cc = -1` are excluded (label status
+  `unavailable`).
+- 2026-12-05. Feature extraction keeps only unigram coverage/counts for all bugs (the n-gram ablations need trigram
+  vocabularies that exceeded the memory cap on large Closure bugs); n-gram ablations are run on dev bugs only.
+
+## 7. Addendum: frozen method (2026-12-05, before any test-split result)
+
+Selection on the Defects4J dev split (76 eligible bugs; Math-12 has no labels) over the 87 configurations of
+`experiments/method/gridfinal.py` (rank fault posterior "FPCC", DStar*2 ranks; gamma in {0.75,1,1.25,1.5,2}, core in
+{0,1}, decision in {expected-F1, tau 0.3/0.5/0.7/0.8/0.9}, plus capped variants), with the rule of section 5
+(`select_frozen.py`, written `frozen.json`):
+
+- **FPCC-F1**: gamma = 1.25, core = 1 (elements executed by all failing tests), p(t) >= 0.3.
+  Dev: pooled P/R/F1 0.589/0.392/0.470, MCC 0.419 (all_pass 0.231, Tech-II 0.325, cov_sim 0.293).
+- **FPCC-FL**: gamma = 2, core = 0, decision = posterior-expected F1, treatment **clean**.
+  Dev DStar MFR 111.9 vs original 115.3 (20 better / 19 worse, p = 0.98): the FL gain on dev is negligible.
+- Both points are implemented in `efl.ccd` (efl repository; defaults = FPCC-F1) and match the experiment code exactly
+  (`parity_efl.py`).
+- Evaluation then runs once: `final.py test`, `final.py all`, `final.py siemens`.

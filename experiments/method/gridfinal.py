@@ -45,7 +45,7 @@ if __name__ == "__main__":
         jobs = 3 if which == "siemens" else 1
     else:
         preds = {**B.BASELINES, **{k: functools.partial(dev.predictor, cfg=c) for k, c in configs().items()}}
-        jobs = 6 if which == "siemens" else 3
+        jobs = 6 if which == "siemens" else 8
     df = E.run(dev.paths(which), preds, treatments=("relabel", "clean", "soft", "srelabel"), jobs=jobs)
     dev.OUT.mkdir(parents=True, exist_ok=True)
     df.to_pickle(dev.OUT / f"{which}_{name}.pkl")

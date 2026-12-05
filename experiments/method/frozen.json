@@ -1,0 +1,58 @@
+{
+ "selected_on": "../../work/method/dev/d4jdev_gf77.pkl",
+ "dev_bugs": 76,
+ "points": {
+  "FPCC-F1": {
+   "cfg": {
+    "a": 1.0,
+    "b": 1.0,
+    "eps": 0.001,
+    "lam": 0.0,
+    "sigma": 1.0,
+    "decision": "tau",
+    "tau": 0.3,
+    "beta": 1.0,
+    "iters": 0,
+    "eta": 1.0,
+    "ngram": 0,
+    "ng_w": 0.0,
+    "level": "pt",
+    "cap": 0.0,
+    "temp": "1",
+    "mode": "rank",
+    "formula": "dstar2",
+    "gamma": 1.25,
+    "core": 1.0,
+    "score_level": "pt"
+   },
+   "variant": "Rdg1.25c1tau0.3",
+   "treatment": "relabel"
+  },
+  "FPCC-FL": {
+   "cfg": {
+    "a": 1.0,
+    "b": 1.0,
+    "eps": 0.001,
+    "lam": 0.0,
+    "sigma": 1.0,
+    "decision": "ef1",
+    "tau": 0.0,
+    "beta": 1.0,
+    "iters": 0,
+    "eta": 1.0,
+    "ngram": 0,
+    "ng_w": 0.0,
+    "level": "pt",
+    "cap": 0.0,
+    "temp": "1",
+    "mode": "rank",
+    "formula": "dstar2",
+    "gamma": 2.0,
+    "core": 0.0,
+    "score_level": "pt"
+   },
+   "variant": "Rdg2c0ef1",
+   "treatment": "clean"
+  }
+ }
+}
