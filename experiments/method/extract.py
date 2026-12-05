@@ -8,6 +8,8 @@ Test metadata (status, cc label, trace index), the source map (point -> (file, l
 points are stored too. Output: <out>/<benchmark>/<project>/v<bug>.npz
 
 usage: extract.py OUT DATASET_DIR [DATASET_DIR ...]
+env EFL_ORDERS: n-gram orders to extract, comma separated (default "" = unigram coverage/counts only; "2,3" for the
+n-gram ablations). Unigram-only extraction keeps O(points) memory per trace whatever the trace length.
 """
 from __future__ import annotations
 
@@ -67,7 +69,9 @@ class _Acc:
         return self.parts[0]
 
 
-def extract(dataset: Path, out_root: Path, orders=(2, 3)) -> Path:
+def extract(dataset: Path, out_root: Path, orders=None) -> Path:
+    if orders is None:
+        orders = tuple(int(x) for x in os.environ.get("EFL_ORDERS", "").split(",") if x)
     t0 = time.time()
     man = json.loads((dataset / "manifest.json").read_text())
     bm = man["benchmark"]
@@ -122,7 +126,8 @@ def extract(dataset: Path, out_root: Path, orders=(2, 3)) -> Path:
                             code = code * base + sub[j: sub.size - n + 1 + j]
                         accs[n].add(code)
                 keep = max(orders) - 1 if orders else 0
-                tail = seq[-keep:] if keep else np.zeros(0, np.int64)
+                tail = seq[-keep:].copy() if keep else np.zeros(0, np.int64)
+                del seq, ids
             nz = np.flatnonzero(uc)
             uni_idx.append(nz.astype(np.int32))
             uni_cnt.append(uc[nz])
@@ -177,7 +182,9 @@ def main(argv: list[str]) -> int:
     for d in argv[1:]:
         t0 = time.time()
         p = extract(Path(d), out_root)
-        print(f"{d} -> {p} {time.time() - t0:.1f}s", flush=True)
+        import resource
+        rss = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1e6
+        print(f"{d} -> {p} {time.time() - t0:.1f}s peak_rss={rss:.2f}GB", flush=True)
     return 0
 
 

@@ -26,11 +26,7 @@ def paths(which: str):
         return H.bug_paths(H.FEATURES, "Siemens")
     if which == "d4jdev":
         ps = [p for p in H.bug_paths(H.FEATURES_D4J, "defects4j") if role(p.parent.name, int(p.stem[1:])) == "dev"]
-        have = {(p.parent.name, p.stem) for p in ps}
-        # dev bugs of the 19-bug sample (same instrumenter) until the full run has produced them
-        extra = [p for p in H.bug_paths(H.FEATURES, "defects4j")
-                 if role(p.parent.name, int(p.stem[1:])) == "dev" and (p.parent.name, p.stem) not in have]
-        return ps + extra
+        return ps  # full run (run 2) only
     raise ValueError(which)
 
 
