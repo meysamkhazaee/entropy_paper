@@ -1,0 +1,4 @@
+project,test,pr,n_fail,n_pass,n_gt
+rest-assured,io.restassured.path.json.JsonPathTest#jsonPathSupportsPrettifiyingJson,1215,19,42,0
+rest-assured,io.restassured.path.json.JsonPathTest#jsonPathSupportsPrettyPrintingJson,1215,19,42,0
+rest-assured,io.restassured.path.json.JsonPathTest#pretty_printing_works,1215,8,53,0

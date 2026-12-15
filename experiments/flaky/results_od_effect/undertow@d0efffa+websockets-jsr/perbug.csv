@@ -1,0 +1,2 @@
+project,test,pr,n_fail,n_pass,n_gt
+undertow@d0efffa+websockets-jsr,io.undertow.websockets.jsr.test.annotated.AnnotatedEndpointTest#testCloseReason,684,10,0,1

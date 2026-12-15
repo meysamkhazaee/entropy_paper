@@ -1,0 +1,2 @@
+project,test,pr,n_fail,n_pass,n_gt
+admiral@e4b0293+request,com.vmware.admiral.request.kubernetes.RequestBrokerKubernetesServiceTest#testRequestStateHasK8sInfo,327,2,31,0

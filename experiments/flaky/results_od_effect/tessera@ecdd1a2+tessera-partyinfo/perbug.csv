@@ -1,0 +1,4 @@
+project,test,pr,n_fail,n_pass,n_gt
+tessera@ecdd1a2+tessera-partyinfo,com.quorum.tessera.discovery.DiscoveryFactoryTest#defaultConstructor,1194,0,0,1
+tessera@ecdd1a2+tessera-partyinfo,com.quorum.tessera.discovery.DiscoveryFactoryTest#provideAutoDiscovery,1194,0,0,1
+tessera@ecdd1a2+tessera-partyinfo,com.quorum.tessera.discovery.DiscoveryFactoryTest#provideDisabledAutoDiscovery,1194,0,0,1

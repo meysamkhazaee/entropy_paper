@@ -1,0 +1,563 @@
+{
+ "Chronicle-Wire@27a9efc": {
+  "name": "Chronicle-Wire",
+  "url": "https://github.com/OpenHFT/Chronicle-Wire",
+  "sha": "27a9efc3ce",
+  "dir": "Chronicle-Wire@27a9efc3ce"
+ },
+ "Mapper@3c0b330+base": {
+  "name": "Mapper",
+  "url": "https://github.com/abel533/Mapper",
+  "sha": "3c0b330701",
+  "dir": "Mapper@3c0b330701",
+  "module": "base"
+ },
+ "Sentinel@7e2fa45+sentinel-core": {
+  "name": "Sentinel",
+  "url": "https://github.com/alibaba/Sentinel",
+  "sha": "7e2fa454fa",
+  "dir": "Sentinel@7e2fa454fa",
+  "module": "sentinel-core"
+ },
+ "aismessages@7b0c4c7": {
+  "name": "aismessages",
+  "url": "https://github.com/tbsalling/aismessages",
+  "sha": "7b0c4c708b",
+  "dir": "aismessages@7b0c4c708b"
+ },
+ "biojava@65ad15f+biojava-structure": {
+  "name": "biojava",
+  "url": "https://github.com/biojava/biojava",
+  "sha": "65ad15fe58",
+  "dir": "biojava@65ad15fe58",
+  "module": "biojava-structure"
+ },
+ "cukes@b483e1a+cukes-http": {
+  "name": "cukes",
+  "url": "https://github.com/ctco/cukes",
+  "sha": "b483e1a8f2",
+  "dir": "cukes@b483e1a8f2",
+  "module": "cukes-http"
+ },
+ "dubbo@1f84cdc+dubbo-common": {
+  "name": "dubbo",
+  "url": "https://github.com/apache/dubbo",
+  "sha": "1f84cdcfed",
+  "dir": "dubbo@1f84cdcfed",
+  "module": "dubbo-common"
+ },
+ "dubbo@5349c13+dubbo-common": {
+  "name": "dubbo",
+  "url": "https://github.com/apache/dubbo",
+  "sha": "5349c13a36",
+  "dir": "dubbo@5349c13a36",
+  "module": "dubbo-common"
+ },
+ "dubbo@737f7a7+dubbo-cluster": {
+  "name": "dubbo",
+  "url": "https://github.com/apache/dubbo",
+  "sha": "737f7a7ea6",
+  "dir": "dubbo@737f7a7ea6",
+  "module": "dubbo-cluster"
+ },
+ "dubbo@737f7a7+dubbo-common": {
+  "name": "dubbo",
+  "url": "https://github.com/apache/dubbo",
+  "sha": "737f7a7ea6",
+  "dir": "dubbo@737f7a7ea6",
+  "module": "dubbo-common"
+ },
+ "dubbo@737f7a7+dubbo-registry-default": {
+  "name": "dubbo",
+  "url": "https://github.com/apache/dubbo",
+  "sha": "737f7a7ea6",
+  "dir": "dubbo@737f7a7ea6",
+  "module": "dubbo-registry/dubbo-registry-default"
+ },
+ "dubbo@737f7a7+dubbo-rpc-api": {
+  "name": "dubbo",
+  "url": "https://github.com/apache/dubbo",
+  "sha": "737f7a7ea6",
+  "dir": "dubbo@737f7a7ea6",
+  "module": "dubbo-rpc/dubbo-rpc-api"
+ },
+ "dubbo@737f7a7+dubbo-rpc-dubbo": {
+  "name": "dubbo",
+  "url": "https://github.com/apache/dubbo",
+  "sha": "737f7a7ea6",
+  "dir": "dubbo@737f7a7ea6",
+  "module": "dubbo-rpc/dubbo-rpc-dubbo"
+ },
+ "dubbo@737f7a7+dubbo-serialization-fst": {
+  "name": "dubbo",
+  "url": "https://github.com/apache/dubbo",
+  "sha": "737f7a7ea6",
+  "dir": "dubbo@737f7a7ea6",
+  "module": "dubbo-serialization/dubbo-serialization-fst"
+ },
+ "easyexcel@756f16e": {
+  "name": "easyexcel",
+  "url": "https://github.com/alibaba/easyexcel",
+  "sha": "756f16e42f",
+  "dir": "easyexcel@756f16e42f"
+ },
+ "hutool@12969f2+hutool-core": {
+  "name": "hutool",
+  "url": "https://github.com/dromara/hutool",
+  "sha": "12969f2483",
+  "dir": "hutool@12969f2483",
+  "module": "hutool-core"
+ },
+ "hutool@12969f2+hutool-json": {
+  "name": "hutool",
+  "url": "https://github.com/dromara/hutool",
+  "sha": "12969f2483",
+  "dir": "hutool@12969f2483",
+  "module": "hutool-json"
+ },
+ "incubator-seata@4959cfb+config": {
+  "name": "incubator-seata",
+  "url": "https://github.com/apache/incubator-seata",
+  "sha": "4959cfb490",
+  "dir": "incubator-seata@4959cfb490",
+  "module": "config"
+ },
+ "jackson-dataformat-xml@2d08f8d": {
+  "name": "jackson-dataformat-xml",
+  "url": "https://github.com/FasterXML/jackson-dataformat-xml",
+  "sha": "2d08f8d0b0",
+  "dir": "jackson-dataformat-xml@2d08f8d0b0"
+ },
+ "jboot@4bffb4d": {
+  "name": "jboot",
+  "url": "https://github.com/yangfuhai/jboot",
+  "sha": "4bffb4dff4",
+  "dir": "jboot@4bffb4dff4"
+ },
+ "junit-quickcheck@9361b6d+guava": {
+  "name": "junit-quickcheck",
+  "url": "https://github.com/pholser/junit-quickcheck",
+  "sha": "9361b6dae2",
+  "dir": "junit-quickcheck@9361b6dae2",
+  "module": "guava"
+ },
+ "light-4j@fcded16+consul": {
+  "name": "light-4j",
+  "url": "https://github.com/networknt/light-4j",
+  "sha": "fcded1683d",
+  "dir": "light-4j@fcded1683d",
+  "module": "consul"
+ },
+ "light-4j@fcded16+correlation": {
+  "name": "light-4j",
+  "url": "https://github.com/networknt/light-4j",
+  "sha": "fcded1683d",
+  "dir": "light-4j@fcded1683d",
+  "module": "correlation"
+ },
+ "light-4j@fcded16+handler": {
+  "name": "light-4j",
+  "url": "https://github.com/networknt/light-4j",
+  "sha": "fcded1683d",
+  "dir": "light-4j@fcded1683d",
+  "module": "handler"
+ },
+ "light-4j@fcded16+metrics": {
+  "name": "light-4j",
+  "url": "https://github.com/networknt/light-4j",
+  "sha": "fcded1683d",
+  "dir": "light-4j@fcded1683d",
+  "module": "metrics"
+ },
+ "light-4j@fcded16+portal-registry": {
+  "name": "light-4j",
+  "url": "https://github.com/networknt/light-4j",
+  "sha": "fcded1683d",
+  "dir": "light-4j@fcded1683d",
+  "module": "portal-registry"
+ },
+ "logging-log4j2@168aea0+log4j-core": {
+  "name": "logging-log4j2",
+  "url": "https://github.com/apache/logging-log4j2",
+  "sha": "168aea0db0",
+  "dir": "logging-log4j2@168aea0db0",
+  "module": "log4j-core"
+ },
+ "logging-log4j2@2c83340+log4j-core": {
+  "name": "logging-log4j2",
+  "url": "https://github.com/apache/logging-log4j2",
+  "sha": "2c83340067",
+  "dir": "logging-log4j2@2c83340067",
+  "module": "log4j-core"
+ },
+ "logging-log4j2@3de64e8+log4j-core": {
+  "name": "logging-log4j2",
+  "url": "https://github.com/apache/logging-log4j2",
+  "sha": "3de64e8ccd",
+  "dir": "logging-log4j2@3de64e8ccd",
+  "module": "log4j-core"
+ },
+ "logging-log4j2@d6bf69a+log4j-core": {
+  "name": "logging-log4j2",
+  "url": "https://github.com/apache/logging-log4j2",
+  "sha": "d6bf69a55c",
+  "dir": "logging-log4j2@d6bf69a55c",
+  "module": "log4j-core"
+ },
+ "marine-api@af00038": {
+  "name": "marine-api",
+  "url": "https://github.com/ktuukkan/marine-api",
+  "sha": "af0003847d",
+  "dir": "marine-api@af0003847d"
+ },
+ "nacos@5256722+api": {
+  "name": "nacos",
+  "url": "https://github.com/alibaba/nacos",
+  "sha": "525672272e",
+  "dir": "nacos@525672272e",
+  "module": "api"
+ },
+ "openpojo@9badbcc": {
+  "name": "openpojo",
+  "url": "https://github.com/openpojo/openpojo",
+  "sha": "9badbcc459",
+  "dir": "openpojo@9badbcc459"
+ },
+ "querydsl@2bf234c+querydsl-hibernate-search": {
+  "name": "querydsl",
+  "url": "https://github.com/querydsl/querydsl",
+  "sha": "2bf234caf7",
+  "dir": "querydsl@2bf234caf7",
+  "module": "querydsl-hibernate-search"
+ },
+ "riptide@8277e11+riptide-spring-boot-starter": {
+  "name": "riptide",
+  "url": "https://github.com/zalando/riptide",
+  "sha": "8277e11fc0",
+  "dir": "riptide@8277e11fc0",
+  "module": "riptide-spring-boot-starter"
+ },
+ "rrd4j@5e0c9c7": {
+  "name": "rrd4j",
+  "url": "https://github.com/rrd4j/rrd4j",
+  "sha": "5e0c9c7e13",
+  "dir": "rrd4j@5e0c9c7e13"
+ },
+ "secor@0927a12": {
+  "name": "secor",
+  "url": "https://github.com/pinterest/secor",
+  "sha": "0927a127e3",
+  "dir": "secor@0927a127e3"
+ },
+ "shardingsphere-elasticjob@b022898+elastic-job-lite-core": {
+  "name": "shardingsphere-elasticjob",
+  "url": "https://github.com/apache/shardingsphere-elasticjob",
+  "sha": "b022898ef1",
+  "dir": "shardingsphere-elasticjob@b022898ef1",
+  "module": "elastic-job-lite-core"
+ },
+ "shenyu@10375c5+shenyu-client-springmvc": {
+  "name": "shenyu",
+  "url": "https://github.com/apache/shenyu",
+  "sha": "10375c5204",
+  "dir": "shenyu@10375c5204",
+  "module": "shenyu-client/shenyu-client-http/shenyu-client-springmvc"
+ },
+ "shenyu@6d6115a+shenyu-plugin": {
+  "name": "shenyu",
+  "url": "https://github.com/apache/shenyu",
+  "sha": "6d6115a10c",
+  "dir": "shenyu@6d6115a10c",
+  "module": "shenyu-plugin"
+ },
+ "shenyu@6d6115a+shenyu-protocol": {
+  "name": "shenyu",
+  "url": "https://github.com/apache/shenyu",
+  "sha": "6d6115a10c",
+  "dir": "shenyu@6d6115a10c",
+  "module": "shenyu-protocol"
+ },
+ "skywalking@edf0bce+apm-datacarrier": {
+  "name": "skywalking",
+  "url": "https://github.com/apache/skywalking",
+  "sha": "edf0bce37f",
+  "dir": "skywalking@edf0bce37f",
+  "module": "apm-commons/apm-datacarrier"
+ },
+ "spring-data-envers@5637994": {
+  "name": "spring-data-envers",
+  "url": "https://github.com/spring-projects/spring-data-envers",
+  "sha": "5637994be3",
+  "dir": "spring-data-envers@5637994be3"
+ },
+ "spring-ws@e8d89c9+spring-ws-security": {
+  "name": "spring-ws",
+  "url": "https://github.com/spring-projects/spring-ws",
+  "sha": "e8d89c9eb0",
+  "dir": "spring-ws@e8d89c9eb0",
+  "module": "spring-ws-security"
+ },
+ "tessera@ecdd1a2+eclipselink-utils": {
+  "name": "tessera",
+  "url": "https://github.com/ConsenSys/tessera",
+  "sha": "ecdd1a2ce6",
+  "dir": "tessera@ecdd1a2ce6",
+  "module": "eclipselink-utils"
+ },
+ "tessera@ecdd1a2+tessera-partyinfo": {
+  "name": "tessera",
+  "url": "https://github.com/ConsenSys/tessera",
+  "sha": "ecdd1a2ce6",
+  "dir": "tessera@ecdd1a2ce6",
+  "module": "tessera-partyinfo"
+ },
+ "unix4j@367da7d+unix4j-command": {
+  "name": "unix4j",
+  "url": "https://github.com/tools4j/unix4j",
+  "sha": "367da7d262",
+  "dir": "unix4j@367da7d262",
+  "module": "unix4j-core/unix4j-command"
+ },
+ "wikidata-toolkit@20de6f7+wdtk-dumpfiles": {
+  "name": "wikidata-toolkit",
+  "url": "https://github.com/wikidata/wikidata-toolkit",
+  "sha": "20de6f7f12",
+  "dir": "wikidata-toolkit@20de6f7f12",
+  "module": "wdtk-dumpfiles"
+ },
+ "wikidata-toolkit@20de6f7+wdtk-util": {
+  "name": "wikidata-toolkit",
+  "url": "https://github.com/wikidata/wikidata-toolkit",
+  "sha": "20de6f7f12",
+  "dir": "wikidata-toolkit@20de6f7f12",
+  "module": "wdtk-util"
+ },
+ "GoodData-CL@58728ec+connector": {
+  "name": "GoodData-CL",
+  "url": "https://github.com/gooddata/GoodData-CL",
+  "sha": "58728ec3e5",
+  "dir": "GoodData-CL@58728ec3e5",
+  "module": "connector"
+ },
+ "Sentinel@051d583+sentinel-reactor-sofa-rpc-adatper": {
+  "name": "Sentinel",
+  "url": "https://github.com/alibaba/Sentinel",
+  "sha": "051d583fd8",
+  "dir": "Sentinel@051d583fd8",
+  "module": "sentinel-adapter/sentinel-reactor-adapter/sentinel-reactor-sofa-rpc-adatper"
+ },
+ "Sentinel@051d583+sentinel-annotation-aspectj": {
+  "name": "Sentinel",
+  "url": "https://github.com/alibaba/Sentinel",
+  "sha": "051d583fd8",
+  "dir": "Sentinel@051d583fd8",
+  "module": "sentinel-extension/sentinel-annotation-aspectj"
+ },
+ "Sentinel@0a34fc4+sentinel-jax-rs-adapter": {
+  "name": "Sentinel",
+  "url": "https://github.com/alibaba/Sentinel",
+  "sha": "0a34fc4d11",
+  "dir": "Sentinel@0a34fc4d11",
+  "module": "sentinel-adapter/sentinel-jax-rs-adapter"
+ },
+ "admiral@e4b0293+request": {
+  "name": "admiral",
+  "url": "https://github.com/vmware/admiral",
+  "sha": "e4b02936cc",
+  "dir": "admiral@e4b02936cc",
+  "module": "request"
+ },
+ "alien4cloud@eb57d0f+alien4cloud-security": {
+  "name": "alien4cloud",
+  "url": "https://github.com/alien4cloud/alien4cloud",
+  "sha": "eb57d0feca",
+  "dir": "alien4cloud@eb57d0feca",
+  "module": "alien4cloud-security"
+ },
+ "archiva@292dbe1+archiva-repository-layer": {
+  "name": "archiva",
+  "url": "https://github.com/apache/archiva",
+  "sha": "292dbe1bb4",
+  "dir": "archiva@292dbe1bb4",
+  "module": "archiva-modules/archiva-base/archiva-repository-layer"
+ },
+ "cloud-slang@4892357+cloudslang-content-verifier": {
+  "name": "cloud-slang",
+  "url": "https://github.com/CloudSlang/cloud-slang",
+  "sha": "4892357078",
+  "dir": "cloud-slang@4892357078",
+  "module": "cloudslang-content-verifier"
+ },
+ "cloud-slang@4892357+cloudslang-entities": {
+  "name": "cloud-slang",
+  "url": "https://github.com/CloudSlang/cloud-slang",
+  "sha": "4892357078",
+  "dir": "cloud-slang@4892357078",
+  "module": "cloudslang-entities"
+ },
+ "cloud-slang@4892357+cloudslang-runtime": {
+  "name": "cloud-slang",
+  "url": "https://github.com/CloudSlang/cloud-slang",
+  "sha": "4892357078",
+  "dir": "cloud-slang@4892357078",
+  "module": "cloudslang-runtime"
+ },
+ "cxf@6992589+core": {
+  "name": "cxf",
+  "url": "https://github.com/apache/cxf",
+  "sha": "69925893ed",
+  "dir": "cxf@69925893ed",
+  "module": "core"
+ },
+ "dropwizard@07dfaed+dropwizard-logging": {
+  "name": "dropwizard",
+  "url": "https://github.com/dropwizard/dropwizard",
+  "sha": "07dfaed697",
+  "dir": "dropwizard@07dfaed697",
+  "module": "dropwizard-logging"
+ },
+ "easy-retry@16e0c41+easy-retry-extensions": {
+  "name": "easy-retry",
+  "url": "https://github.com/alibaba/easy-retry",
+  "sha": "16e0c41563",
+  "dir": "easy-retry@16e0c41563",
+  "module": "easy-retry-extensions"
+ },
+ "fastjson@a7f1f5c": {
+  "name": "fastjson",
+  "url": "https://github.com/alibaba/fastjson",
+  "sha": "a7f1f5c4ac",
+  "dir": "fastjson@a7f1f5c4ac"
+ },
+ "hsac-fitnesse-fixtures@a64c18d": {
+  "name": "hsac-fitnesse-fixtures",
+  "url": "https://github.com/fhoeben/hsac-fitnesse-fixtures",
+  "sha": "a64c18d9c4",
+  "dir": "hsac-fitnesse-fixtures@a64c18d9c4"
+ },
+ "http-request@2d62a3e+lib": {
+  "name": "http-request",
+  "url": "https://github.com/kevinsawicki/http-request",
+  "sha": "2d62a3e9da",
+  "dir": "http-request@2d62a3e9da",
+  "module": "lib"
+ },
+ "incubator-seata@4959cfb+common": {
+  "name": "incubator-seata",
+  "url": "https://github.com/apache/incubator-seata",
+  "sha": "4959cfb490",
+  "dir": "incubator-seata@4959cfb490",
+  "module": "common"
+ },
+ "jackrabbit-oak@11985b3+oak-core": {
+  "name": "jackrabbit-oak",
+  "url": "https://github.com/apache/jackrabbit-oak",
+  "sha": "11985b3fbb",
+  "dir": "jackrabbit-oak@11985b3fbb",
+  "module": "oak-core"
+ },
+ "jackson-databind@9b11650": {
+  "name": "jackson-databind",
+  "url": "https://github.com/FasterXML/jackson-databind",
+  "sha": "9b11650a6c",
+  "dir": "jackson-databind@9b11650a6c"
+ },
+ "java@e19a0ec+spring": {
+  "name": "java",
+  "url": "https://github.com/kubernetes-client/java",
+  "sha": "e19a0ecbc9",
+  "dir": "java@e19a0ecbc9",
+  "module": "spring"
+ },
+ "java-monitoring-client-library@3212364+metrics": {
+  "name": "java-monitoring-client-library",
+  "url": "https://github.com/google/java-monitoring-client-library",
+  "sha": "3212364c3e",
+  "dir": "java-monitoring-client-library@3212364c3e",
+  "module": "metrics"
+ },
+ "jnr-posix@dbda72c": {
+  "name": "jnr-posix",
+  "url": "https://github.com/jnr/jnr-posix",
+  "sha": "dbda72ce19",
+  "dir": "jnr-posix@dbda72ce19"
+ },
+ "ormlite-core@632b87c": {
+  "name": "ormlite-core",
+  "url": "https://github.com/j256/ormlite-core",
+  "sha": "632b87c2a4",
+  "dir": "ormlite-core@632b87c2a4"
+ },
+ "remoting@abf0455": {
+  "name": "remoting",
+  "url": "https://github.com/jenkinsci/remoting",
+  "sha": "abf0455a68",
+  "dir": "remoting@abf0455a68"
+ },
+ "rest-assured@bbede9f+spring-web-test-client": {
+  "name": "rest-assured",
+  "url": "https://github.com/rest-assured/rest-assured",
+  "sha": "bbede9fff7",
+  "dir": "rest-assured@bbede9fff7",
+  "module": "spring-web-test-client"
+ },
+ "secor@a76fe9f": {
+  "name": "secor",
+  "url": "https://github.com/pinterest/secor",
+  "sha": "a76fe9fedf",
+  "dir": "secor@a76fe9fedf"
+ },
+ "secor@d7ad8a0": {
+  "name": "secor",
+  "url": "https://github.com/pinterest/secor",
+  "sha": "d7ad8a0819",
+  "dir": "secor@d7ad8a0819"
+ },
+ "servicecomb-java-chassis@ec76b1a+generator-core": {
+  "name": "servicecomb-java-chassis",
+  "url": "https://github.com/apache/servicecomb-java-chassis",
+  "sha": "ec76b1a157",
+  "dir": "servicecomb-java-chassis@ec76b1a157",
+  "module": "swagger/swagger-generator/generator-core"
+ },
+ "spring-cloud-alibaba@add08b6+spring-cloud-starter-alibaba-nacos-config": {
+  "name": "spring-cloud-alibaba",
+  "url": "https://github.com/alibaba/spring-cloud-alibaba",
+  "sha": "add08b6822",
+  "dir": "spring-cloud-alibaba@add08b6822",
+  "module": "spring-cloud-alibaba-starters/spring-cloud-starter-alibaba-nacos-config"
+ },
+ "spring-cloud-kubernetes@3351926+spring-cloud-kubernetes-configserver": {
+  "name": "spring-cloud-kubernetes",
+  "url": "https://github.com/spring-cloud/spring-cloud-kubernetes",
+  "sha": "3351926041",
+  "dir": "spring-cloud-kubernetes@3351926041",
+  "module": "spring-cloud-kubernetes-controllers/spring-cloud-kubernetes-configserver"
+ },
+ "spring-data-ebean@dd11b97": {
+  "name": "spring-data-ebean",
+  "url": "https://github.com/hexagonframework/spring-data-ebean",
+  "sha": "dd11b97654",
+  "dir": "spring-data-ebean@dd11b97654"
+ },
+ "undertow@d0efffa+websockets-jsr": {
+  "name": "undertow",
+  "url": "https://github.com/undertow-io/undertow",
+  "sha": "d0efffad5d",
+  "dir": "undertow@d0efffad5d",
+  "module": "websockets-jsr"
+ },
+ "vertx-mqtt@c8213e0": {
+  "name": "vertx-mqtt",
+  "url": "https://github.com/vert-x3/vertx-mqtt",
+  "sha": "c8213e0f41",
+  "dir": "vertx-mqtt@c8213e0f41"
+ },
+ "visualee@88732d9+visualee": {
+  "name": "visualee",
+  "url": "https://github.com/Thomas-S-B/visualee",
+  "sha": "88732d9dbe",
+  "dir": "visualee@88732d9dbe",
+  "module": "visualee"
+ }
+}

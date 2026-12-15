@@ -1,0 +1,13 @@
+project,test,pr,n_fail,n_pass,n_gt
+marine-api@af00038,net.sf.marineapi.ais.event.AbstractAISMessageListenerTest#testBasicListenerWithUnexpectedMessage,109,1,31,0
+marine-api@af00038,net.sf.marineapi.ais.event.AbstractAISMessageListenerTest#testConstructor,109,1,31,0
+marine-api@af00038,net.sf.marineapi.ais.event.AbstractAISMessageListenerTest#testGenericsListener,109,1,31,0
+marine-api@af00038,net.sf.marineapi.ais.event.AbstractAISMessageListenerTest#testGenericsListenerDefaultConstructorThrows,109,1,31,0
+marine-api@af00038,net.sf.marineapi.ais.event.AbstractAISMessageListenerTest#testOnMessageWithExpectedMessage,109,1,31,0
+marine-api@af00038,net.sf.marineapi.ais.event.AbstractAISMessageListenerTest#testParametrizedConstructor,109,0,0,0
+marine-api@af00038,net.sf.marineapi.ais.event.AbstractAISMessageListenerTest#testSequenceListener,109,0,0,0
+marine-api@af00038,net.sf.marineapi.ais.event.AbstractAISMessageListenerTest#testSequenceListenerWithIncorrectOrder,109,0,0,0
+marine-api@af00038,net.sf.marineapi.ais.event.AbstractAISMessageListenerTest#testSequenceListenerWithMixedOrder,109,0,0,0
+marine-api@af00038,net.sf.marineapi.ais.parser.AISMessageFactoryTest#testCreate,109,0,0,0
+marine-api@af00038,net.sf.marineapi.ais.parser.AISMessageFactoryTest#testCreateWithIncorrectOrder,109,0,0,0
+marine-api@af00038,net.sf.marineapi.ais.parser.AISMessageFactoryTest#testCreateWithTwo,109,0,0,0

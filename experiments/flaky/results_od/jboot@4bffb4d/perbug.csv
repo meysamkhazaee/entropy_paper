@@ -1,0 +1,7 @@
+project,test,pr,n_fail,n_pass,n_gt
+jboot@4bffb4d,io.jboot.test.cache.caffeine.CaffeineTester#testDue,117,0,0,2
+jboot@4bffb4d,io.jboot.test.cache.caffeine.CaffeineTester#testGet,117,0,0,2
+jboot@4bffb4d,io.jboot.test.cache.caffeine.CaffeineTester#testPut,117,0,0,2
+jboot@4bffb4d,io.jboot.test.cache.caffeine.CaffeineTester#testTtl,117,0,0,2
+jboot@4bffb4d,io.jboot.test.cache.ehcache.EhCacheTester#testGet,117,0,0,2
+jboot@4bffb4d,io.jboot.test.cache.ehcache.EhCacheTester#testPut,117,0,0,2

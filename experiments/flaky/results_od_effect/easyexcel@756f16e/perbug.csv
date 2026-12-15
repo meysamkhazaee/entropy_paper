@@ -1,0 +1,3 @@
+project,test,pr,n_fail,n_pass,n_gt
+easyexcel@756f16e,com.alibaba.easyexcel.test.core.simple.SimpleDataTest#t03SynchronousRead07,1684,0,0,1
+easyexcel@756f16e,com.alibaba.easyexcel.test.core.simple.SimpleDataTest#t04SynchronousRead03,1684,0,0,1

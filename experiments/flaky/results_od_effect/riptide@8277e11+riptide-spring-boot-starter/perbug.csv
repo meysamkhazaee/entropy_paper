@@ -1,0 +1,2 @@
+project,test,pr,n_fail,n_pass,n_gt
+riptide@8277e11+riptide-spring-boot-starter,org.zalando.riptide.spring.metrics.MetricsTest#shouldRecordRequests,1020,2,6,0

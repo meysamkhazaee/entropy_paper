@@ -42,7 +42,7 @@ if __name__ == "__main__":
     if len(sys.argv) > 3 and sys.argv[3] == "ablations":  # n-gram ablations: memory heavy, fewer workers
         preds = {**ablations(), **{f"abl_ptng2_{k}": functools.partial(dev.predictor, cfg=M.Cfg(**{**c.__dict__, "score_level": "pt+ng2"}))
                                     for k, c in configs().items() if c.tau in (0.3, 0.5, 0.9) and c.cap == 0 and c.core == 1.0}}
-        jobs = 3 if which == "siemens" else 1
+        jobs = 3
     else:
         preds = {**B.BASELINES, **{k: functools.partial(dev.predictor, cfg=c) for k, c in configs().items()}}
         jobs = 6 if which == "siemens" else 8

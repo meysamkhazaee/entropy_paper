@@ -1,0 +1,4 @@
+project,test,pr,n_fail,n_pass,n_gt
+Sentinel@7e2fa45+sentinel-core,com.alibaba.csp.sentinel.config.SentinelConfigTest#testDefaultConfig,1859,0,0,4
+Sentinel@7e2fa45+sentinel-core,com.alibaba.csp.sentinel.TracerTest#setExceptionsToIgnore,1859,0,0,4
+Sentinel@7e2fa45+sentinel-core,com.alibaba.csp.sentinel.TracerTest#setExceptionsToTrace,1859,0,0,4

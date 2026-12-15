@@ -1,0 +1,3 @@
+project,test,pr,n_fail,n_pass,n_gt
+jackrabbit-oak@11985b3+oak-core,org.apache.jackrabbit.oak.plugins.index.property.OrderedPropertyIndexProviderTest#multipleQueryRuns,1220,1,31,0
+jackrabbit-oak@11985b3+oak-core,org.apache.jackrabbit.oak.plugins.index.property.OrderedPropertyIndexProviderTest#singleQueryRun,1220,1,31,0

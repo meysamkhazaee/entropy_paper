@@ -1,0 +1,3 @@
+project,test,pr,n_fail,n_pass,n_gt
+skywalking@edf0bce+apm-datacarrier,org.apache.skywalking.apm.commons.datacarrier.consumer#testConsumerLessThanChannel,5846,0,0,2
+skywalking@edf0bce+apm-datacarrier,org.apache.skywalking.apm.commons.datacarrier.consumer#testConsumerMoreThanChannel,5846,0,0,2

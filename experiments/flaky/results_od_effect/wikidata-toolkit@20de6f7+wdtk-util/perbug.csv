@@ -1,0 +1,3 @@
+project,test,pr,n_fail,n_pass,n_gt
+wikidata-toolkit@20de6f7+wdtk-util,org.wikidata.wdtk.util.DirectoryManagerFactoryTest#createDefaultDirectoryManagerPath,485,1,18,0
+wikidata-toolkit@20de6f7+wdtk-util,org.wikidata.wdtk.util.DirectoryManagerFactoryTest#createDirectoryManagerIoException,485,1,19,0

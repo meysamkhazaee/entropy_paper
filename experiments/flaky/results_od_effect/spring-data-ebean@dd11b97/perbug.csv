@@ -1,0 +1,2 @@
+project,test,pr,n_fail,n_pass,n_gt
+spring-data-ebean@dd11b97,org.springframework.data.ebean.repository.UserRepositoryIntegrationTest#deleteById,8,0,0,1

@@ -1,0 +1,3 @@
+project,test,pr,n_fail,n_pass,n_gt
+hutool@12969f2+hutool-core,cn.hutool.core.text.StrJoinerTest#joinMultiArrayTest,1883,0,0,2
+hutool@12969f2+hutool-core,cn.hutool.core.util.JAXBUtilTest#beanToXmlTest,1851,0,0,2

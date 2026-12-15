@@ -28,7 +28,7 @@ summary tables.
 | 2 | Dataset generation: Siemens (full), Defects4J (staged), BugsInPy/GrowingBugs, extra benchmarks from Phase 1; dataset statistics | scripts, manifests, stats tables | Siemens done (`reports/phase2_siemens.md`, `scripts/phase2_siemens/`); Defects4J pending |
 | 3 | Baselines: re-implement CC-detection baselines on the same traces; reuse published code/results where available | `baselines/` + tests | pending |
 | 4 | Main experiments: datasets × N=1..5 × basic/enhanced × baselines; Wilcoxon + Cliff's δ | generated tables/figures + scripts | pending |
-| 5 | Method improvement: error analysis, adaptive clustering threshold, smoothing, EFL+SBFL fusion, multi-fault; one branch + ablation per idea; tuning on held-out split | ablation tables | started early: CC-detection improvement on Siemens before Defects4J; Defects4J is the held-out test set |
+| 5 | Method improvement: error analysis, adaptive clustering threshold, smoothing, EFL+SBFL fusion, multi-fault; one branch + ablation per idea; tuning on held-out split | ablation tables | pre-registered FPCC evaluation done (`reports/phase5_method.md`): beats label-free baselines per bug and on Siemens, not on pooled D4J F1, no FL gain; below TriCoCo/EVANS |
 | 6 | Paper: LaTeX in venue template, threats to validity, reproducibility package | `paper/` | pending |
 
 ## Status notes

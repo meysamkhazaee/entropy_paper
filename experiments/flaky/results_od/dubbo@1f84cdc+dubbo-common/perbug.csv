@@ -1,0 +1,11 @@
+project,test,pr,n_fail,n_pass,n_gt
+dubbo@1f84cdc+dubbo-common,org.apache.dubbo.common.threadlocal.InternalThreadLocalTest#testInternalThreadLocal,13361,0,0,0
+dubbo@1f84cdc+dubbo-common,org.apache.dubbo.common.threadlocal.InternalThreadLocalTest#testInternalThreadLocalMapExpand,13361,0,0,0
+dubbo@1f84cdc+dubbo-common,org.apache.dubbo.common.threadlocal.InternalThreadLocalTest#testMultiThreadSetAndGet,13361,0,0,0
+dubbo@1f84cdc+dubbo-common,org.apache.dubbo.common.threadlocal.InternalThreadLocalTest#testOnRemove,13361,0,0,0
+dubbo@1f84cdc+dubbo-common,org.apache.dubbo.common.threadlocal.InternalThreadLocalTest#testPerformance,13361,0,0,0
+dubbo@1f84cdc+dubbo-common,org.apache.dubbo.common.threadlocal.InternalThreadLocalTest#testPerformanceTradition,13361,0,0,0
+dubbo@1f84cdc+dubbo-common,org.apache.dubbo.common.threadlocal.InternalThreadLocalTest#testRemove,13361,0,0,0
+dubbo@1f84cdc+dubbo-common,org.apache.dubbo.common.threadlocal.InternalThreadLocalTest#testRemoveAll,13361,0,0,0
+dubbo@1f84cdc+dubbo-common,org.apache.dubbo.common.threadlocal.InternalThreadLocalTest#testSetAndGet,13361,0,0,0
+dubbo@1f84cdc+dubbo-common,org.apache.dubbo.common.threadlocal.InternalThreadLocalTest#testSize,13361,0,0,0

@@ -1,0 +1,2 @@
+project,test,pr,n_fail,n_pass,n_gt
+hutool@12969f2+hutool-json,cn.hutool.json.xml.XMLTest#toXmlTest,1874,0,0,3

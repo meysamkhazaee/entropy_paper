@@ -1,0 +1,3 @@
+project,test,pr,n_fail,n_pass,n_gt
+junit-quickcheck-gen,com.pholser.junit.quickcheck.generator.java.util.SetOfSuperFloatPropertyParameterTest#producesExpectedRandomValues,521,16,45,0
+junit-quickcheck-gen,com.pholser.junit.quickcheck.generator.java.util.SetOfSuperFloatPropertyParameterTest#verifyInteractionWithRandomness,521,16,45,0

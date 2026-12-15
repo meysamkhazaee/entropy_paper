@@ -1,0 +1,2 @@
+project,test,pr,n_fail,n_pass,n_gt
+dubbo@737f7a7+dubbo-serialization-fst,org.apache.dubbo.common.serialize.fst.FstObjectInputTest#testEmptyByteArrayForEmptyInput,2815,10,5,0

@@ -1,0 +1,2 @@
+project,test,pr,n_fail,n_pass,n_gt
+cukes@b483e1a+cukes-http,lv.ctco.cukes.http.facade.HttpAssertionFacadeImplTest#shouldReturnBodyWhenEnabledAndNoMax,157,0,0,1

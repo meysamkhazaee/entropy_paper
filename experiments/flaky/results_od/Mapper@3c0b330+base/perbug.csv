@@ -1,0 +1,5 @@
+project,test,pr,n_fail,n_pass,n_gt
+Mapper@3c0b330+base,tk.mybatis.mapper.test.country.TestDeleteByPrimaryKey#testDynamicDelete,838,0,0,0
+Mapper@3c0b330+base,tk.mybatis.mapper.test.country.TestDeleteByPrimaryKey#testDynamicDeleteEntity,838,0,0,0
+Mapper@3c0b330+base,tk.mybatis.mapper.test.country.TestDeleteByPrimaryKey#testDynamicDeleteException,838,0,0,0
+Mapper@3c0b330+base,tk.mybatis.mapper.test.country.TestDeleteByPrimaryKey#testDynamicDeleteMap,838,0,0,0

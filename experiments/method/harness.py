@@ -10,6 +10,7 @@ Protocol (paper/preregistration.md):
 from __future__ import annotations
 
 import json
+import os
 from dataclasses import dataclass, field
 from functools import cached_property
 from pathlib import Path
@@ -19,7 +20,7 @@ import scipy.sparse as sp
 
 EP = Path(__file__).resolve().parents[2]
 FEATURES = EP / "work" / "method" / "features"
-FEATURES_D4J = EP / "work" / "method" / "features_full"
+FEATURES_D4J = Path(os.environ.get("EFL_FEATURES_D4J", EP / "work" / "method" / "features_full"))
 FORMULAS = ("ochiai", "dstar2", "op2", "barinel")
 
 

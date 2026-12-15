@@ -1,0 +1,12 @@
+project,test,pr,n_fail,n_pass,n_gt
+jboot@4bffb4d,io.jboot.test.cache.caffeine.CaffeineTester#testDue,117,0,0,2
+jboot@4bffb4d,io.jboot.test.cache.caffeine.CaffeineTester#testGet,117,0,0,2
+jboot@4bffb4d,io.jboot.test.cache.caffeine.CaffeineTester#testPut,117,0,0,2
+jboot@4bffb4d,io.jboot.test.cache.caffeine.CaffeineTester#testTtl,117,0,0,2
+jboot@4bffb4d,io.jboot.test.cache.ehcache.EhCacheTester#testGet,117,0,0,2
+jboot@4bffb4d,io.jboot.test.cache.ehcache.EhCacheTester#testPut,117,0,0,2
+jboot@4bffb4d,io.jboot.test.cache.j2cache.J2CacheTester#testGet,97,0,0,0
+jboot@4bffb4d,io.jboot.test.cache.j2cache.J2CacheTester#testPut,97,0,0,0
+jboot@4bffb4d,io.jboot.test.cache.redis.RedisCacheTester#testCacheType,97,0,0,0
+jboot@4bffb4d,io.jboot.test.cache.redis.RedisCacheTester#testGet,97,0,0,0
+jboot@4bffb4d,io.jboot.test.cache.redis.RedisCacheTester#testPut,97,0,0,0

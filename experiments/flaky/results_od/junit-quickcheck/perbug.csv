@@ -1,0 +1,2 @@
+project,test,pr,n_fail,n_pass,n_gt
+junit-quickcheck,com.pholser.junit.quickcheck.UsualJUnitMachineryOnPropertyBasedTest#orderingOfStatements,288,0,0,1

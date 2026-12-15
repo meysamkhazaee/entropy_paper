@@ -1,0 +1,103 @@
+{
+ "commons-lang": {
+  "url": "https://github.com/apache/commons-lang",
+  "sha": "7c32e52765"
+ },
+ "commons-collections": {
+  "url": "https://github.com/apache/commons-collections",
+  "sha": "371313a2e4"
+ },
+ "commons-collections@81e3a7ec04": {
+  "name": "commons-collections",
+  "url": "https://github.com/apache/commons-collections",
+  "sha": "81e3a7ec04"
+ },
+ "JSON-java": {
+  "url": "https://github.com/stleary/JSON-java",
+  "sha": "8353b9c3f0"
+ },
+ "fastjson": {
+  "url": "https://github.com/alibaba/fastjson",
+  "sha": "e05e9c5e4b"
+ },
+ "ormlite-core": {
+  "url": "https://github.com/j256/ormlite-core",
+  "sha": "f75ab557d9"
+ },
+ "jackson-databind": {
+  "url": "https://github.com/FasterXML/jackson-databind",
+  "sha": "b056c49a2a"
+ },
+ "jackson-databind@f279b1bfda": {
+  "name": "jackson-databind",
+  "url": "https://github.com/FasterXML/jackson-databind",
+  "sha": "f279b1bfda"
+ },
+ "typescript-generator": {
+  "url": "https://github.com/vojtechhabarta/typescript-generator",
+  "sha": "caef58bfe5",
+  "module": "typescript-generator-core"
+ },
+ "junit-quickcheck": {
+  "url": "https://github.com/pholser/junit-quickcheck",
+  "sha": "9361b6dae2",
+  "module": "core"
+ },
+ "junit-quickcheck-gen": {
+  "name": "junit-quickcheck",
+  "dir": "junit-quickcheck",
+  "url": "https://github.com/pholser/junit-quickcheck",
+  "sha": "9361b6dae2",
+  "module": "generators"
+ },
+ "mockserver": {
+  "url": "https://github.com/mock-server/mockserver",
+  "sha": "3009f363b8",
+  "module": "mockserver-core"
+ },
+ "crane4j": {
+  "url": "https://github.com/opengoofy/crane4j",
+  "sha": "b65f732454",
+  "module": "crane4j-core"
+ },
+ "esper": {
+  "url": "https://github.com/espertechinc/esper",
+  "sha": "50eddcdc2e",
+  "module": "common"
+ },
+ "zerocode": {
+  "url": "https://github.com/authorjapps/zerocode",
+  "sha": "6ef5f20eaf",
+  "module": "core"
+ },
+ "cucumber-jvm": {
+  "url": "https://github.com/cucumber/cucumber-jvm",
+  "sha": "1a6c5a6052",
+  "module": "cucumber-core"
+ },
+ "rest-assured": {
+  "url": "https://github.com/rest-assured/rest-assured",
+  "sha": "d3602d9a24",
+  "module": "json-path"
+ },
+ "swagger-core": {
+  "url": "https://github.com/swagger-api/swagger-core",
+  "sha": "8767cea022",
+  "module": "modules/swagger-core"
+ },
+ "light-4j": {
+  "url": "https://github.com/networknt/light-4j",
+  "sha": "75ad2d415c",
+  "module": "header"
+ },
+ "hippo4j": {
+  "url": "https://github.com/opengoofy/hippo4j",
+  "sha": "cf854b3cb3",
+  "module": "infra/common"
+ },
+ "dropwizard": {
+  "url": "https://github.com/dropwizard/dropwizard",
+  "sha": "df39fdeed1",
+  "module": "dropwizard-health"
+ }
+}

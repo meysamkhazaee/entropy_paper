@@ -1,0 +1,2 @@
+project,test,pr,n_fail,n_pass,n_gt
+cloud-slang@4892357+cloudslang-runtime,io.cloudslang.lang.runtime.steps.ExecutableStepsTest#testBoundInputEvent,1462,2,31,0
