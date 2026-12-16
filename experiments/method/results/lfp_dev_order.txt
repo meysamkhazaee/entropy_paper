@@ -1,0 +1,24 @@
+spectra                    F1 pooled 0.241  per-bug 0.435 | MFR    87.0 median   16.2 Top1/3/5/10 11/23/25/33 (n=76) nll 3.98
+     F1 vs FPCC +20/-29 p=0.099;  rank vs Ochiai +37/-24 p=0.01
+spectra+order              F1 pooled 0.428  per-bug 0.516 | MFR   102.2 median   13.5 Top1/3/5/10 10/23/30/37 (n=76) nll 3.95
+     F1 vs FPCC +31/-23 p=0.54;  rank vs Ochiai +40/-26 p=0.015
+spectra+names              F1 pooled 0.486  per-bug 0.622 | MFR    69.9 median    9.5 Top1/3/5/10 11/23/30/39 (n=76) nll 3.63
+     F1 vs FPCC +39/-17 p=0.006;  rank vs Ochiai +47/-14 p=4.4e-05
+spectra+names+order        F1 pooled 0.393  per-bug 0.583 | MFR    83.4 median    9.0 Top1/3/5/10 11/26/31/39 (n=76) nll 3.66
+     F1 vs FPCC +37/-18 p=0.059;  rank vs Ochiai +43/-23 p=0.0016
+spectra+order - recency    F1 pooled 0.315  per-bug 0.507 | MFR    94.6 median   10.5 Top1/3/5/10 13/26/32/38 (n=76) nll 3.90
+     F1 vs FPCC +26/-26 p=0.88;  rank vs Ochiai +48/-17 p=0.00021
+spectra+order - surprisal  F1 pooled 0.418  per-bug 0.479 | MFR    98.8 median   16.5 Top1/3/5/10 9/20/26/34 (n=76) nll 4.05
+     F1 vs FPCC +26/-25 p=0.83;  rank vs Ochiai +36/-32 p=0.1
+spectra+order - transitions F1 pooled 0.426  per-bug 0.516 | MFR    97.9 median   15.0 Top1/3/5/10 10/23/30/37 (n=76) nll 3.95
+     F1 vs FPCC +31/-26 p=0.64;  rank vs Ochiai +39/-27 p=0.014
+order only                 F1 pooled 0.339  per-bug 0.505 | MFR   177.1 median   17.0 Top1/3/5/10 8/18/22/35 (n=76) nll 4.28
+     F1 vs FPCC +32/-23 p=0.77;  rank vs Ochiai +35/-34 p=0.48
+names+order - surprisal    F1 pooled 0.396  per-bug 0.597 | MFR    78.1 median    9.0 Top1/3/5/10 9/22/27/40 (n=76) nll 3.70
+     F1 vs FPCC +37/-17 p=0.025;  rank vs Ochiai +44/-22 p=0.00059
+spectra+order vs spectra: F1 +30/-17 p=0.0084; rank +28/-33 p=0.54
+spectra+names+order vs spectra+names: F1 +16/-29 p=0.082; rank +29/-34 p=0.3
+spectra+names+order vs spectra+order: F1 +31/-7 p=0.00051; rank +38/-14 p=0.011
+spectra+order vs spectra+order - surprisal: F1 +27/-13 p=0.062; rank +27/-29 p=0.9
+spectra+order weights: op2=+0.44 m_best=+0.44 f_best=+0.34 core=+0.32 ig_val=-0.30 o_tr_och=+0.29 f_ig=+0.28 init=-0.28 ef_rate=+0.26 ig=+0.26 o_sur_mean=+0.23 o_rec_m=+0.23 f_och=+0.21 ep_rate=-0.18 dstar=+0.17 o_fst=+0.15
+spectra+names+order weights: nm_class=+0.74 op2=+0.41 m_best=+0.41 core=+0.31 f_best=+0.28 o_tr_och=+0.27 ig_val=-0.27 ef_rate=+0.25 init=-0.24 ig=+0.23 o_rec_m=+0.22 o_sur_mean=+0.20 ep_rate=-0.20 f_ig=+0.19 nm_meth=+0.17 dstar=+0.15
