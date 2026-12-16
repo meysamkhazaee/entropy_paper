@@ -1,0 +1,177 @@
+# Work log
+
+What was done, why, what came out and where it is, so that another person or agent can continue.
+**Rule: every piece of work adds an entry to the change log at the end (newest last), in the same commit as the work.**
+Numbers here are copied from the result files named next to them; those files are the authority.
+
+## 1. Start here
+
+**Goal.** Turn the M.Sc. thesis "Entropy-based Fault Localization" (EFL) into a Q1 software-engineering journal paper.
+The owner wants a method that really improves on related work, not a purely empirical or negative-result paper.
+
+**Problem.** Coincidental correctness (CC): a passing test that executes a faulty line. Task 1 is to detect CC tests
+without CC labels on the target bug. Task 2 is fault localization (FL): rank the faulty line high.
+
+**Where we stand.** See the last entries of the change log for the current state. In short:
+
+| Line of work | Outcome |
+|---|---|
+| EFL of the thesis (n-gram cross-entropy + clustering) | On Siemens about as good as "every passing test is CC"; order information does not help CC detection |
+| FPCC (coverage-based fault posterior, label-free) | Better than TriCoCo on our traces (v1.2 test); no FL gain |
+| Flaky tests (sequence models) | Beats published baselines in part, never beats the stack trace |
+| **LFP (learned fault posterior)**, current method | Confirmed on the fresh set: better than FPCC in per-bug CC F1 and better than Ochiai in FL, also without names (3.6). Pooled F1 is still below simple baselines |
+
+**Working rules of the owner**
+- Answer in Persian. Commit only when asked; one-line commit messages; no AI attribution or co-author lines.
+- Use `graphify query "<question>" --budget 1500` before broad code search; `graphify update .` after larger changes.
+- Heavy jobs must not bring the machine down: run them inside the capped slice (section 4).
+- Never tune on test data. New ideas: develop on dev, freeze and commit, then evaluate once.
+
+## 2. Data and splits
+
+| Set | Bugs | Use | Location (not in git) |
+|---|---|---|---|
+| Siemens | 127 versions | development | `work/v3/siemens`, features in `work/method/features*` |
+| Defects4J v1.2 dev | 77 (76 eligible) | development, tuning | `work/d4j/results`, `work/method/features_full` |
+| Defects4J v1.2 test | 311 (306 eligible) | **used** for FPCC, TriCoCo, EVANS; not a clean test set any more | same |
+| Fresh: Defects4J v2 | 229 (171 eligible) | **used once** for LFP on 2026-12-16, rules in `paper/preregistration_fresh.md`; a further method needs other held-out data | `work/d4j_v2`, `work/method/features_fresh` |
+| Flaky tests (IDoFT) | ID: 27 test fixes; OD: 19 test fixes | secondary study, **used** | `work/flaky` |
+
+`work/` and `docs/` are gitignored: a fresh clone has the code, protocols and summary tables, not the traces.
+
+## 3. What was done (chat of 6-16 December 2026)
+
+### 3.0 Before this chat (2-5 December)
+Repo with five submodules, related-work matrix, Siemens and Defects4J traces in the own v3 format, FPCC and its
+pre-registered evaluation. Reports: `reports/phase0_health.md`, `phase2_siemens.md`, `phase2_defects4j.md`,
+`phase5_prototype.md`, `phase5_method.md`, `instrumenter_audit.md`, `storage_study.md`. Roadmap: `ROADMAP.md`.
+
+### 3.1 EFL end to end on two small programs (6 Dec)
+tcas and schedule, 50 versions, basic and enhanced EFL, N = 1..10 (`work/sample2/results_by_N.md`).
+- Best: enhanced, N = 1: CC F1 0.80 ("all passing tests are CC" gives 0.79), MCC 0.54. FL equals Ochiai (mean rank 6.89).
+- Larger N is worse: F1 0.80 (N=1), 0.68 (N=5), 0.63 (N=10).
+- Reason: being CC is a coverage property ("was the faulty line executed?"), so order adds noise.
+
+### 3.2 Attempts to improve CC detection on Siemens (6 Dec): all negative
+| Idea | Code | Result |
+|---|---|---|
+| EFL + FPCC, soft weights | `combine.py` | no gain; their errors overlap |
+| PU classifier with coverage, n-gram, EFL and FPCC features | `pu.py` | AUC 0.73 or less (0.79 with the FPCC feature) vs 0.975 for FPCC alone; n-grams make it worse |
+| Adaptive threshold per version | `adapt.py` | no label-free rule beats tau = 0.8; an oracle threshold would nearly reach the ceiling (rank 3.86 vs 3.04) |
+| Small transformer over traces | `tlm.py` | CC AUC 0.72 vs 0.99 for FPCC; FL worse than Ochiai |
+
+Lesson: relabelling CC tests improves FL only when precision is close to 100 %. "Input perturbation entropy" was proposed
+and dropped before coding, because new inputs have no oracle.
+
+### 3.3 Flaky-test root causes (6-8 Dec), `experiments/flaky/`
+Idea: passing and failing runs of a flaky test cover almost the same code, so order should matter there.
+- **ID tests** (implementation-dependent order, NonDex). Frozen in `frozen.md`; 27 held-out fixes: line rank 98.1 vs stack
+  trace 103.5 (p = 0.85); method rank 41.8 vs 29.9 (**worse**, p = 0.01). Better than SFFL. `results/heldout.md`
+- **OD tests** (order-dependent; polluters found by running pairs). Frozen in `frozen_od.md`; 19 held-out fixes: line 89.3 vs
+  stack trace 74.6, method 11.3 vs 10.8, not significant. Better than RootFinder-like divergence (line, p = 0.01) and
+  mostly better than Ochiai. `results_od_effect/heldout.md`
+- Verdict: cannot be sold as better than the stack trace. At most a secondary research question.
+- Scripts: `flaky.py` (ID), `od.py` (OD), `odtest.py` (OD statistics). An interim OD result with 11 fixes looked better than
+  the final one with 19; use only the final one.
+
+### 3.4 TriCoCo and EVANS on our traces (12-16 Dec)
+Owner's plan: first compare fairly with the strongest related work, then build a new method; no empirical-only paper.
+- `sota.py`: re-implementations following the released code. `sota_run.py`: cached predictions in `work/method/sota/`.
+  `sota_eval.py`: evaluation. `sota_validate.py`: is the re-implementation credible?
+- Interim v1.2 test (279 bugs), F1 over all tests pooled: FPCC 0.39, TriCoCo 0.19 (0.22 with a dev threshold), EVANS 0.03 (0.27).
+  No method improves Ochiai (`results/sota_test_interim/summary.md`).
+- **Validity check** (297 test bugs). The papers average per bug, not over pooled tests, so compare like with like. Mean
+  of the six projects, F1 from averaged P and R: FPCC 58.5, TriCoCo ours 49.2 / published 55.2, EVANS ours 20.0 / published 68.2.
+  - TriCoCo: plausible reproduction. FPCC beats it per bug (146 better, 74 worse, p < 0.001).
+  - EVANS: **not reproduced**. The released code has no decision rule, no progressive fine-tuning, and scores with the class
+    that its training labels call "different". About 63 % of our bugs have one failing test, where its score is near
+    chance. Even a per-bug oracle threshold gives 64.8.
+  - Therefore: "better than TriCoCo" is defensible; "better than EVANS" is not. Report its published numbers next to ours.
+- E-mail to the authors, to be sent by the owner: `paper/correspondence/evans_authors_email.md`.
+
+### 3.5 LFP, learned fault posterior (16 Dec), the current method
+FPCC assigns each line a fault probability by a fixed formula on its DStar rank. LFP learns it from other bugs: a
+conditional logit (softmax over the points of a bug) trained to put mass on the faulty points. The target bug's fault and CC
+labels are never used, but the method **is trained on labelled bugs of other projects**, so do not call it unsupervised.
+- CC probability of a passing test = posterior mass of the points it executes; CC if >= tau. FL = posterior summed per line.
+- Files: `lfp.py` (features, model, cross-validation), `lfp_order.py` (execution-order features), `lfp_ablate.py`,
+  `lfp_ablate2.py`, `lfp_freeze.py` -> `lfp_frozen.json`, `lfp_eval.py` (frozen evaluation).
+- Dev, leave-one-project-out, 76 bugs (`results/lfp_dev_ablation.txt`, `lfp_dev_order.txt`):
+
+| Variant | per-bug F1 | mean rank of first faulty line |
+|---|---|---|
+| FPCC / Ochiai | 0.50 | 118.7 |
+| TriCoCo (74 bugs) | 0.40 | |
+| spectra only | 0.44 | 87.0 |
+| spectra + execution order (**LFP-noname**) | 0.52 | 102.2 |
+| spectra + names (**LFP**) | 0.62 | 69.9 |
+| spectra + names + order | 0.58 | 83.4 |
+| names only | 0.53 | 207.1 |
+
+- The similarity between the failing test's class name and the source file name carries much of the gain. Information gain
+  adds nothing. Order features help only the variant without names (F1, p = 0.008).
+- Threat: failing tests in Defects4J are usually written with the fix, so their names may hint at the fault. Always report
+  LFP-noname and names-only too.
+- About 35 configurations were tried on 76 bugs, so dev numbers are optimistic.
+
+### 3.6 LFP on the fresh set (16 Dec), frozen at commit 4dca925, run once
+`results/lfp_fresh/summary.md`. 171 of 229 bugs are eligible. The other 58 have no fault label because the fix only adds code
+or has no usable changed line (`excluded.csv`), so nothing is claimed for pure omission faults. FL uses 165 bugs.
+
+| Method | CC F1 per bug | CC F1 pooled | mean / median rank | Top-1 | Top-5 |
+|---|---|---|---|---|---|
+| **LFP** | 0.512 | 0.359 | **118.8** / 12.5 | 27 | 57 |
+| **LFP-noname** | **0.527** | 0.411 | 127.4 / 15 | **34** | **60** |
+| FPCC | 0.439 | 0.260 | | | |
+| coverage similarity | 0.460 | **0.540** | | | |
+| Tech-II | 0.420 | 0.510 | | | |
+| names only | 0.479 | 0.476 | 241.5 / 56.5 | 4 | 17 |
+| all passing = CC | 0.355 | 0.493 | | | |
+| Ochiai | | | 155.7 / 17.5 | 19 | 51 |
+
+- Primary hypotheses tested so far, all confirmed (p <= 0.0001 after Holm over these four): both variants beat FPCC in
+  per-bug F1 (LFP 71 better / 39 worse; noname 70 / 45) and Ochiai in rank (91 / 39; 92 / 48).
+- LFP-noname is as good as LFP (p = 0.70), so the result does **not** depend on test names. It also beats coverage
+  similarity (p = 0.002), which LFP does not clearly do (p = 0.057).
+- Weak point: pooled F1 is below coverage similarity, Tech-II and even "all passing". A few bugs with very many CC tests
+  dominate it and recall there is low.
+- Pending: hypotheses against TriCoCo (and EVANS) on these bugs. Service `efl-fresh-sota`, script
+  `work/method/pipeline/fresh_sota.sh`, output `results/lfp_fresh_sota/`. Holm must then be taken over all six.
+
+## 4. Running things
+
+- Python: `work/method/.venv/bin/python`, run from `experiments/method/`.
+- Resource cap (12 CPUs, 20 GB for all jobs together):
+  `systemd-run --user --scope -q --slice=efl_method.slice -p MemoryMax=8G <command>`
+- Background pipeline: user service `efl-pipeline` (`work/method/pipeline/pipeline.sh`), resumable, restarts after a reboot. State in
+  `pipeline.log` and `state/`. Do not edit the script while it runs. `health.log` records load, memory and temperature.
+- The machine rebooted twice on 14 Dec for an unknown reason (no out-of-memory or kernel error in the logs).
+- LFP: `lfp.py feats`, `lfp.py cv`, `lfp_freeze.py`, `lfp_eval.py feats fresh`, `lfp_eval.py run fresh [--sota]`.
+
+## 5. Pitfalls
+
+- `/tmp` is cleared on reboot. The authors' code is kept in `work/method/sota_src/`.
+- Pooled F1 is dominated by a few Closure and Mockito bugs; the papers report per-bug averages. Report both and say which.
+- TriCoCo and EVANS take about an hour or more per large Closure bug; run one process per bug (a worker pool hung).
+- `test_trigger` in the feature files marks the benchmark's trigger tests; no method may use it.
+
+## 6. Open items
+
+- Answer of the EVANS authors.
+- TriCoCo / EVANS on the fresh set (running, see 3.6).
+- Final (not interim) v1.2 tables for TriCoCo and EVANS when the pipeline ends.
+- Research questions, venue and the paper itself are not written yet.
+
+## 7. Change log
+
+| Date | Change | Result / files |
+|---|---|---|
+| 2026-12-06 | EFL end to end on tcas and schedule, N up to 10 | no gain from larger N; 3.1 |
+| 2026-12-06 | Combination, PU, adaptive threshold, transformer on Siemens | all negative; 3.2 |
+| 2026-12-06 | Flaky ID study, frozen and evaluated | does not beat the stack trace; 3.3 |
+| 2026-12-07/08 | Flaky OD study, data extended, evaluated with the same frozen settings | does not beat the stack trace; 3.3 |
+| 2026-12-14 | TriCoCo / EVANS re-implemented; fresh set pre-registered; capped, self-resuming pipeline | 3.4, `paper/preregistration_fresh.md` |
+| 2026-12-15 | Interim comparison on v1.2 test; fresh traces and features built (229/229) | commit f247f69 |
+| 2026-12-16 | Validity check of the re-implementations; e-mail draft to the EVANS authors | TriCoCo credible, EVANS not reproduced; 3.4 |
+| 2026-12-16 | LFP developed on dev, execution-order features added, two variants frozen before opening the fresh set | 3.5, commit 4dca925 |
+| 2026-12-16 | LFP and LFP-noname evaluated once on the fresh set; TriCoCo / EVANS started there; this log, `CLAUDE.md` and the logging rule added | beats FPCC (CC) and Ochiai (FL), also without names; pooled F1 weak; 3.6 |
