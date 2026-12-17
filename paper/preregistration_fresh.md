@@ -79,3 +79,27 @@ Reading fixed in advance: on dev, learning gave no CC gain when both sides see o
 as such only if LFP spectra-only beats both multi and single here after Holm. Otherwise the CC gain is attributed to the added evidence, not to
 learning, whatever the result of full LFP. A non-significant difference is not called equality.
 Run once; a crash may be repaired only if the repair does not touch models, thresholds or metrics.
+
+# Addendum 6: RQ3, one posterior or two steps (written 2026-12-18, before any two-step variant is run on the fresh set)
+
+State of knowledge: the fresh ranks of LFP, LFP-noname, LFP spectra-only, Ochiai and DStar **are known**, and so is the CC detection of LFP there.
+No treatment of detected CC tests (removal, down-weighting, relabelling) has been run on the fresh set. Everything below is **secondary**.
+On dev, direct ranking beat "detect, treat, then Ochiai / DStar" but tied with "detect, treat, then the learned ranker".
+
+Frozen: `experiments/method/lfp_rq3_frozen.json` (thresholds and re-trained rankers, dev only), code `lfp_rq3_fresh.py`, `lfp_control.py`,
+`lfp_twostep.py` at the commit that adds this text. CC tests are detected with the frozen LFP models. All settings are reported, including
+those that were poor on dev, TriCoCo and FPCC as detectors, and the true CC labels as a ceiling (descriptive only).
+
+Secondary hypotheses (two-sided Wilcoxon over bugs on log rank, Holm over the ten):
+- Route A, fixed formula: LFP direct vs LFP > remove > DStar and LFP > soft > DStar; the same two for LFP-noname. Relabelling is left out, because
+  its dev threshold in the leave-one-project-out runs was "never treat".
+- Route B, the same learned ranker on both sides: LFP direct vs remove at 0.9, soft, relabel at 0.9 (the best dev settings of each kind); the
+  same three for spectra-only.
+
+Reading fixed in advance, from the 95 % bootstrap interval of the geometric mean ratio rank(direct) / rank(two steps), margin [0.80, 1.25]:
+- "One posterior serves both tasks, a separate CC step adds no relevant FL gain" is claimed only if the upper bound is at most 1.25 in all six route B
+  comparisons. "Equivalent" needs the whole interval inside the margin. A non-significant p alone is not called equality.
+- If a two-step variant of route B is significantly better after Holm, this is reported as such and the claim is dropped for that feature set.
+- Route A alone does not support "two steps are worse", since it mixes the extra step with a weaker ranker.
+The same table without Closure (the project shared with the training data) is reported next to it.
+Run once; a crash may be repaired only if the repair does not touch models, thresholds or metrics.
