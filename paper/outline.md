@@ -149,6 +149,16 @@ well: BARINEL (ASE 2009) models faulty components that fail only intermittently,
 - One quick search found no earlier work that does this. That is not enough to claim "first"; a systematic search and
   full-text reading of the six papers above are needed.
 
+**Result of the first targeted search (2026-12-17; `related_work_matrix.md`, section D).** The core idea is less new than assumed. JBI-FPPD
+(public repository since November 2026, for software product lines) also infers a fault posterior first and derives the false-pass decision
+from it. Proposed narrower claim, not yet confirmed by the owner:
+
+> We show that a fault posterior learned from past bugs detects coincidentally correct *tests*, whichever ranker produces it, and does so better
+> than TriCoCo, a detector trained on the tests themselves.
+
+JBI-FPPD must be cited as the closest work. Because its model needs only coverage and outcomes, a test-level adaptation is a natural label-free
+baseline and answers the question "why learn the posterior?".
+
 ## 6. Work still needed, in order
 
 | # | Work | For | Needed before submission? |
@@ -156,7 +166,8 @@ well: BARINEL (ASE 2009) models faulty components that fail only intermittently,
 | 1 | Finish TriCoCo / EVANS on the fresh set; Holm over all six hypotheses | RQ1 | done 2026-12-17, all six confirmed |
 | 2 | RQ3: freeze the comparison and run it on held-out bugs (dev control done) | RQ3 | yes |
 | 3 | Learned SBFL baselines, frozen, on the fresh set as a secondary result, for FL and CC | RQ1, RQ2 | done 2026-12-17 |
-| 4 | Read and add learned and probabilistic FL papers to the related-work matrix; search for prior joint approaches | novelty | yes |
+| 4 | Related work: first search done 2026-12-17; full texts and citation search missing | novelty | yes |
+| 4b | Test-level adaptation of a generative fault posterior (JBI-FPPD / BARINEL style) as a baseline, dev first | novelty, RQ1 | yes |
 | 5 | Breakdown by number of failing tests and of CC tests; inspect the bugs that pull pooled F1 down | RQ5 | yes |
 | 6 | Frozen LFP on the v1.2 test bugs, as a secondary result on the benchmark the competitors use | RQ1, RQ2 | recommended |
 | 7 | Run time of LFP and the baselines | discussion | recommended |

@@ -264,6 +264,8 @@ complexity as in FLUCCS).
 - Paper: draft research questions, structure and the list of missing experiments are in `paper/outline.md`; the owner
   approved the central claim on 2026-12-17. Venue open, no text written.
 - Missing experiment with the highest priority: freeze RQ3 (with the control) and run it on held-out bugs as a secondary result.
+- **Novelty:** JBI-FPPD (Nov 2026, product lines) already derives a false-pass decision from a fault posterior. "First" cannot be claimed. Narrower
+  claim proposed in `paper/outline.md`, section 5; a generative-posterior baseline at test level is missing.
 - Pooled CC F1 is weak and matters more now that CC detection is the main contribution (owner agreed on 2026-12-17).
 
 ## 7. Change log
@@ -289,3 +291,4 @@ complexity as in FLUCCS).
 | 2026-12-17 | Learned formula baselines frozen on dev; secondary hypotheses written before their fresh run | `paper/preregistration_fresh.md` addendum 4, `lfp_learned_fresh.py`, `lfp_learned_frozen.json`; `results/lfp_dev_learned_frozen/` is in-sample (code check only) |
 | 2026-12-17 | Frozen formula baselines run once on the fresh set (secondary) | 9 of 11 hypotheses significant: LFP better in FL also when the baseline gets the names; plain-formula posteriors beat TriCoCo and FPCC in CC; LFP features add no CC gain; 3.9 |
 | 2026-12-17 | Diagnosis of the weak pooled CC F1; expected-F1 decision rule tried on dev | cause: one threshold for all bugs and a few huge Closure bugs; the rule is **negative** (not adopted); 3.10 |
+| 2026-12-17 | First targeted search for prior work on CC detection from a fault posterior | JBI-FPPD has the same core idea for product lines; claim must be narrowed; `paper/related_work_matrix.md` section D |

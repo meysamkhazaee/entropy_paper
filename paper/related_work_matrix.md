@@ -57,6 +57,26 @@ DStar MFR on the 395 bugs (A1 Table VI): original 360.12; relabel TriCoCo 220.20
 | FlexFL (arXiv 2411.10714) | Defects4J | +42 / +63 bugs vs AutoFL / AgentFL (GPT-3.5) |
 | Survey: learning-based dynamic FL, from ML to LLMs (SMU) | — | Treats CC as a core test-suite issue |
 
+## D. Closest work to "CC detection from a fault posterior" (search of 2026-12-17)
+
+How far each was read: **C** = code and README, **P** = relevant parts of the text, **S** = abstract or search summary only.
+
+| # | Work | What it does | Overlap with us | Difference | Read |
+|---|---|---|---|---|---|
+| D1 | **JBI-FPPD**, "Joint Bayesian Inference for False-Passing Product Detection in Software Product Lines" (github.com/Songluhaining/JBI-FPPD, repository created 2026-11-09; venue unknown) | Samples a joint posterior over faulty statement groups from test outcomes; a product is false-passing if the posterior probability that it contains a faulty group is >= 0.5 | **Same core idea**: fault posterior first, false-pass decision derived from it; also gives a fault ranking | Decides about product configurations, not test cases; six product-line systems; generative model, inferred per case, no learning from past bugs | C |
+| D2 | BARINEL (Abreu, Zoeteweij, van Gemund, ASE 2009) | Bayesian multiple-fault diagnosis; a faulty component can behave correctly with some probability g | Models passing runs through a faulty component, that is CC, inside FL | Ranks fault candidates; no CC output seen | S |
+| D3 | Bandyopadhyay and Ghosh (ICST 2012 and others; dissertation 2013) | Iterates between Ochiai ranking and removing likely CC tests; the number of passing tests covering the next most suspicious statements bounds the number of CC tests | Uses the fault ranking to decide about CC tests | Needs tester feedback; CC likelihood comes from a separate coverage-based measure; Siemens and Unix programs | P |
+| D4 | Masri and Abou Assi (Tech-I, Tech-II) | CC likelihood from suspicious program elements | Suspicious elements used to find CC tests | Heuristic weights and clustering, no posterior | our re-implementation |
+| D5 | Zhou, Wang, Zhao, "A Fault-Localization Approach Based on the Coincidental Correctness Probability" (QRS 2015, 10.1109/QRS.2015.48) | Estimates a CC probability per execution by data- and control-flow analysis, uses it in FL | CC as a probability | Goes from CC to FL, the other direction | S |
+| D6 | Kang et al., "A Bayesian Framework for Automated Debugging" (arXiv 2212.13773) | Posterior over fault location and patch; explains SBFL formulas | Fault posterior | CC only appears in the references | P |
+| D7 | SmartFL (TSE 2025, arXiv 2503.23224) | Factor graph over values and statements, all 835 bugs of Defects4J 2.0 | Fault posterior on the same benchmark, models error propagation | Never mentions CC; needs dynamic dependencies | P |
+| D8 | MULTRIC, FLUCCS, DeepFL, CombineFL (TSE 2019, arXiv 1803.09939) | Learn to combine suspiciousness scores and other features; DeepFL and CombineFL are also evaluated across projects | Learned ranking, our second task; DeepFL has text-similarity features, so name similarity is not new either | No CC detection seen | S, D8 CombineFL: P |
+
+**Consequence.** "First to derive false-pass or CC decisions from a fault posterior" cannot be claimed (D1), and D3 and D4 already use suspicious
+code to find CC tests. Not found so far: a posterior **learned from past bugs** that yields **test-level** CC detection, shown to work with different
+rankers on real bugs. The search was a few queries, not a systematic review; citation search on D1, D3 and D4 is still missing, and so are
+full texts of D2, D5 and D8 and of A2 and A4-A8.
+
 ## Implications for our evaluation design (to confirm after full-text reading)
 
 1. The protocol of A1 and A3 is Defects4J v1.2 (395 bugs, 6 projects: Chart, Closure, Lang, Math, Mockito, Time), statement level → this is our primary Defects4J scope.
