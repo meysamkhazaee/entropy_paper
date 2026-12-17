@@ -151,7 +151,7 @@ well: BARINEL (ASE 2009) models faulty components that fail only intermittently,
 
 **Result of the first targeted search (2026-12-17; `related_work_matrix.md`, section D).** The core idea is less new than assumed. JBI-FPPD
 (public repository since November 2026, for software product lines) also infers a fault posterior first and derives the false-pass decision
-from it. Proposed narrower claim, not yet confirmed by the owner:
+from it. Narrower claim, agreed by the owner on 2026-12-17:
 
 > We show that a fault posterior learned from past bugs detects coincidentally correct *tests*, whichever ranker produces it, and does so better
 > than TriCoCo, a detector trained on the tests themselves.
@@ -167,7 +167,7 @@ baseline and answers the question "why learn the posterior?".
 | 2 | RQ3: freeze the comparison and run it on held-out bugs (dev control done) | RQ3 | yes |
 | 3 | Learned SBFL baselines, frozen, on the fresh set as a secondary result, for FL and CC | RQ1, RQ2 | done 2026-12-17 |
 | 4 | Related work: first search done 2026-12-17; full texts and citation search missing | novelty | yes |
-| 4b | Test-level adaptation of a generative fault posterior (JBI-FPPD / BARINEL style) as a baseline, dev first | novelty, RQ1 | yes |
+| 4b | Test-level adaptation of a generative fault posterior (JBI-FPPD / BARINEL style) as a baseline: dev done 2026-12-17 (LFP better, but not in CC with spectra alone); freeze and run on the fresh set as a secondary result | novelty, RQ1 | yes |
 | 5 | Breakdown by number of failing tests and of CC tests; inspect the bugs that pull pooled F1 down | RQ5 | yes |
 | 6 | Frozen LFP on the v1.2 test bugs, as a secondary result on the benchmark the competitors use | RQ1, RQ2 | recommended |
 | 7 | Run time of LFP and the baselines | discussion | recommended |

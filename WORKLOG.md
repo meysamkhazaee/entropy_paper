@@ -235,6 +235,27 @@ complexity as in FLUCCS).
 - For the paper: report pooled F1 with its interval and the concentration; per-bug F1 stays primary. A threshold-free measure (AUC per bug) is
   a candidate, but has not been compared with the other methods.
 
+### 3.11 Is it worth learning the posterior? Generative (Bayesian) posteriors on dev (17 Dec)
+`lfp_bayes.py`, `results/lfp_dev_bayes.txt`. Own test-level transfer of the idea of JBI-FPPD and BARINEL (a faulty element fails with probability q),
+not their tools. `single`: one fault, closed form; `multi`: any number of faults, sampled (matches full enumeration within 0.003 on small cases; two
+seeds never differ by more than 0.1). Uses coverage and outcomes only. 76 dev bugs, LFP and tuned thresholds leave-one-project-out.
+
+| Method | CC F1 per bug | LFP better / worse (p) | mean / median rank | LFP better / worse (p) |
+|---|---|---|---|---|
+| **LFP** | 0.622 | | 69.9 / 9.5 | |
+| LFP-noname | 0.516 | 34 / 15 (0.002) | 102.2 / 13.5 | 44 / 19 (0.02) |
+| LFP spectra only | 0.435 | 37 / 11 (< 0.0001) | 87.0 / 16.25 | 32 / 14 (0.005) |
+| Bayes multi, tuned threshold | 0.481 | 42 / 18 (0.003) | 181.3 / 21.25 | 45 / 17 (< 0.0001) |
+| Bayes multi, threshold 0.5 as in JBI-FPPD | 0.321 | 51 / 10 (< 0.0001) | same | same |
+| Bayes single, tuned threshold | 0.441 | 42 / 14 (0.001) | 114.8 / 20.5 | 46 / 14 (< 0.0001) |
+| FPCC / Ochiai | 0.500 | 39 / 17 (0.006) | 118.7 / 21 | 47 / 14 (< 0.0001) |
+
+- FL: learning pays, even with spectra only (vs Bayes single p = 0.004, multi p = 0.004).
+- CC: full LFP beats every Bayesian variant. **With the same evidence learning does not help**: LFP spectra only 0.435 vs 0.481 and 0.441 (p = 0.57, 0.72);
+  LFP-noname vs Bayes multi p = 0.40. On dev the CC gain comes from the extra evidence (names) that a learned model can take in.
+- The tuned threshold uses CC labels of other projects, so only the 0.5 rows are fully label-free.
+- Dev only; p-values uncorrected. Not run on the fresh set, where the variants without names did much better than on dev (3.6, 3.9).
+
 ## 4. Running things
 
 - Python: `work/method/.venv/bin/python`, run from `experiments/method/`.
@@ -260,12 +281,15 @@ complexity as in FLUCCS).
   `efl-uw`, script `work/method/pipeline/uw.sh` (download, `uw_build.py`, `uw_eval.py fpcc`, training, `uw_eval.py sota`), done when
   `state/uw.done` exists; results in `results/uw/`. Fault labels: `fld.tsv` of the Defects4J instrumenter. First check there: do
   the totals match the 333,018 tests / 58,524 CC tests of the TriCoCo paper?
+  **Checked 2026-12-17: they do not.** 363 of 395 bugs built, 345 usable (the download of 32 failed with connection errors: all 27 Time bugs, Mockito-34 to -38; to be retried when `efl-uw` ends): 497,870 tests, 850 failing, 100,550 CC (paper, 395 bugs: 333,018 /
+  5,045 / 58,524). So this is not the papers' exact input, and the run cannot settle the EVANS gap by itself. FPCC there: mean of five projects
+  62.1 (published TriCoCo 55.2, EVANS 68.2, over six projects). TriCoCo / EVANS training on the 345 bugs is running.
 - Final (not interim) v1.2 tables for TriCoCo and EVANS when the pipeline ends.
 - Paper: draft research questions, structure and the list of missing experiments are in `paper/outline.md`; the owner
   approved the central claim on 2026-12-17. Venue open, no text written.
 - Missing experiment with the highest priority: freeze RQ3 (with the control) and run it on held-out bugs as a secondary result.
 - **Novelty:** JBI-FPPD (Nov 2026, product lines) already derives a false-pass decision from a fault posterior. "First" cannot be claimed. Narrower
-  claim proposed in `paper/outline.md`, section 5; a generative-posterior baseline at test level is missing.
+  claim proposed in `paper/outline.md`, section 5; a generative-posterior baseline at test level is done on dev (3.11), held-out run missing.
 - Pooled CC F1 is weak and matters more now that CC detection is the main contribution (owner agreed on 2026-12-17).
 
 ## 7. Change log
@@ -292,3 +316,6 @@ complexity as in FLUCCS).
 | 2026-12-17 | Frozen formula baselines run once on the fresh set (secondary) | 9 of 11 hypotheses significant: LFP better in FL also when the baseline gets the names; plain-formula posteriors beat TriCoCo and FPCC in CC; LFP features add no CC gain; 3.9 |
 | 2026-12-17 | Diagnosis of the weak pooled CC F1; expected-F1 decision rule tried on dev | cause: one threshold for all bugs and a few huge Closure bugs; the rule is **negative** (not adopted); 3.10 |
 | 2026-12-17 | First targeted search for prior work on CC detection from a fault posterior | JBI-FPPD has the same core idea for product lines; claim must be narrowed; `paper/related_work_matrix.md` section D |
+| 2026-12-17 | Generative (Bayesian) fault posteriors as baseline on dev | LFP better in both tasks; but with spectra alone learning gives **no CC gain**; 3.11 |
+| 2026-12-17 | Public coverage downloaded and built; FPCC run on it | totals do not match the TriCoCo paper; TriCoCo / EVANS training started; section 6 |
+| 2026-12-17 | Bayesian baselines frozen on dev; secondary hypotheses and their reading written before the fresh run | `paper/preregistration_fresh.md` addendum 5, `lfp_bayes_fresh.py`, `lfp_bayes_frozen.json`; `results/lfp_dev_bayes_frozen/` is in-sample for the learned models and tau (code check only) |

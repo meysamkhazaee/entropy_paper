@@ -61,3 +61,21 @@ Secondary hypotheses (two-sided Wilcoxon over bugs, log rank for FL, Holm over t
   whether CC detection from a learned fault posterior works without LFP's features.
 - CC, per-bug F1: LFP vs F+names logit .1; LFP-noname vs F logit .1.
 Run once; a crash may be repaired only if the repair does not touch models, thresholds or metrics.
+
+# Addendum 5: generative (Bayesian) fault posteriors (written 2026-12-17, before any of them is run on the fresh set)
+
+State of knowledge: the fresh results of LFP, LFP-noname, LFP spectra-only ("spectra logit" of addendum 4), FPCC, TriCoCo, EVANS and Ochiai
+**are known** (per-bug F1 0.512, 0.527, 0.520, 0.439, 0.342 for the first five). No generative posterior has been run there. Everything below is **secondary**.
+
+Frozen: code `lfp_bayes.py`, `lfp_bayes_fresh.py` and thresholds `lfp_bayes_frozen.json` (chosen on the 76 dev bugs by LFP's criterion) at the
+commit that adds this text. Models: `single` (one fault, uniform over points), `single classes` (uniform over classes), `multi` (several faults,
+sampled). Each is reported with its dev threshold and with 0.5, the rule of JBI-FPPD. They are our transfer of the idea to tests, not the original tools.
+
+Secondary hypotheses (two-sided Wilcoxon over bugs, log rank for FL, Holm over the eleven):
+- CC, per-bug F1: LFP vs multi, multi at 0.5, single; LFP-noname vs multi; LFP spectra-only vs multi, single; multi vs TriCoCo (released decision).
+- FL: LFP, LFP-noname and LFP spectra-only vs single; LFP spectra-only vs multi.
+
+Reading fixed in advance: on dev, learning gave no CC gain when both sides see only spectra. "Learning the posterior improves CC detection" is claimed
+as such only if LFP spectra-only beats both multi and single here after Holm. Otherwise the CC gain is attributed to the added evidence, not to
+learning, whatever the result of full LFP. A non-significant difference is not called equality.
+Run once; a crash may be repaired only if the repair does not touch models, thresholds or metrics.
