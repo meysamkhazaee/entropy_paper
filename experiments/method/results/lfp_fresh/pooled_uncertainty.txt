@@ -1,0 +1,22 @@
+171 bugs; pooled F1 with 95% bootstrap interval over bugs
+  LFP          0.359 [0.219, 0.525]
+  LFP-noname   0.411 [0.276, 0.564]
+  names-only   0.476 [0.324, 0.624]
+  FPCC-F1      0.260 [0.132, 0.442]
+  all_pass     0.493 [0.338, 0.627]
+  tech1        0.494 [0.342, 0.628]
+  tech2        0.510 [0.395, 0.601]
+  cov_sim      0.540 [0.396, 0.666]
+  LFP - all_pass: -0.134 [-0.369, +0.145]
+  LFP - cov_sim: -0.181 [-0.391, +0.067]
+  LFP - tech2: -0.151 [-0.322, +0.063]
+  LFP - FPCC-F1: +0.099 [+0.006, +0.215]
+  LFP-noname - all_pass: -0.081 [-0.310, +0.182]
+  LFP-noname - cov_sim: -0.129 [-0.336, +0.102]
+  LFP-noname - tech2: -0.099 [-0.264, +0.096]
+  LFP-noname - FPCC-F1: +0.151 [+0.046, +0.267]
+share of all CC tests in the 5 / 10 / 20 bugs with most CC tests: 53% 74% 90%
+LFP, bugs with most errors (tp fp fn): Closure-174 [55, 0, 6922]; Closure-169 [111, 0, 6293]; Closure-160 [71, 0, 5838]; Closure-154 [672, 0, 4931]; Closure-149 [37, 0, 2477]; Closure-167 [394, 2318, 29]; Closure-152 [147, 0, 2212]; Closure-153 [13, 0, 1928]; Closure-150 [404, 75, 1726]; Closure-171 [731, 1715, 40]
+without the 5 bugs with most CC tests: {'LFP': 0.465, 'LFP-noname': 0.511, 'names-only': 0.54, 'FPCC-F1': 0.415, 'all_pass': 0.325, 'tech1': 0.338, 'tech2': 0.415, 'cov_sim': 0.418}
+without the 10 bugs with most CC tests: {'LFP': 0.523, 'LFP-noname': 0.551, 'names-only': 0.429, 'FPCC-F1': 0.443, 'all_pass': 0.231, 'tech1': 0.235, 'tech2': 0.306, 'cov_sim': 0.3}
+without the 20 bugs with most CC tests: {'LFP': 0.521, 'LFP-noname': 0.505, 'names-only': 0.405, 'FPCC-F1': 0.38, 'all_pass': 0.144, 'tech1': 0.148, 'tech2': 0.208, 'cov_sim': 0.183}

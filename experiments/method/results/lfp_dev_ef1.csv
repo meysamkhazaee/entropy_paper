@@ -1,0 +1,1065 @@
+method,rule,bug,tp,fp,fn,f1
+LFP,fixed threshold,Chart-7,12,0,0,1.0
+LFP,fixed threshold,Chart-8,2,20,0,0.16666666666666666
+LFP,fixed threshold,Chart-12,3,0,0,1.0
+LFP,fixed threshold,Chart-16,6,7,0,0.631578947368421
+LFP,fixed threshold,Chart-20,28,2,66,0.45161290322580644
+LFP,fixed threshold,Closure-1,61,0,30,0.8026315789473685
+LFP,fixed threshold,Closure-12,23,0,153,0.23115577889447236
+LFP,fixed threshold,Closure-16,16,27,0,0.5423728813559322
+LFP,fixed threshold,Closure-17,1,194,27,0.008968609865470852
+LFP,fixed threshold,Closure-20,0,0,0,1.0
+LFP,fixed threshold,Closure-26,2,0,0,1.0
+LFP,fixed threshold,Closure-30,43,0,123,0.41148325358851673
+LFP,fixed threshold,Closure-38,1644,967,18,0.7694827989702785
+LFP,fixed threshold,Closure-56,51,0,0,1.0
+LFP,fixed threshold,Closure-58,2,4,0,0.5
+LFP,fixed threshold,Closure-65,0,639,0,0.0
+LFP,fixed threshold,Closure-66,54,2,2047,0.05006954102920723
+LFP,fixed threshold,Closure-68,287,0,2109,0.21393961982855014
+LFP,fixed threshold,Closure-72,90,73,54,0.5863192182410424
+LFP,fixed threshold,Closure-73,446,65,10,0.922440537745605
+LFP,fixed threshold,Closure-75,3,3,1,0.6
+LFP,fixed threshold,Closure-78,0,2,0,0.0
+LFP,fixed threshold,Closure-83,15,0,0,1.0
+LFP,fixed threshold,Closure-87,12,0,17,0.5853658536585366
+LFP,fixed threshold,Closure-95,864,0,1270,0.5763842561707805
+LFP,fixed threshold,Closure-108,8,0,257,0.05860805860805861
+LFP,fixed threshold,Closure-111,1,67,0,0.028985507246376812
+LFP,fixed threshold,Closure-112,58,492,40,0.17901234567901234
+LFP,fixed threshold,Closure-114,118,97,91,0.5566037735849056
+LFP,fixed threshold,Closure-120,100,0,98,0.6711409395973155
+LFP,fixed threshold,Closure-121,83,0,100,0.6240601503759399
+LFP,fixed threshold,Lang-8,5,0,0,1.0
+LFP,fixed threshold,Lang-14,16,0,0,1.0
+LFP,fixed threshold,Lang-20,4,0,0,1.0
+LFP,fixed threshold,Lang-22,7,0,1,0.9333333333333333
+LFP,fixed threshold,Lang-35,0,2,0,0.0
+LFP,fixed threshold,Lang-39,1,0,0,1.0
+LFP,fixed threshold,Lang-46,4,0,0,1.0
+LFP,fixed threshold,Lang-51,0,0,0,1.0
+LFP,fixed threshold,Lang-54,1,1,0,0.6666666666666666
+LFP,fixed threshold,Lang-55,4,0,0,1.0
+LFP,fixed threshold,Lang-57,0,0,0,1.0
+LFP,fixed threshold,Lang-59,2,0,0,1.0
+LFP,fixed threshold,Math-2,6,1,0,0.9230769230769231
+LFP,fixed threshold,Math-6,2,0,196,0.02
+LFP,fixed threshold,Math-16,27,42,1,0.5567010309278351
+LFP,fixed threshold,Math-26,27,0,4,0.9310344827586207
+LFP,fixed threshold,Math-27,1,26,0,0.07142857142857142
+LFP,fixed threshold,Math-28,19,0,4,0.9047619047619048
+LFP,fixed threshold,Math-43,28,0,16,0.7777777777777778
+LFP,fixed threshold,Math-47,13,0,0,1.0
+LFP,fixed threshold,Math-51,4,1,17,0.3076923076923077
+LFP,fixed threshold,Math-58,5,0,0,1.0
+LFP,fixed threshold,Math-62,0,0,1,0.0
+LFP,fixed threshold,Math-65,32,16,11,0.7032967032967034
+LFP,fixed threshold,Math-69,5,0,0,1.0
+LFP,fixed threshold,Math-77,0,0,0,1.0
+LFP,fixed threshold,Math-78,84,0,0,1.0
+LFP,fixed threshold,Math-85,1,1,15,0.1111111111111111
+LFP,fixed threshold,Math-86,9,0,0,1.0
+LFP,fixed threshold,Math-88,8,2,0,0.8888888888888888
+LFP,fixed threshold,Math-91,0,0,0,1.0
+LFP,fixed threshold,Math-106,3,4,0,0.6
+LFP,fixed threshold,Mockito-5,0,1,2,0.0
+LFP,fixed threshold,Mockito-13,65,123,215,0.2777777777777778
+LFP,fixed threshold,Mockito-21,2,0,0,1.0
+LFP,fixed threshold,Mockito-24,4,584,0,0.013513513513513514
+LFP,fixed threshold,Mockito-32,14,20,0,0.5833333333333334
+LFP,fixed threshold,Mockito-33,389,76,38,0.8721973094170403
+LFP,fixed threshold,Mockito-34,138,30,95,0.6882793017456359
+LFP,fixed threshold,Mockito-37,165,92,2,0.7783018867924528
+LFP,fixed threshold,Time-2,28,0,111,0.33532934131736525
+LFP,fixed threshold,Time-8,19,7,0,0.8444444444444444
+LFP,fixed threshold,Time-17,2,15,0,0.21052631578947367
+LFP,fixed threshold,Time-20,8,1,0,0.9411764705882353
+LFP,fixed threshold,Time-22,4,6,44,0.13793103448275862
+LFP,"expected F1, g chosen",Chart-7,12,0,0,1.0
+LFP,"expected F1, g chosen",Chart-8,2,0,0,1.0
+LFP,"expected F1, g chosen",Chart-12,0,0,3,0.0
+LFP,"expected F1, g chosen",Chart-16,6,7,0,0.631578947368421
+LFP,"expected F1, g chosen",Chart-20,28,2,66,0.45161290322580644
+LFP,"expected F1, g chosen",Closure-1,0,0,91,0.0
+LFP,"expected F1, g chosen",Closure-12,45,0,131,0.4072398190045249
+LFP,"expected F1, g chosen",Closure-16,16,24,0,0.5714285714285714
+LFP,"expected F1, g chosen",Closure-17,18,2178,10,0.01618705035971223
+LFP,"expected F1, g chosen",Closure-20,0,0,0,1.0
+LFP,"expected F1, g chosen",Closure-26,1,0,1,0.6666666666666666
+LFP,"expected F1, g chosen",Closure-30,45,0,121,0.4265402843601896
+LFP,"expected F1, g chosen",Closure-38,1662,2108,0,0.6119293078055965
+LFP,"expected F1, g chosen",Closure-56,51,0,0,1.0
+LFP,"expected F1, g chosen",Closure-58,2,2,0,0.6666666666666666
+LFP,"expected F1, g chosen",Closure-65,0,624,0,0.0
+LFP,"expected F1, g chosen",Closure-66,48,2,2053,0.044630404463040445
+LFP,"expected F1, g chosen",Closure-68,2389,125,7,0.9731160896130346
+LFP,"expected F1, g chosen",Closure-72,90,88,54,0.5590062111801242
+LFP,"expected F1, g chosen",Closure-73,5,0,451,0.021691973969631236
+LFP,"expected F1, g chosen",Closure-75,3,5,1,0.5
+LFP,"expected F1, g chosen",Closure-78,0,15,0,0.0
+LFP,"expected F1, g chosen",Closure-83,15,37,0,0.44776119402985076
+LFP,"expected F1, g chosen",Closure-87,15,1,14,0.6666666666666666
+LFP,"expected F1, g chosen",Closure-95,1494,15,640,0.8202031292890475
+LFP,"expected F1, g chosen",Closure-108,8,0,257,0.05860805860805861
+LFP,"expected F1, g chosen",Closure-111,1,67,0,0.028985507246376812
+LFP,"expected F1, g chosen",Closure-112,96,2340,2,0.07576953433307025
+LFP,"expected F1, g chosen",Closure-114,177,135,32,0.6794625719769674
+LFP,"expected F1, g chosen",Closure-120,117,0,81,0.7428571428571429
+LFP,"expected F1, g chosen",Closure-121,119,0,64,0.7880794701986755
+LFP,"expected F1, g chosen",Lang-8,5,27,0,0.2702702702702703
+LFP,"expected F1, g chosen",Lang-14,16,0,0,1.0
+LFP,"expected F1, g chosen",Lang-20,1,0,3,0.4
+LFP,"expected F1, g chosen",Lang-22,7,0,1,0.9333333333333333
+LFP,"expected F1, g chosen",Lang-35,0,235,0,0.0
+LFP,"expected F1, g chosen",Lang-39,1,0,0,1.0
+LFP,"expected F1, g chosen",Lang-46,4,0,0,1.0
+LFP,"expected F1, g chosen",Lang-51,0,0,0,1.0
+LFP,"expected F1, g chosen",Lang-54,1,1,0,0.6666666666666666
+LFP,"expected F1, g chosen",Lang-55,4,0,0,1.0
+LFP,"expected F1, g chosen",Lang-57,0,0,0,1.0
+LFP,"expected F1, g chosen",Lang-59,2,0,0,1.0
+LFP,"expected F1, g chosen",Math-2,5,0,1,0.9090909090909091
+LFP,"expected F1, g chosen",Math-6,0,0,198,0.0
+LFP,"expected F1, g chosen",Math-16,27,40,1,0.5684210526315789
+LFP,"expected F1, g chosen",Math-26,27,0,4,0.9310344827586207
+LFP,"expected F1, g chosen",Math-27,1,0,0,1.0
+LFP,"expected F1, g chosen",Math-28,21,0,2,0.9545454545454546
+LFP,"expected F1, g chosen",Math-43,6,0,38,0.24
+LFP,"expected F1, g chosen",Math-47,13,0,0,1.0
+LFP,"expected F1, g chosen",Math-51,0,0,21,0.0
+LFP,"expected F1, g chosen",Math-58,5,0,0,1.0
+LFP,"expected F1, g chosen",Math-62,0,0,1,0.0
+LFP,"expected F1, g chosen",Math-65,0,0,43,0.0
+LFP,"expected F1, g chosen",Math-69,5,0,0,1.0
+LFP,"expected F1, g chosen",Math-77,0,0,0,1.0
+LFP,"expected F1, g chosen",Math-78,84,0,0,1.0
+LFP,"expected F1, g chosen",Math-85,0,0,16,0.0
+LFP,"expected F1, g chosen",Math-86,9,0,0,1.0
+LFP,"expected F1, g chosen",Math-88,8,2,0,0.8888888888888888
+LFP,"expected F1, g chosen",Math-91,0,0,0,1.0
+LFP,"expected F1, g chosen",Math-106,2,0,1,0.8
+LFP,"expected F1, g chosen",Mockito-5,0,0,2,0.0
+LFP,"expected F1, g chosen",Mockito-13,254,203,26,0.689280868385346
+LFP,"expected F1, g chosen",Mockito-21,2,0,0,1.0
+LFP,"expected F1, g chosen",Mockito-24,4,772,0,0.010256410256410256
+LFP,"expected F1, g chosen",Mockito-32,14,42,0,0.4
+LFP,"expected F1, g chosen",Mockito-33,412,90,15,0.8869752421959096
+LFP,"expected F1, g chosen",Mockito-34,232,218,1,0.6793557833089312
+LFP,"expected F1, g chosen",Mockito-37,158,98,9,0.7470449172576832
+LFP,"expected F1, g chosen",Time-2,29,0,110,0.34523809523809523
+LFP,"expected F1, g chosen",Time-8,19,9,0,0.8085106382978723
+LFP,"expected F1, g chosen",Time-17,1,0,1,0.6666666666666666
+LFP,"expected F1, g chosen",Time-20,8,1,0,0.9411764705882353
+LFP,"expected F1, g chosen",Time-22,0,5,48,0.0
+LFP,"expected F1, g=0.5",Chart-7,12,0,0,1.0
+LFP,"expected F1, g=0.5",Chart-8,2,20,0,0.16666666666666666
+LFP,"expected F1, g=0.5",Chart-12,3,0,0,1.0
+LFP,"expected F1, g=0.5",Chart-16,6,7,0,0.631578947368421
+LFP,"expected F1, g=0.5",Chart-20,94,22,0,0.8952380952380953
+LFP,"expected F1, g=0.5",Closure-1,91,164,0,0.5260115606936416
+LFP,"expected F1, g=0.5",Closure-12,168,134,8,0.702928870292887
+LFP,"expected F1, g=0.5",Closure-16,16,338,0,0.08648648648648649
+LFP,"expected F1, g=0.5",Closure-17,27,2407,1,0.021933387489845652
+LFP,"expected F1, g=0.5",Closure-20,0,347,0,0.0
+LFP,"expected F1, g=0.5",Closure-26,2,5910,0,0.0006763611768684477
+LFP,"expected F1, g=0.5",Closure-30,166,131,0,0.7170626349892009
+LFP,"expected F1, g=0.5",Closure-38,1661,2299,1,0.5908929206688012
+LFP,"expected F1, g=0.5",Closure-56,51,5966,0,0.016809492419248517
+LFP,"expected F1, g=0.5",Closure-58,2,162,0,0.024096385542168676
+LFP,"expected F1, g=0.5",Closure-65,0,3698,0,0.0
+LFP,"expected F1, g=0.5",Closure-66,2101,295,0,0.9344007115855014
+LFP,"expected F1, g=0.5",Closure-68,2396,799,0,0.8570917546056162
+LFP,"expected F1, g=0.5",Closure-72,137,172,7,0.6048565121412803
+LFP,"expected F1, g=0.5",Closure-73,454,3121,2,0.22525427933515257
+LFP,"expected F1, g=0.5",Closure-75,4,5361,0,0.001490035388340473
+LFP,"expected F1, g=0.5",Closure-78,0,152,0,0.0
+LFP,"expected F1, g=0.5",Closure-83,15,37,0,0.44776119402985076
+LFP,"expected F1, g=0.5",Closure-87,29,75,0,0.43609022556390975
+LFP,"expected F1, g=0.5",Closure-95,2133,40,1,0.9904806129556536
+LFP,"expected F1, g=0.5",Closure-108,260,133,5,0.790273556231003
+LFP,"expected F1, g=0.5",Closure-111,1,2366,0,0.0008445945945945946
+LFP,"expected F1, g=0.5",Closure-112,98,2535,0,0.07176858293665324
+LFP,"expected F1, g=0.5",Closure-114,209,161,0,0.7219343696027634
+LFP,"expected F1, g=0.5",Closure-120,198,6178,0,0.06023729844843322
+LFP,"expected F1, g=0.5",Closure-121,183,138,0,0.7261904761904762
+LFP,"expected F1, g=0.5",Lang-8,5,45,0,0.18181818181818182
+LFP,"expected F1, g=0.5",Lang-14,16,0,0,1.0
+LFP,"expected F1, g=0.5",Lang-20,4,229,0,0.03375527426160337
+LFP,"expected F1, g=0.5",Lang-22,8,0,0,1.0
+LFP,"expected F1, g=0.5",Lang-35,0,235,0,0.0
+LFP,"expected F1, g=0.5",Lang-39,1,0,0,1.0
+LFP,"expected F1, g=0.5",Lang-46,4,0,0,1.0
+LFP,"expected F1, g=0.5",Lang-51,0,0,0,1.0
+LFP,"expected F1, g=0.5",Lang-54,1,1,0,0.6666666666666666
+LFP,"expected F1, g=0.5",Lang-55,4,1,0,0.8888888888888888
+LFP,"expected F1, g=0.5",Lang-57,0,0,0,1.0
+LFP,"expected F1, g=0.5",Lang-59,2,0,0,1.0
+LFP,"expected F1, g=0.5",Math-2,6,1,0,0.9230769230769231
+LFP,"expected F1, g=0.5",Math-6,2,0,196,0.02
+LFP,"expected F1, g=0.5",Math-16,4,70,24,0.0784313725490196
+LFP,"expected F1, g=0.5",Math-26,30,0,1,0.9836065573770492
+LFP,"expected F1, g=0.5",Math-27,1,196,0,0.010101010101010102
+LFP,"expected F1, g=0.5",Math-28,23,1,0,0.9787234042553191
+LFP,"expected F1, g=0.5",Math-43,44,2,0,0.9777777777777777
+LFP,"expected F1, g=0.5",Math-47,13,11,0,0.7027027027027027
+LFP,"expected F1, g=0.5",Math-51,4,1,17,0.3076923076923077
+LFP,"expected F1, g=0.5",Math-58,5,0,0,1.0
+LFP,"expected F1, g=0.5",Math-62,0,0,1,0.0
+LFP,"expected F1, g=0.5",Math-65,32,17,11,0.6956521739130435
+LFP,"expected F1, g=0.5",Math-69,5,0,0,1.0
+LFP,"expected F1, g=0.5",Math-77,0,0,0,1.0
+LFP,"expected F1, g=0.5",Math-78,84,0,0,1.0
+LFP,"expected F1, g=0.5",Math-85,1,1,15,0.1111111111111111
+LFP,"expected F1, g=0.5",Math-86,9,0,0,1.0
+LFP,"expected F1, g=0.5",Math-88,8,2,0,0.8888888888888888
+LFP,"expected F1, g=0.5",Math-91,0,55,0,0.0
+LFP,"expected F1, g=0.5",Math-106,3,4,0,0.6
+LFP,"expected F1, g=0.5",Mockito-5,2,13,0,0.23529411764705882
+LFP,"expected F1, g=0.5",Mockito-13,271,248,9,0.6783479349186483
+LFP,"expected F1, g=0.5",Mockito-21,2,14,0,0.2222222222222222
+LFP,"expected F1, g=0.5",Mockito-24,4,899,0,0.008820286659316428
+LFP,"expected F1, g=0.5",Mockito-32,14,540,0,0.04929577464788732
+LFP,"expected F1, g=0.5",Mockito-33,412,99,15,0.8784648187633263
+LFP,"expected F1, g=0.5",Mockito-34,233,251,0,0.6499302649930265
+LFP,"expected F1, g=0.5",Mockito-37,162,105,5,0.7465437788018433
+LFP,"expected F1, g=0.5",Time-2,139,3045,0,0.08365934396629551
+LFP,"expected F1, g=0.5",Time-8,19,18,0,0.6785714285714286
+LFP,"expected F1, g=0.5",Time-17,2,2836,0,0.0014084507042253522
+LFP,"expected F1, g=0.5",Time-20,8,356,0,0.043010752688172046
+LFP,"expected F1, g=0.5",Time-22,48,1409,0,0.06378737541528239
+LFP,"expected F1, g=0.75",Chart-7,12,0,0,1.0
+LFP,"expected F1, g=0.75",Chart-8,2,0,0,1.0
+LFP,"expected F1, g=0.75",Chart-12,3,0,0,1.0
+LFP,"expected F1, g=0.75",Chart-16,6,7,0,0.631578947368421
+LFP,"expected F1, g=0.75",Chart-20,94,5,0,0.9740932642487047
+LFP,"expected F1, g=0.75",Closure-1,91,149,0,0.5498489425981873
+LFP,"expected F1, g=0.75",Closure-12,165,15,11,0.9269662921348315
+LFP,"expected F1, g=0.75",Closure-16,16,219,0,0.12749003984063745
+LFP,"expected F1, g=0.75",Closure-17,24,2302,4,0.020390824129141887
+LFP,"expected F1, g=0.75",Closure-20,0,316,0,0.0
+LFP,"expected F1, g=0.75",Closure-26,1,0,1,0.6666666666666666
+LFP,"expected F1, g=0.75",Closure-30,68,0,98,0.5811965811965812
+LFP,"expected F1, g=0.75",Closure-38,1661,2110,1,0.6114485551260813
+LFP,"expected F1, g=0.75",Closure-56,51,0,0,1.0
+LFP,"expected F1, g=0.75",Closure-58,2,157,0,0.024844720496894408
+LFP,"expected F1, g=0.75",Closure-65,0,3489,0,0.0
+LFP,"expected F1, g=0.75",Closure-66,340,2,1761,0.2783462955382726
+LFP,"expected F1, g=0.75",Closure-68,2396,790,0,0.8584736653529201
+LFP,"expected F1, g=0.75",Closure-72,95,115,49,0.536723163841808
+LFP,"expected F1, g=0.75",Closure-73,456,2915,0,0.23830676770316175
+LFP,"expected F1, g=0.75",Closure-75,4,5276,0,0.001514004542013626
+LFP,"expected F1, g=0.75",Closure-78,0,24,0,0.0
+LFP,"expected F1, g=0.75",Closure-83,15,37,0,0.44776119402985076
+LFP,"expected F1, g=0.75",Closure-87,29,36,0,0.6170212765957447
+LFP,"expected F1, g=0.75",Closure-95,2111,23,23,0.9892221180880975
+LFP,"expected F1, g=0.75",Closure-108,8,0,257,0.05860805860805861
+LFP,"expected F1, g=0.75",Closure-111,1,67,0,0.028985507246376812
+LFP,"expected F1, g=0.75",Closure-112,97,2434,1,0.07379231647014074
+LFP,"expected F1, g=0.75",Closure-114,209,159,0,0.7244367417677643
+LFP,"expected F1, g=0.75",Closure-120,146,5,52,0.836676217765043
+LFP,"expected F1, g=0.75",Closure-121,160,8,23,0.9116809116809117
+LFP,"expected F1, g=0.75",Lang-8,5,27,0,0.2702702702702703
+LFP,"expected F1, g=0.75",Lang-14,16,0,0,1.0
+LFP,"expected F1, g=0.75",Lang-20,1,0,3,0.4
+LFP,"expected F1, g=0.75",Lang-22,7,0,1,0.9333333333333333
+LFP,"expected F1, g=0.75",Lang-35,0,235,0,0.0
+LFP,"expected F1, g=0.75",Lang-39,1,0,0,1.0
+LFP,"expected F1, g=0.75",Lang-46,4,0,0,1.0
+LFP,"expected F1, g=0.75",Lang-51,0,0,0,1.0
+LFP,"expected F1, g=0.75",Lang-54,1,1,0,0.6666666666666666
+LFP,"expected F1, g=0.75",Lang-55,4,0,0,1.0
+LFP,"expected F1, g=0.75",Lang-57,0,0,0,1.0
+LFP,"expected F1, g=0.75",Lang-59,2,0,0,1.0
+LFP,"expected F1, g=0.75",Math-2,5,0,1,0.9090909090909091
+LFP,"expected F1, g=0.75",Math-6,2,0,196,0.02
+LFP,"expected F1, g=0.75",Math-16,15,55,13,0.30612244897959184
+LFP,"expected F1, g=0.75",Math-26,27,0,4,0.9310344827586207
+LFP,"expected F1, g=0.75",Math-27,1,196,0,0.010101010101010102
+LFP,"expected F1, g=0.75",Math-28,23,0,0,1.0
+LFP,"expected F1, g=0.75",Math-43,44,0,0,1.0
+LFP,"expected F1, g=0.75",Math-47,13,0,0,1.0
+LFP,"expected F1, g=0.75",Math-51,4,1,17,0.3076923076923077
+LFP,"expected F1, g=0.75",Math-58,5,0,0,1.0
+LFP,"expected F1, g=0.75",Math-62,0,0,1,0.0
+LFP,"expected F1, g=0.75",Math-65,32,17,11,0.6956521739130435
+LFP,"expected F1, g=0.75",Math-69,5,0,0,1.0
+LFP,"expected F1, g=0.75",Math-77,0,0,0,1.0
+LFP,"expected F1, g=0.75",Math-78,84,0,0,1.0
+LFP,"expected F1, g=0.75",Math-85,1,1,15,0.1111111111111111
+LFP,"expected F1, g=0.75",Math-86,9,0,0,1.0
+LFP,"expected F1, g=0.75",Math-88,8,2,0,0.8888888888888888
+LFP,"expected F1, g=0.75",Math-91,0,0,0,1.0
+LFP,"expected F1, g=0.75",Math-106,3,0,0,1.0
+LFP,"expected F1, g=0.75",Mockito-5,0,0,2,0.0
+LFP,"expected F1, g=0.75",Mockito-13,254,203,26,0.689280868385346
+LFP,"expected F1, g=0.75",Mockito-21,2,0,0,1.0
+LFP,"expected F1, g=0.75",Mockito-24,4,772,0,0.010256410256410256
+LFP,"expected F1, g=0.75",Mockito-32,14,42,0,0.4
+LFP,"expected F1, g=0.75",Mockito-33,412,90,15,0.8869752421959096
+LFP,"expected F1, g=0.75",Mockito-34,232,218,1,0.6793557833089312
+LFP,"expected F1, g=0.75",Mockito-37,158,98,9,0.7470449172576832
+LFP,"expected F1, g=0.75",Time-2,29,0,110,0.34523809523809523
+LFP,"expected F1, g=0.75",Time-8,19,9,0,0.8085106382978723
+LFP,"expected F1, g=0.75",Time-17,2,1000,0,0.00398406374501992
+LFP,"expected F1, g=0.75",Time-20,8,1,0,0.9411764705882353
+LFP,"expected F1, g=0.75",Time-22,48,454,0,0.17454545454545456
+LFP,"expected F1, g=1",Chart-7,12,0,0,1.0
+LFP,"expected F1, g=1",Chart-8,2,0,0,1.0
+LFP,"expected F1, g=1",Chart-12,0,0,3,0.0
+LFP,"expected F1, g=1",Chart-16,6,7,0,0.631578947368421
+LFP,"expected F1, g=1",Chart-20,28,2,66,0.45161290322580644
+LFP,"expected F1, g=1",Closure-1,0,0,91,0.0
+LFP,"expected F1, g=1",Closure-12,45,0,131,0.4072398190045249
+LFP,"expected F1, g=1",Closure-16,16,24,0,0.5714285714285714
+LFP,"expected F1, g=1",Closure-17,18,2178,10,0.01618705035971223
+LFP,"expected F1, g=1",Closure-20,0,0,0,1.0
+LFP,"expected F1, g=1",Closure-26,1,0,1,0.6666666666666666
+LFP,"expected F1, g=1",Closure-30,45,0,121,0.4265402843601896
+LFP,"expected F1, g=1",Closure-38,1662,2108,0,0.6119293078055965
+LFP,"expected F1, g=1",Closure-56,51,0,0,1.0
+LFP,"expected F1, g=1",Closure-58,2,2,0,0.6666666666666666
+LFP,"expected F1, g=1",Closure-65,0,624,0,0.0
+LFP,"expected F1, g=1",Closure-66,48,2,2053,0.044630404463040445
+LFP,"expected F1, g=1",Closure-68,2389,125,7,0.9731160896130346
+LFP,"expected F1, g=1",Closure-72,90,88,54,0.5590062111801242
+LFP,"expected F1, g=1",Closure-73,5,0,451,0.021691973969631236
+LFP,"expected F1, g=1",Closure-75,3,5,1,0.5
+LFP,"expected F1, g=1",Closure-78,0,15,0,0.0
+LFP,"expected F1, g=1",Closure-83,15,37,0,0.44776119402985076
+LFP,"expected F1, g=1",Closure-87,15,1,14,0.6666666666666666
+LFP,"expected F1, g=1",Closure-95,1494,15,640,0.8202031292890475
+LFP,"expected F1, g=1",Closure-108,8,0,257,0.05860805860805861
+LFP,"expected F1, g=1",Closure-111,1,67,0,0.028985507246376812
+LFP,"expected F1, g=1",Closure-112,96,2340,2,0.07576953433307025
+LFP,"expected F1, g=1",Closure-114,177,135,32,0.6794625719769674
+LFP,"expected F1, g=1",Closure-120,117,0,81,0.7428571428571429
+LFP,"expected F1, g=1",Closure-121,119,0,64,0.7880794701986755
+LFP,"expected F1, g=1",Lang-8,5,0,0,1.0
+LFP,"expected F1, g=1",Lang-14,16,0,0,1.0
+LFP,"expected F1, g=1",Lang-20,1,0,3,0.4
+LFP,"expected F1, g=1",Lang-22,7,0,1,0.9333333333333333
+LFP,"expected F1, g=1",Lang-35,0,2,0,0.0
+LFP,"expected F1, g=1",Lang-39,1,0,0,1.0
+LFP,"expected F1, g=1",Lang-46,4,0,0,1.0
+LFP,"expected F1, g=1",Lang-51,0,0,0,1.0
+LFP,"expected F1, g=1",Lang-54,1,0,0,1.0
+LFP,"expected F1, g=1",Lang-55,4,0,0,1.0
+LFP,"expected F1, g=1",Lang-57,0,0,0,1.0
+LFP,"expected F1, g=1",Lang-59,2,0,0,1.0
+LFP,"expected F1, g=1",Math-2,5,0,1,0.9090909090909091
+LFP,"expected F1, g=1",Math-6,0,0,198,0.0
+LFP,"expected F1, g=1",Math-16,27,40,1,0.5684210526315789
+LFP,"expected F1, g=1",Math-26,27,0,4,0.9310344827586207
+LFP,"expected F1, g=1",Math-27,1,0,0,1.0
+LFP,"expected F1, g=1",Math-28,21,0,2,0.9545454545454546
+LFP,"expected F1, g=1",Math-43,6,0,38,0.24
+LFP,"expected F1, g=1",Math-47,13,0,0,1.0
+LFP,"expected F1, g=1",Math-51,0,0,21,0.0
+LFP,"expected F1, g=1",Math-58,5,0,0,1.0
+LFP,"expected F1, g=1",Math-62,0,0,1,0.0
+LFP,"expected F1, g=1",Math-65,0,0,43,0.0
+LFP,"expected F1, g=1",Math-69,5,0,0,1.0
+LFP,"expected F1, g=1",Math-77,0,0,0,1.0
+LFP,"expected F1, g=1",Math-78,84,0,0,1.0
+LFP,"expected F1, g=1",Math-85,0,0,16,0.0
+LFP,"expected F1, g=1",Math-86,9,0,0,1.0
+LFP,"expected F1, g=1",Math-88,8,2,0,0.8888888888888888
+LFP,"expected F1, g=1",Math-91,0,0,0,1.0
+LFP,"expected F1, g=1",Math-106,2,0,1,0.8
+LFP,"expected F1, g=1",Mockito-5,0,0,2,0.0
+LFP,"expected F1, g=1",Mockito-13,73,156,207,0.2868369351669941
+LFP,"expected F1, g=1",Mockito-21,1,0,1,0.6666666666666666
+LFP,"expected F1, g=1",Mockito-24,4,667,0,0.011851851851851851
+LFP,"expected F1, g=1",Mockito-32,14,1,0,0.9655172413793104
+LFP,"expected F1, g=1",Mockito-33,362,47,65,0.8660287081339713
+LFP,"expected F1, g=1",Mockito-34,20,24,213,0.1444043321299639
+LFP,"expected F1, g=1",Mockito-37,158,61,9,0.8186528497409327
+LFP,"expected F1, g=1",Time-2,29,0,110,0.34523809523809523
+LFP,"expected F1, g=1",Time-8,19,9,0,0.8085106382978723
+LFP,"expected F1, g=1",Time-17,1,0,1,0.6666666666666666
+LFP,"expected F1, g=1",Time-20,8,1,0,0.9411764705882353
+LFP,"expected F1, g=1",Time-22,0,5,48,0.0
+LFP,"expected F1, g=1.5",Chart-7,1,0,11,0.15384615384615385
+LFP,"expected F1, g=1.5",Chart-8,2,0,0,1.0
+LFP,"expected F1, g=1.5",Chart-12,0,0,3,0.0
+LFP,"expected F1, g=1.5",Chart-16,6,7,0,0.631578947368421
+LFP,"expected F1, g=1.5",Chart-20,27,2,67,0.43902439024390244
+LFP,"expected F1, g=1.5",Closure-1,0,0,91,0.0
+LFP,"expected F1, g=1.5",Closure-12,0,0,176,0.0
+LFP,"expected F1, g=1.5",Closure-16,16,2,0,0.9411764705882353
+LFP,"expected F1, g=1.5",Closure-17,0,35,28,0.0
+LFP,"expected F1, g=1.5",Closure-20,0,0,0,1.0
+LFP,"expected F1, g=1.5",Closure-26,1,0,1,0.6666666666666666
+LFP,"expected F1, g=1.5",Closure-30,33,0,133,0.3316582914572864
+LFP,"expected F1, g=1.5",Closure-38,13,0,1649,0.015522388059701492
+LFP,"expected F1, g=1.5",Closure-56,51,0,0,1.0
+LFP,"expected F1, g=1.5",Closure-58,2,1,0,0.8
+LFP,"expected F1, g=1.5",Closure-65,0,0,0,1.0
+LFP,"expected F1, g=1.5",Closure-66,47,2,2054,0.04372093023255814
+LFP,"expected F1, g=1.5",Closure-68,1,0,2395,0.0008343763037129745
+LFP,"expected F1, g=1.5",Closure-72,0,0,144,0.0
+LFP,"expected F1, g=1.5",Closure-73,6,0,450,0.025974025974025976
+LFP,"expected F1, g=1.5",Closure-75,3,5,1,0.5
+LFP,"expected F1, g=1.5",Closure-78,0,0,0,1.0
+LFP,"expected F1, g=1.5",Closure-83,0,0,15,0.0
+LFP,"expected F1, g=1.5",Closure-87,12,0,17,0.5853658536585366
+LFP,"expected F1, g=1.5",Closure-95,144,0,1990,0.1264266900790167
+LFP,"expected F1, g=1.5",Closure-108,7,0,258,0.051470588235294115
+LFP,"expected F1, g=1.5",Closure-111,1,0,0,1.0
+LFP,"expected F1, g=1.5",Closure-112,29,2,69,0.4496124031007752
+LFP,"expected F1, g=1.5",Closure-114,8,2,201,0.0730593607305936
+LFP,"expected F1, g=1.5",Closure-120,83,0,115,0.5907473309608541
+LFP,"expected F1, g=1.5",Closure-121,29,0,154,0.27358490566037735
+LFP,"expected F1, g=1.5",Lang-8,0,0,5,0.0
+LFP,"expected F1, g=1.5",Lang-14,16,0,0,1.0
+LFP,"expected F1, g=1.5",Lang-20,1,0,3,0.4
+LFP,"expected F1, g=1.5",Lang-22,7,0,1,0.9333333333333333
+LFP,"expected F1, g=1.5",Lang-35,0,0,0,1.0
+LFP,"expected F1, g=1.5",Lang-39,1,0,0,1.0
+LFP,"expected F1, g=1.5",Lang-46,4,0,0,1.0
+LFP,"expected F1, g=1.5",Lang-51,0,0,0,1.0
+LFP,"expected F1, g=1.5",Lang-54,1,0,0,1.0
+LFP,"expected F1, g=1.5",Lang-55,1,0,3,0.4
+LFP,"expected F1, g=1.5",Lang-57,0,0,0,1.0
+LFP,"expected F1, g=1.5",Lang-59,2,0,0,1.0
+LFP,"expected F1, g=1.5",Math-2,5,0,1,0.9090909090909091
+LFP,"expected F1, g=1.5",Math-6,0,0,198,0.0
+LFP,"expected F1, g=1.5",Math-16,26,0,2,0.9629629629629629
+LFP,"expected F1, g=1.5",Math-26,0,0,31,0.0
+LFP,"expected F1, g=1.5",Math-27,1,0,0,1.0
+LFP,"expected F1, g=1.5",Math-28,0,0,23,0.0
+LFP,"expected F1, g=1.5",Math-43,4,0,40,0.16666666666666666
+LFP,"expected F1, g=1.5",Math-47,13,0,0,1.0
+LFP,"expected F1, g=1.5",Math-51,0,0,21,0.0
+LFP,"expected F1, g=1.5",Math-58,0,0,5,0.0
+LFP,"expected F1, g=1.5",Math-62,0,0,1,0.0
+LFP,"expected F1, g=1.5",Math-65,0,0,43,0.0
+LFP,"expected F1, g=1.5",Math-69,0,0,5,0.0
+LFP,"expected F1, g=1.5",Math-77,0,0,0,1.0
+LFP,"expected F1, g=1.5",Math-78,0,0,84,0.0
+LFP,"expected F1, g=1.5",Math-85,0,0,16,0.0
+LFP,"expected F1, g=1.5",Math-86,8,0,1,0.9411764705882353
+LFP,"expected F1, g=1.5",Math-88,8,1,0,0.9411764705882353
+LFP,"expected F1, g=1.5",Math-91,0,0,0,1.0
+LFP,"expected F1, g=1.5",Math-106,2,0,1,0.8
+LFP,"expected F1, g=1.5",Mockito-5,0,0,2,0.0
+LFP,"expected F1, g=1.5",Mockito-13,9,0,271,0.06228373702422145
+LFP,"expected F1, g=1.5",Mockito-21,1,0,1,0.6666666666666666
+LFP,"expected F1, g=1.5",Mockito-24,4,0,0,1.0
+LFP,"expected F1, g=1.5",Mockito-32,14,1,0,0.9655172413793104
+LFP,"expected F1, g=1.5",Mockito-33,292,46,135,0.7633986928104575
+LFP,"expected F1, g=1.5",Mockito-34,17,25,216,0.12363636363636364
+LFP,"expected F1, g=1.5",Mockito-37,106,43,61,0.6708860759493671
+LFP,"expected F1, g=1.5",Time-2,29,0,110,0.34523809523809523
+LFP,"expected F1, g=1.5",Time-8,0,0,19,0.0
+LFP,"expected F1, g=1.5",Time-17,1,0,1,0.6666666666666666
+LFP,"expected F1, g=1.5",Time-20,8,1,0,0.9411764705882353
+LFP,"expected F1, g=1.5",Time-22,0,5,48,0.0
+LFP,"expected F1, g=2",Chart-7,1,0,11,0.15384615384615385
+LFP,"expected F1, g=2",Chart-8,2,0,0,1.0
+LFP,"expected F1, g=2",Chart-12,0,0,3,0.0
+LFP,"expected F1, g=2",Chart-16,6,7,0,0.631578947368421
+LFP,"expected F1, g=2",Chart-20,3,1,91,0.061224489795918366
+LFP,"expected F1, g=2",Closure-1,0,0,91,0.0
+LFP,"expected F1, g=2",Closure-12,0,0,176,0.0
+LFP,"expected F1, g=2",Closure-16,16,2,0,0.9411764705882353
+LFP,"expected F1, g=2",Closure-17,0,1,28,0.0
+LFP,"expected F1, g=2",Closure-20,0,0,0,1.0
+LFP,"expected F1, g=2",Closure-26,1,0,1,0.6666666666666666
+LFP,"expected F1, g=2",Closure-30,33,0,133,0.3316582914572864
+LFP,"expected F1, g=2",Closure-38,13,0,1649,0.015522388059701492
+LFP,"expected F1, g=2",Closure-56,51,0,0,1.0
+LFP,"expected F1, g=2",Closure-58,2,1,0,0.8
+LFP,"expected F1, g=2",Closure-65,0,0,0,1.0
+LFP,"expected F1, g=2",Closure-66,41,2,2060,0.03824626865671642
+LFP,"expected F1, g=2",Closure-68,1,0,2395,0.0008343763037129745
+LFP,"expected F1, g=2",Closure-72,0,0,144,0.0
+LFP,"expected F1, g=2",Closure-73,6,0,450,0.025974025974025976
+LFP,"expected F1, g=2",Closure-75,3,5,1,0.5
+LFP,"expected F1, g=2",Closure-78,0,0,0,1.0
+LFP,"expected F1, g=2",Closure-83,0,0,15,0.0
+LFP,"expected F1, g=2",Closure-87,12,0,17,0.5853658536585366
+LFP,"expected F1, g=2",Closure-95,144,0,1990,0.1264266900790167
+LFP,"expected F1, g=2",Closure-108,4,0,261,0.02973977695167286
+LFP,"expected F1, g=2",Closure-111,1,0,0,1.0
+LFP,"expected F1, g=2",Closure-112,18,2,80,0.3050847457627119
+LFP,"expected F1, g=2",Closure-114,8,2,201,0.0730593607305936
+LFP,"expected F1, g=2",Closure-120,33,0,165,0.2857142857142857
+LFP,"expected F1, g=2",Closure-121,19,0,164,0.18811881188118812
+LFP,"expected F1, g=2",Lang-8,0,0,5,0.0
+LFP,"expected F1, g=2",Lang-14,16,0,0,1.0
+LFP,"expected F1, g=2",Lang-20,1,0,3,0.4
+LFP,"expected F1, g=2",Lang-22,7,0,1,0.9333333333333333
+LFP,"expected F1, g=2",Lang-35,0,0,0,1.0
+LFP,"expected F1, g=2",Lang-39,0,0,1,0.0
+LFP,"expected F1, g=2",Lang-46,4,0,0,1.0
+LFP,"expected F1, g=2",Lang-51,0,0,0,1.0
+LFP,"expected F1, g=2",Lang-54,1,0,0,1.0
+LFP,"expected F1, g=2",Lang-55,1,0,3,0.4
+LFP,"expected F1, g=2",Lang-57,0,0,0,1.0
+LFP,"expected F1, g=2",Lang-59,2,0,0,1.0
+LFP,"expected F1, g=2",Math-2,5,0,1,0.9090909090909091
+LFP,"expected F1, g=2",Math-6,0,0,198,0.0
+LFP,"expected F1, g=2",Math-16,26,0,2,0.9629629629629629
+LFP,"expected F1, g=2",Math-26,0,0,31,0.0
+LFP,"expected F1, g=2",Math-27,1,0,0,1.0
+LFP,"expected F1, g=2",Math-28,0,0,23,0.0
+LFP,"expected F1, g=2",Math-43,4,0,40,0.16666666666666666
+LFP,"expected F1, g=2",Math-47,0,0,13,0.0
+LFP,"expected F1, g=2",Math-51,0,0,21,0.0
+LFP,"expected F1, g=2",Math-58,0,0,5,0.0
+LFP,"expected F1, g=2",Math-62,0,0,1,0.0
+LFP,"expected F1, g=2",Math-65,0,0,43,0.0
+LFP,"expected F1, g=2",Math-69,0,0,5,0.0
+LFP,"expected F1, g=2",Math-77,0,0,0,1.0
+LFP,"expected F1, g=2",Math-78,0,0,84,0.0
+LFP,"expected F1, g=2",Math-85,0,0,16,0.0
+LFP,"expected F1, g=2",Math-86,8,0,1,0.9411764705882353
+LFP,"expected F1, g=2",Math-88,8,0,0,1.0
+LFP,"expected F1, g=2",Math-91,0,0,0,1.0
+LFP,"expected F1, g=2",Math-106,2,0,1,0.8
+LFP,"expected F1, g=2",Mockito-5,0,0,2,0.0
+LFP,"expected F1, g=2",Mockito-13,9,0,271,0.06228373702422145
+LFP,"expected F1, g=2",Mockito-21,1,0,1,0.6666666666666666
+LFP,"expected F1, g=2",Mockito-24,4,0,0,1.0
+LFP,"expected F1, g=2",Mockito-32,14,1,0,0.9655172413793104
+LFP,"expected F1, g=2",Mockito-33,291,44,136,0.7637795275590551
+LFP,"expected F1, g=2",Mockito-34,17,25,216,0.12363636363636364
+LFP,"expected F1, g=2",Mockito-37,93,43,74,0.6138613861386139
+LFP,"expected F1, g=2",Time-2,30,0,109,0.35502958579881655
+LFP,"expected F1, g=2",Time-8,0,0,19,0.0
+LFP,"expected F1, g=2",Time-17,1,0,1,0.6666666666666666
+LFP,"expected F1, g=2",Time-20,8,1,0,0.9411764705882353
+LFP,"expected F1, g=2",Time-22,0,5,48,0.0
+LFP-noname,fixed threshold,Chart-7,12,0,0,1.0
+LFP-noname,fixed threshold,Chart-8,2,20,0,0.16666666666666666
+LFP-noname,fixed threshold,Chart-12,3,0,0,1.0
+LFP-noname,fixed threshold,Chart-16,6,7,0,0.631578947368421
+LFP-noname,fixed threshold,Chart-20,28,4,66,0.4444444444444444
+LFP-noname,fixed threshold,Closure-1,0,0,91,0.0
+LFP-noname,fixed threshold,Closure-12,2,0,174,0.02247191011235955
+LFP-noname,fixed threshold,Closure-16,16,25,0,0.5614035087719298
+LFP-noname,fixed threshold,Closure-17,0,40,28,0.0
+LFP-noname,fixed threshold,Closure-20,0,11,0,0.0
+LFP-noname,fixed threshold,Closure-26,2,26,0,0.13333333333333333
+LFP-noname,fixed threshold,Closure-30,2,0,164,0.023809523809523808
+LFP-noname,fixed threshold,Closure-38,1011,8,651,0.7541961954494592
+LFP-noname,fixed threshold,Closure-56,51,0,0,1.0
+LFP-noname,fixed threshold,Closure-58,2,0,0,1.0
+LFP-noname,fixed threshold,Closure-65,0,555,0,0.0
+LFP-noname,fixed threshold,Closure-66,54,2,2047,0.05006954102920723
+LFP-noname,fixed threshold,Closure-68,12,0,2384,0.009966777408637873
+LFP-noname,fixed threshold,Closure-72,12,4,132,0.15
+LFP-noname,fixed threshold,Closure-73,455,181,1,0.8333333333333334
+LFP-noname,fixed threshold,Closure-75,1,3,3,0.25
+LFP-noname,fixed threshold,Closure-78,0,5,0,0.0
+LFP-noname,fixed threshold,Closure-83,15,37,0,0.44776119402985076
+LFP-noname,fixed threshold,Closure-87,2,1,27,0.125
+LFP-noname,fixed threshold,Closure-95,871,1,1263,0.5795076513639388
+LFP-noname,fixed threshold,Closure-108,8,0,257,0.05860805860805861
+LFP-noname,fixed threshold,Closure-111,1,66,0,0.029411764705882353
+LFP-noname,fixed threshold,Closure-112,47,16,51,0.5838509316770186
+LFP-noname,fixed threshold,Closure-114,111,99,98,0.5298329355608592
+LFP-noname,fixed threshold,Closure-120,72,6,126,0.5217391304347826
+LFP-noname,fixed threshold,Closure-121,71,3,112,0.5525291828793775
+LFP-noname,fixed threshold,Lang-8,5,0,0,1.0
+LFP-noname,fixed threshold,Lang-14,16,0,0,1.0
+LFP-noname,fixed threshold,Lang-20,4,229,0,0.03375527426160337
+LFP-noname,fixed threshold,Lang-22,8,15,0,0.5161290322580645
+LFP-noname,fixed threshold,Lang-35,0,10,0,0.0
+LFP-noname,fixed threshold,Lang-39,1,0,0,1.0
+LFP-noname,fixed threshold,Lang-46,4,0,0,1.0
+LFP-noname,fixed threshold,Lang-51,0,0,0,1.0
+LFP-noname,fixed threshold,Lang-54,1,1,0,0.6666666666666666
+LFP-noname,fixed threshold,Lang-55,4,1,0,0.8888888888888888
+LFP-noname,fixed threshold,Lang-57,0,0,0,1.0
+LFP-noname,fixed threshold,Lang-59,2,0,0,1.0
+LFP-noname,fixed threshold,Math-2,6,1,0,0.9230769230769231
+LFP-noname,fixed threshold,Math-6,0,0,198,0.0
+LFP-noname,fixed threshold,Math-16,13,89,15,0.2
+LFP-noname,fixed threshold,Math-26,31,3,0,0.9538461538461539
+LFP-noname,fixed threshold,Math-27,1,25,0,0.07407407407407407
+LFP-noname,fixed threshold,Math-28,21,0,2,0.9545454545454546
+LFP-noname,fixed threshold,Math-43,44,2,0,0.9777777777777777
+LFP-noname,fixed threshold,Math-47,13,2,0,0.9285714285714286
+LFP-noname,fixed threshold,Math-51,4,1,17,0.3076923076923077
+LFP-noname,fixed threshold,Math-58,5,0,0,1.0
+LFP-noname,fixed threshold,Math-62,1,0,0,1.0
+LFP-noname,fixed threshold,Math-65,1,0,42,0.045454545454545456
+LFP-noname,fixed threshold,Math-69,5,4,0,0.7142857142857143
+LFP-noname,fixed threshold,Math-77,0,0,0,1.0
+LFP-noname,fixed threshold,Math-78,84,0,0,1.0
+LFP-noname,fixed threshold,Math-85,1,1,15,0.1111111111111111
+LFP-noname,fixed threshold,Math-86,9,1,0,0.9473684210526315
+LFP-noname,fixed threshold,Math-88,8,2,0,0.8888888888888888
+LFP-noname,fixed threshold,Math-91,0,26,0,0.0
+LFP-noname,fixed threshold,Math-106,3,4,0,0.6
+LFP-noname,fixed threshold,Mockito-5,0,2,2,0.0
+LFP-noname,fixed threshold,Mockito-13,73,144,207,0.2937625754527163
+LFP-noname,fixed threshold,Mockito-21,2,8,0,0.3333333333333333
+LFP-noname,fixed threshold,Mockito-24,4,664,0,0.011904761904761904
+LFP-noname,fixed threshold,Mockito-32,14,44,0,0.3888888888888889
+LFP-noname,fixed threshold,Mockito-33,412,103,15,0.8747346072186837
+LFP-noname,fixed threshold,Mockito-34,226,211,7,0.6746268656716418
+LFP-noname,fixed threshold,Mockito-37,165,105,2,0.7551487414187643
+LFP-noname,fixed threshold,Time-2,139,14,0,0.952054794520548
+LFP-noname,fixed threshold,Time-8,19,64,0,0.37254901960784315
+LFP-noname,fixed threshold,Time-17,2,9,0,0.3076923076923077
+LFP-noname,fixed threshold,Time-20,8,3,0,0.8421052631578947
+LFP-noname,fixed threshold,Time-22,48,303,0,0.24060150375939848
+LFP-noname,"expected F1, g chosen",Chart-7,12,0,0,1.0
+LFP-noname,"expected F1, g chosen",Chart-8,2,0,0,1.0
+LFP-noname,"expected F1, g chosen",Chart-12,3,0,0,1.0
+LFP-noname,"expected F1, g chosen",Chart-16,6,7,0,0.631578947368421
+LFP-noname,"expected F1, g chosen",Chart-20,27,2,67,0.43902439024390244
+LFP-noname,"expected F1, g chosen",Closure-1,0,0,91,0.0
+LFP-noname,"expected F1, g chosen",Closure-12,0,0,176,0.0
+LFP-noname,"expected F1, g chosen",Closure-16,16,26,0,0.5517241379310345
+LFP-noname,"expected F1, g chosen",Closure-17,0,35,28,0.0
+LFP-noname,"expected F1, g chosen",Closure-20,0,0,0,1.0
+LFP-noname,"expected F1, g chosen",Closure-26,2,34,0,0.10526315789473684
+LFP-noname,"expected F1, g chosen",Closure-30,0,0,166,0.0
+LFP-noname,"expected F1, g chosen",Closure-38,13,0,1649,0.015522388059701492
+LFP-noname,"expected F1, g chosen",Closure-56,51,0,0,1.0
+LFP-noname,"expected F1, g chosen",Closure-58,2,0,0,1.0
+LFP-noname,"expected F1, g chosen",Closure-65,0,584,0,0.0
+LFP-noname,"expected F1, g chosen",Closure-66,48,2,2053,0.044630404463040445
+LFP-noname,"expected F1, g chosen",Closure-68,1,0,2395,0.0008343763037129745
+LFP-noname,"expected F1, g chosen",Closure-72,0,0,144,0.0
+LFP-noname,"expected F1, g chosen",Closure-73,456,1799,0,0.33640722980450016
+LFP-noname,"expected F1, g chosen",Closure-75,0,0,4,0.0
+LFP-noname,"expected F1, g chosen",Closure-78,0,5,0,0.0
+LFP-noname,"expected F1, g chosen",Closure-83,15,37,0,0.44776119402985076
+LFP-noname,"expected F1, g chosen",Closure-87,0,1,29,0.0
+LFP-noname,"expected F1, g chosen",Closure-95,1254,24,880,0.735052754982415
+LFP-noname,"expected F1, g chosen",Closure-108,8,0,257,0.05860805860805861
+LFP-noname,"expected F1, g chosen",Closure-111,1,0,0,1.0
+LFP-noname,"expected F1, g chosen",Closure-112,46,3,52,0.6258503401360545
+LFP-noname,"expected F1, g chosen",Closure-114,160,127,49,0.6451612903225806
+LFP-noname,"expected F1, g chosen",Closure-120,79,6,119,0.558303886925795
+LFP-noname,"expected F1, g chosen",Closure-121,118,12,65,0.7539936102236422
+LFP-noname,"expected F1, g chosen",Lang-8,0,0,5,0.0
+LFP-noname,"expected F1, g chosen",Lang-14,16,0,0,1.0
+LFP-noname,"expected F1, g chosen",Lang-20,4,229,0,0.03375527426160337
+LFP-noname,"expected F1, g chosen",Lang-22,8,15,0,0.5161290322580645
+LFP-noname,"expected F1, g chosen",Lang-35,0,2,0,0.0
+LFP-noname,"expected F1, g chosen",Lang-39,1,0,0,1.0
+LFP-noname,"expected F1, g chosen",Lang-46,4,0,0,1.0
+LFP-noname,"expected F1, g chosen",Lang-51,0,0,0,1.0
+LFP-noname,"expected F1, g chosen",Lang-54,1,1,0,0.6666666666666666
+LFP-noname,"expected F1, g chosen",Lang-55,4,0,0,1.0
+LFP-noname,"expected F1, g chosen",Lang-57,0,0,0,1.0
+LFP-noname,"expected F1, g chosen",Lang-59,2,0,0,1.0
+LFP-noname,"expected F1, g chosen",Math-2,5,0,1,0.9090909090909091
+LFP-noname,"expected F1, g chosen",Math-6,0,0,198,0.0
+LFP-noname,"expected F1, g chosen",Math-16,4,61,24,0.08602150537634409
+LFP-noname,"expected F1, g chosen",Math-26,31,2,0,0.96875
+LFP-noname,"expected F1, g chosen",Math-27,1,196,0,0.010101010101010102
+LFP-noname,"expected F1, g chosen",Math-28,21,1,2,0.9333333333333333
+LFP-noname,"expected F1, g chosen",Math-43,44,2,0,0.9777777777777777
+LFP-noname,"expected F1, g chosen",Math-47,13,1,0,0.9629629629629629
+LFP-noname,"expected F1, g chosen",Math-51,4,1,17,0.3076923076923077
+LFP-noname,"expected F1, g chosen",Math-58,0,0,5,0.0
+LFP-noname,"expected F1, g chosen",Math-62,0,0,1,0.0
+LFP-noname,"expected F1, g chosen",Math-65,0,0,43,0.0
+LFP-noname,"expected F1, g chosen",Math-69,5,0,0,1.0
+LFP-noname,"expected F1, g chosen",Math-77,0,0,0,1.0
+LFP-noname,"expected F1, g chosen",Math-78,84,0,0,1.0
+LFP-noname,"expected F1, g chosen",Math-85,0,0,16,0.0
+LFP-noname,"expected F1, g chosen",Math-86,9,0,0,1.0
+LFP-noname,"expected F1, g chosen",Math-88,8,1,0,0.9411764705882353
+LFP-noname,"expected F1, g chosen",Math-91,0,0,0,1.0
+LFP-noname,"expected F1, g chosen",Math-106,2,0,1,0.8
+LFP-noname,"expected F1, g chosen",Mockito-5,0,0,2,0.0
+LFP-noname,"expected F1, g chosen",Mockito-13,71,132,209,0.2939958592132505
+LFP-noname,"expected F1, g chosen",Mockito-21,1,0,1,0.6666666666666666
+LFP-noname,"expected F1, g chosen",Mockito-24,4,636,0,0.012422360248447204
+LFP-noname,"expected F1, g chosen",Mockito-32,14,42,0,0.4
+LFP-noname,"expected F1, g chosen",Mockito-33,341,46,86,0.8378378378378378
+LFP-noname,"expected F1, g chosen",Mockito-34,18,24,215,0.13090909090909092
+LFP-noname,"expected F1, g chosen",Mockito-37,158,91,9,0.7596153846153846
+LFP-noname,"expected F1, g chosen",Time-2,29,0,110,0.34523809523809523
+LFP-noname,"expected F1, g chosen",Time-8,19,18,0,0.6785714285714286
+LFP-noname,"expected F1, g chosen",Time-17,1,0,1,0.6666666666666666
+LFP-noname,"expected F1, g chosen",Time-20,8,1,0,0.9411764705882353
+LFP-noname,"expected F1, g chosen",Time-22,48,380,0,0.20168067226890757
+LFP-noname,"expected F1, g=0.5",Chart-7,12,0,0,1.0
+LFP-noname,"expected F1, g=0.5",Chart-8,2,20,0,0.16666666666666666
+LFP-noname,"expected F1, g=0.5",Chart-12,3,118,0,0.04838709677419355
+LFP-noname,"expected F1, g=0.5",Chart-16,6,7,0,0.631578947368421
+LFP-noname,"expected F1, g=0.5",Chart-20,94,22,0,0.8952380952380953
+LFP-noname,"expected F1, g=0.5",Closure-1,91,231,0,0.4406779661016949
+LFP-noname,"expected F1, g=0.5",Closure-12,166,132,10,0.70042194092827
+LFP-noname,"expected F1, g=0.5",Closure-16,16,344,0,0.0851063829787234
+LFP-noname,"expected F1, g=0.5",Closure-17,27,2425,1,0.021774193548387097
+LFP-noname,"expected F1, g=0.5",Closure-20,0,332,0,0.0
+LFP-noname,"expected F1, g=0.5",Closure-26,2,5745,0,0.0006957731779439903
+LFP-noname,"expected F1, g=0.5",Closure-30,166,131,0,0.7170626349892009
+LFP-noname,"expected F1, g=0.5",Closure-38,1661,2299,1,0.5908929206688012
+LFP-noname,"expected F1, g=0.5",Closure-56,51,5966,0,0.016809492419248517
+LFP-noname,"expected F1, g=0.5",Closure-58,2,162,0,0.024096385542168676
+LFP-noname,"expected F1, g=0.5",Closure-65,0,3663,0,0.0
+LFP-noname,"expected F1, g=0.5",Closure-66,2101,295,0,0.9344007115855014
+LFP-noname,"expected F1, g=0.5",Closure-68,2396,799,0,0.8570917546056162
+LFP-noname,"expected F1, g=0.5",Closure-72,144,178,0,0.6180257510729614
+LFP-noname,"expected F1, g=0.5",Closure-73,454,3108,2,0.22598307615729218
+LFP-noname,"expected F1, g=0.5",Closure-75,3,5292,1,0.0011322891111530478
+LFP-noname,"expected F1, g=0.5",Closure-78,0,152,0,0.0
+LFP-noname,"expected F1, g=0.5",Closure-83,15,37,0,0.44776119402985076
+LFP-noname,"expected F1, g=0.5",Closure-87,29,72,0,0.4461538461538462
+LFP-noname,"expected F1, g=0.5",Closure-95,2134,82,0,0.9811494252873563
+LFP-noname,"expected F1, g=0.5",Closure-108,260,145,5,0.7761194029850746
+LFP-noname,"expected F1, g=0.5",Closure-111,1,2366,0,0.0008445945945945946
+LFP-noname,"expected F1, g=0.5",Closure-112,98,2535,0,0.07176858293665324
+LFP-noname,"expected F1, g=0.5",Closure-114,209,263,0,0.6138032305433186
+LFP-noname,"expected F1, g=0.5",Closure-120,198,3966,0,0.0907840440165062
+LFP-noname,"expected F1, g=0.5",Closure-121,183,185,0,0.6642468239564429
+LFP-noname,"expected F1, g=0.5",Lang-8,5,45,0,0.18181818181818182
+LFP-noname,"expected F1, g=0.5",Lang-14,16,0,0,1.0
+LFP-noname,"expected F1, g=0.5",Lang-20,4,229,0,0.03375527426160337
+LFP-noname,"expected F1, g=0.5",Lang-22,8,1,0,0.9411764705882353
+LFP-noname,"expected F1, g=0.5",Lang-35,0,235,0,0.0
+LFP-noname,"expected F1, g=0.5",Lang-39,1,0,0,1.0
+LFP-noname,"expected F1, g=0.5",Lang-46,4,0,0,1.0
+LFP-noname,"expected F1, g=0.5",Lang-51,0,0,0,1.0
+LFP-noname,"expected F1, g=0.5",Lang-54,1,1,0,0.6666666666666666
+LFP-noname,"expected F1, g=0.5",Lang-55,4,1,0,0.8888888888888888
+LFP-noname,"expected F1, g=0.5",Lang-57,0,0,0,1.0
+LFP-noname,"expected F1, g=0.5",Lang-59,2,0,0,1.0
+LFP-noname,"expected F1, g=0.5",Math-2,5,0,1,0.9090909090909091
+LFP-noname,"expected F1, g=0.5",Math-6,2,0,196,0.02
+LFP-noname,"expected F1, g=0.5",Math-16,4,68,24,0.08
+LFP-noname,"expected F1, g=0.5",Math-26,31,93,0,0.4
+LFP-noname,"expected F1, g=0.5",Math-27,1,196,0,0.010101010101010102
+LFP-noname,"expected F1, g=0.5",Math-28,23,1,0,0.9787234042553191
+LFP-noname,"expected F1, g=0.5",Math-43,44,2,0,0.9777777777777777
+LFP-noname,"expected F1, g=0.5",Math-47,13,14,0,0.65
+LFP-noname,"expected F1, g=0.5",Math-51,4,1,17,0.3076923076923077
+LFP-noname,"expected F1, g=0.5",Math-58,5,0,0,1.0
+LFP-noname,"expected F1, g=0.5",Math-62,0,0,1,0.0
+LFP-noname,"expected F1, g=0.5",Math-65,0,0,43,0.0
+LFP-noname,"expected F1, g=0.5",Math-69,5,0,0,1.0
+LFP-noname,"expected F1, g=0.5",Math-77,0,0,0,1.0
+LFP-noname,"expected F1, g=0.5",Math-78,84,0,0,1.0
+LFP-noname,"expected F1, g=0.5",Math-85,0,0,16,0.0
+LFP-noname,"expected F1, g=0.5",Math-86,9,0,0,1.0
+LFP-noname,"expected F1, g=0.5",Math-88,8,2,0,0.8888888888888888
+LFP-noname,"expected F1, g=0.5",Math-91,0,55,0,0.0
+LFP-noname,"expected F1, g=0.5",Math-106,3,4,0,0.6
+LFP-noname,"expected F1, g=0.5",Mockito-5,2,13,0,0.23529411764705882
+LFP-noname,"expected F1, g=0.5",Mockito-13,276,244,4,0.69
+LFP-noname,"expected F1, g=0.5",Mockito-21,2,14,0,0.2222222222222222
+LFP-noname,"expected F1, g=0.5",Mockito-24,4,862,0,0.009195402298850575
+LFP-noname,"expected F1, g=0.5",Mockito-32,14,527,0,0.05045045045045045
+LFP-noname,"expected F1, g=0.5",Mockito-33,412,92,15,0.8850698174006445
+LFP-noname,"expected F1, g=0.5",Mockito-34,233,246,0,0.6544943820224719
+LFP-noname,"expected F1, g=0.5",Mockito-37,164,105,3,0.7522935779816514
+LFP-noname,"expected F1, g=0.5",Time-2,139,3045,0,0.08365934396629551
+LFP-noname,"expected F1, g=0.5",Time-8,19,64,0,0.37254901960784315
+LFP-noname,"expected F1, g=0.5",Time-17,2,2841,0,0.00140597539543058
+LFP-noname,"expected F1, g=0.5",Time-20,8,380,0,0.04040404040404041
+LFP-noname,"expected F1, g=0.5",Time-22,48,1409,0,0.06378737541528239
+LFP-noname,"expected F1, g=0.75",Chart-7,12,0,0,1.0
+LFP-noname,"expected F1, g=0.75",Chart-8,2,0,0,1.0
+LFP-noname,"expected F1, g=0.75",Chart-12,3,0,0,1.0
+LFP-noname,"expected F1, g=0.75",Chart-16,6,7,0,0.631578947368421
+LFP-noname,"expected F1, g=0.75",Chart-20,27,2,67,0.43902439024390244
+LFP-noname,"expected F1, g=0.75",Closure-1,91,208,0,0.4666666666666667
+LFP-noname,"expected F1, g=0.75",Closure-12,166,120,10,0.7186147186147186
+LFP-noname,"expected F1, g=0.75",Closure-16,16,327,0,0.08913649025069638
+LFP-noname,"expected F1, g=0.75",Closure-17,25,2319,3,0.021079258010118045
+LFP-noname,"expected F1, g=0.75",Closure-20,0,320,0,0.0
+LFP-noname,"expected F1, g=0.75",Closure-26,2,34,0,0.10526315789473684
+LFP-noname,"expected F1, g=0.75",Closure-30,146,117,20,0.6806526806526807
+LFP-noname,"expected F1, g=0.75",Closure-38,1661,2102,1,0.6123502304147466
+LFP-noname,"expected F1, g=0.75",Closure-56,51,0,0,1.0
+LFP-noname,"expected F1, g=0.75",Closure-58,2,154,0,0.02531645569620253
+LFP-noname,"expected F1, g=0.75",Closure-65,0,3451,0,0.0
+LFP-noname,"expected F1, g=0.75",Closure-66,381,2,1720,0.30676328502415456
+LFP-noname,"expected F1, g=0.75",Closure-68,2396,799,0,0.8570917546056162
+LFP-noname,"expected F1, g=0.75",Closure-72,139,167,5,0.6177777777777778
+LFP-noname,"expected F1, g=0.75",Closure-73,456,2886,0,0.2401263823064771
+LFP-noname,"expected F1, g=0.75",Closure-75,3,3238,1,0.0018489984591679508
+LFP-noname,"expected F1, g=0.75",Closure-78,0,152,0,0.0
+LFP-noname,"expected F1, g=0.75",Closure-83,15,37,0,0.44776119402985076
+LFP-noname,"expected F1, g=0.75",Closure-87,29,53,0,0.5225225225225225
+LFP-noname,"expected F1, g=0.75",Closure-95,2100,47,34,0.9810791871058164
+LFP-noname,"expected F1, g=0.75",Closure-108,8,0,257,0.05860805860805861
+LFP-noname,"expected F1, g=0.75",Closure-111,1,67,0,0.028985507246376812
+LFP-noname,"expected F1, g=0.75",Closure-112,98,2433,0,0.07455306200076074
+LFP-noname,"expected F1, g=0.75",Closure-114,206,149,3,0.7304964539007093
+LFP-noname,"expected F1, g=0.75",Closure-120,198,3694,0,0.09682151589242054
+LFP-noname,"expected F1, g=0.75",Closure-121,169,18,14,0.9135135135135135
+LFP-noname,"expected F1, g=0.75",Lang-8,5,30,0,0.25
+LFP-noname,"expected F1, g=0.75",Lang-14,16,0,0,1.0
+LFP-noname,"expected F1, g=0.75",Lang-20,4,229,0,0.03375527426160337
+LFP-noname,"expected F1, g=0.75",Lang-22,8,13,0,0.5517241379310345
+LFP-noname,"expected F1, g=0.75",Lang-35,0,2,0,0.0
+LFP-noname,"expected F1, g=0.75",Lang-39,1,0,0,1.0
+LFP-noname,"expected F1, g=0.75",Lang-46,4,0,0,1.0
+LFP-noname,"expected F1, g=0.75",Lang-51,0,0,0,1.0
+LFP-noname,"expected F1, g=0.75",Lang-54,1,1,0,0.6666666666666666
+LFP-noname,"expected F1, g=0.75",Lang-55,4,0,0,1.0
+LFP-noname,"expected F1, g=0.75",Lang-57,0,0,0,1.0
+LFP-noname,"expected F1, g=0.75",Lang-59,2,0,0,1.0
+LFP-noname,"expected F1, g=0.75",Math-2,5,0,1,0.9090909090909091
+LFP-noname,"expected F1, g=0.75",Math-6,0,0,198,0.0
+LFP-noname,"expected F1, g=0.75",Math-16,4,61,24,0.08602150537634409
+LFP-noname,"expected F1, g=0.75",Math-26,31,2,0,0.96875
+LFP-noname,"expected F1, g=0.75",Math-27,1,196,0,0.010101010101010102
+LFP-noname,"expected F1, g=0.75",Math-28,21,1,2,0.9333333333333333
+LFP-noname,"expected F1, g=0.75",Math-43,44,2,0,0.9777777777777777
+LFP-noname,"expected F1, g=0.75",Math-47,13,1,0,0.9629629629629629
+LFP-noname,"expected F1, g=0.75",Math-51,4,1,17,0.3076923076923077
+LFP-noname,"expected F1, g=0.75",Math-58,0,0,5,0.0
+LFP-noname,"expected F1, g=0.75",Math-62,0,0,1,0.0
+LFP-noname,"expected F1, g=0.75",Math-65,0,0,43,0.0
+LFP-noname,"expected F1, g=0.75",Math-69,5,0,0,1.0
+LFP-noname,"expected F1, g=0.75",Math-77,0,0,0,1.0
+LFP-noname,"expected F1, g=0.75",Math-78,84,0,0,1.0
+LFP-noname,"expected F1, g=0.75",Math-85,0,0,16,0.0
+LFP-noname,"expected F1, g=0.75",Math-86,9,0,0,1.0
+LFP-noname,"expected F1, g=0.75",Math-88,8,1,0,0.9411764705882353
+LFP-noname,"expected F1, g=0.75",Math-91,0,0,0,1.0
+LFP-noname,"expected F1, g=0.75",Math-106,2,0,1,0.8
+LFP-noname,"expected F1, g=0.75",Mockito-5,0,0,2,0.0
+LFP-noname,"expected F1, g=0.75",Mockito-13,144,179,136,0.47761194029850745
+LFP-noname,"expected F1, g=0.75",Mockito-21,2,14,0,0.2222222222222222
+LFP-noname,"expected F1, g=0.75",Mockito-24,4,684,0,0.011560693641618497
+LFP-noname,"expected F1, g=0.75",Mockito-32,14,42,0,0.4
+LFP-noname,"expected F1, g=0.75",Mockito-33,389,58,38,0.8901601830663616
+LFP-noname,"expected F1, g=0.75",Mockito-34,232,222,1,0.6754002911208151
+LFP-noname,"expected F1, g=0.75",Mockito-37,158,99,9,0.7452830188679245
+LFP-noname,"expected F1, g=0.75",Time-2,29,0,110,0.34523809523809523
+LFP-noname,"expected F1, g=0.75",Time-8,19,64,0,0.37254901960784315
+LFP-noname,"expected F1, g=0.75",Time-17,2,1144,0,0.003484320557491289
+LFP-noname,"expected F1, g=0.75",Time-20,8,1,0,0.9411764705882353
+LFP-noname,"expected F1, g=0.75",Time-22,48,439,0,0.17943925233644858
+LFP-noname,"expected F1, g=1",Chart-7,12,0,0,1.0
+LFP-noname,"expected F1, g=1",Chart-8,2,0,0,1.0
+LFP-noname,"expected F1, g=1",Chart-12,3,0,0,1.0
+LFP-noname,"expected F1, g=1",Chart-16,6,7,0,0.631578947368421
+LFP-noname,"expected F1, g=1",Chart-20,27,2,67,0.43902439024390244
+LFP-noname,"expected F1, g=1",Closure-1,0,0,91,0.0
+LFP-noname,"expected F1, g=1",Closure-12,0,0,176,0.0
+LFP-noname,"expected F1, g=1",Closure-16,16,26,0,0.5517241379310345
+LFP-noname,"expected F1, g=1",Closure-17,0,35,28,0.0
+LFP-noname,"expected F1, g=1",Closure-20,0,0,0,1.0
+LFP-noname,"expected F1, g=1",Closure-26,2,34,0,0.10526315789473684
+LFP-noname,"expected F1, g=1",Closure-30,0,0,166,0.0
+LFP-noname,"expected F1, g=1",Closure-38,13,0,1649,0.015522388059701492
+LFP-noname,"expected F1, g=1",Closure-56,51,0,0,1.0
+LFP-noname,"expected F1, g=1",Closure-58,2,0,0,1.0
+LFP-noname,"expected F1, g=1",Closure-65,0,584,0,0.0
+LFP-noname,"expected F1, g=1",Closure-66,48,2,2053,0.044630404463040445
+LFP-noname,"expected F1, g=1",Closure-68,1,0,2395,0.0008343763037129745
+LFP-noname,"expected F1, g=1",Closure-72,0,0,144,0.0
+LFP-noname,"expected F1, g=1",Closure-73,456,1799,0,0.33640722980450016
+LFP-noname,"expected F1, g=1",Closure-75,0,0,4,0.0
+LFP-noname,"expected F1, g=1",Closure-78,0,5,0,0.0
+LFP-noname,"expected F1, g=1",Closure-83,15,37,0,0.44776119402985076
+LFP-noname,"expected F1, g=1",Closure-87,0,1,29,0.0
+LFP-noname,"expected F1, g=1",Closure-95,1254,24,880,0.735052754982415
+LFP-noname,"expected F1, g=1",Closure-108,8,0,257,0.05860805860805861
+LFP-noname,"expected F1, g=1",Closure-111,1,0,0,1.0
+LFP-noname,"expected F1, g=1",Closure-112,46,3,52,0.6258503401360545
+LFP-noname,"expected F1, g=1",Closure-114,160,127,49,0.6451612903225806
+LFP-noname,"expected F1, g=1",Closure-120,79,6,119,0.558303886925795
+LFP-noname,"expected F1, g=1",Closure-121,118,12,65,0.7539936102236422
+LFP-noname,"expected F1, g=1",Lang-8,0,0,5,0.0
+LFP-noname,"expected F1, g=1",Lang-14,16,0,0,1.0
+LFP-noname,"expected F1, g=1",Lang-20,4,229,0,0.03375527426160337
+LFP-noname,"expected F1, g=1",Lang-22,8,15,0,0.5161290322580645
+LFP-noname,"expected F1, g=1",Lang-35,0,2,0,0.0
+LFP-noname,"expected F1, g=1",Lang-39,1,0,0,1.0
+LFP-noname,"expected F1, g=1",Lang-46,4,0,0,1.0
+LFP-noname,"expected F1, g=1",Lang-51,0,0,0,1.0
+LFP-noname,"expected F1, g=1",Lang-54,1,1,0,0.6666666666666666
+LFP-noname,"expected F1, g=1",Lang-55,4,0,0,1.0
+LFP-noname,"expected F1, g=1",Lang-57,0,0,0,1.0
+LFP-noname,"expected F1, g=1",Lang-59,2,0,0,1.0
+LFP-noname,"expected F1, g=1",Math-2,5,0,1,0.9090909090909091
+LFP-noname,"expected F1, g=1",Math-6,0,0,198,0.0
+LFP-noname,"expected F1, g=1",Math-16,4,61,24,0.08602150537634409
+LFP-noname,"expected F1, g=1",Math-26,0,0,31,0.0
+LFP-noname,"expected F1, g=1",Math-27,1,0,0,1.0
+LFP-noname,"expected F1, g=1",Math-28,0,0,23,0.0
+LFP-noname,"expected F1, g=1",Math-43,44,2,0,0.9777777777777777
+LFP-noname,"expected F1, g=1",Math-47,2,0,11,0.26666666666666666
+LFP-noname,"expected F1, g=1",Math-51,0,0,21,0.0
+LFP-noname,"expected F1, g=1",Math-58,0,0,5,0.0
+LFP-noname,"expected F1, g=1",Math-62,0,0,1,0.0
+LFP-noname,"expected F1, g=1",Math-65,0,0,43,0.0
+LFP-noname,"expected F1, g=1",Math-69,5,0,0,1.0
+LFP-noname,"expected F1, g=1",Math-77,0,0,0,1.0
+LFP-noname,"expected F1, g=1",Math-78,0,0,84,0.0
+LFP-noname,"expected F1, g=1",Math-85,0,0,16,0.0
+LFP-noname,"expected F1, g=1",Math-86,9,0,0,1.0
+LFP-noname,"expected F1, g=1",Math-88,8,0,0,1.0
+LFP-noname,"expected F1, g=1",Math-91,0,0,0,1.0
+LFP-noname,"expected F1, g=1",Math-106,2,0,1,0.8
+LFP-noname,"expected F1, g=1",Mockito-5,0,0,2,0.0
+LFP-noname,"expected F1, g=1",Mockito-13,71,132,209,0.2939958592132505
+LFP-noname,"expected F1, g=1",Mockito-21,1,0,1,0.6666666666666666
+LFP-noname,"expected F1, g=1",Mockito-24,4,636,0,0.012422360248447204
+LFP-noname,"expected F1, g=1",Mockito-32,14,42,0,0.4
+LFP-noname,"expected F1, g=1",Mockito-33,341,46,86,0.8378378378378378
+LFP-noname,"expected F1, g=1",Mockito-34,18,24,215,0.13090909090909092
+LFP-noname,"expected F1, g=1",Mockito-37,158,91,9,0.7596153846153846
+LFP-noname,"expected F1, g=1",Time-2,29,0,110,0.34523809523809523
+LFP-noname,"expected F1, g=1",Time-8,19,18,0,0.6785714285714286
+LFP-noname,"expected F1, g=1",Time-17,1,0,1,0.6666666666666666
+LFP-noname,"expected F1, g=1",Time-20,8,1,0,0.9411764705882353
+LFP-noname,"expected F1, g=1",Time-22,48,380,0,0.20168067226890757
+LFP-noname,"expected F1, g=1.5",Chart-7,4,0,8,0.5
+LFP-noname,"expected F1, g=1.5",Chart-8,2,0,0,1.0
+LFP-noname,"expected F1, g=1.5",Chart-12,0,0,3,0.0
+LFP-noname,"expected F1, g=1.5",Chart-16,6,7,0,0.631578947368421
+LFP-noname,"expected F1, g=1.5",Chart-20,3,1,91,0.061224489795918366
+LFP-noname,"expected F1, g=1.5",Closure-1,0,0,91,0.0
+LFP-noname,"expected F1, g=1.5",Closure-12,0,0,176,0.0
+LFP-noname,"expected F1, g=1.5",Closure-16,16,20,0,0.6153846153846154
+LFP-noname,"expected F1, g=1.5",Closure-17,0,35,28,0.0
+LFP-noname,"expected F1, g=1.5",Closure-20,0,0,0,1.0
+LFP-noname,"expected F1, g=1.5",Closure-26,2,34,0,0.10526315789473684
+LFP-noname,"expected F1, g=1.5",Closure-30,0,0,166,0.0
+LFP-noname,"expected F1, g=1.5",Closure-38,13,0,1649,0.015522388059701492
+LFP-noname,"expected F1, g=1.5",Closure-56,51,0,0,1.0
+LFP-noname,"expected F1, g=1.5",Closure-58,2,0,0,1.0
+LFP-noname,"expected F1, g=1.5",Closure-65,0,0,0,1.0
+LFP-noname,"expected F1, g=1.5",Closure-66,38,0,2063,0.035530621785881254
+LFP-noname,"expected F1, g=1.5",Closure-68,1,0,2395,0.0008343763037129745
+LFP-noname,"expected F1, g=1.5",Closure-72,0,0,144,0.0
+LFP-noname,"expected F1, g=1.5",Closure-73,6,0,450,0.025974025974025976
+LFP-noname,"expected F1, g=1.5",Closure-75,0,0,4,0.0
+LFP-noname,"expected F1, g=1.5",Closure-78,0,0,0,1.0
+LFP-noname,"expected F1, g=1.5",Closure-83,0,0,15,0.0
+LFP-noname,"expected F1, g=1.5",Closure-87,0,1,29,0.0
+LFP-noname,"expected F1, g=1.5",Closure-95,430,2,1704,0.33515198752922837
+LFP-noname,"expected F1, g=1.5",Closure-108,7,0,258,0.051470588235294115
+LFP-noname,"expected F1, g=1.5",Closure-111,1,0,0,1.0
+LFP-noname,"expected F1, g=1.5",Closure-112,28,2,70,0.4375
+LFP-noname,"expected F1, g=1.5",Closure-114,0,0,209,0.0
+LFP-noname,"expected F1, g=1.5",Closure-120,11,6,187,0.10232558139534884
+LFP-noname,"expected F1, g=1.5",Closure-121,0,0,183,0.0
+LFP-noname,"expected F1, g=1.5",Lang-8,0,0,5,0.0
+LFP-noname,"expected F1, g=1.5",Lang-14,16,0,0,1.0
+LFP-noname,"expected F1, g=1.5",Lang-20,4,229,0,0.03375527426160337
+LFP-noname,"expected F1, g=1.5",Lang-22,8,15,0,0.5161290322580645
+LFP-noname,"expected F1, g=1.5",Lang-35,0,2,0,0.0
+LFP-noname,"expected F1, g=1.5",Lang-39,0,0,1,0.0
+LFP-noname,"expected F1, g=1.5",Lang-46,1,0,3,0.4
+LFP-noname,"expected F1, g=1.5",Lang-51,0,0,0,1.0
+LFP-noname,"expected F1, g=1.5",Lang-54,1,0,0,1.0
+LFP-noname,"expected F1, g=1.5",Lang-55,4,0,0,1.0
+LFP-noname,"expected F1, g=1.5",Lang-57,0,0,0,1.0
+LFP-noname,"expected F1, g=1.5",Lang-59,2,0,0,1.0
+LFP-noname,"expected F1, g=1.5",Math-2,2,0,4,0.5
+LFP-noname,"expected F1, g=1.5",Math-6,0,0,198,0.0
+LFP-noname,"expected F1, g=1.5",Math-16,27,61,1,0.46551724137931033
+LFP-noname,"expected F1, g=1.5",Math-26,0,0,31,0.0
+LFP-noname,"expected F1, g=1.5",Math-27,1,0,0,1.0
+LFP-noname,"expected F1, g=1.5",Math-28,0,0,23,0.0
+LFP-noname,"expected F1, g=1.5",Math-43,4,0,40,0.16666666666666666
+LFP-noname,"expected F1, g=1.5",Math-47,0,0,13,0.0
+LFP-noname,"expected F1, g=1.5",Math-51,0,0,21,0.0
+LFP-noname,"expected F1, g=1.5",Math-58,0,0,5,0.0
+LFP-noname,"expected F1, g=1.5",Math-62,0,0,1,0.0
+LFP-noname,"expected F1, g=1.5",Math-65,0,0,43,0.0
+LFP-noname,"expected F1, g=1.5",Math-69,5,0,0,1.0
+LFP-noname,"expected F1, g=1.5",Math-77,0,0,0,1.0
+LFP-noname,"expected F1, g=1.5",Math-78,0,0,84,0.0
+LFP-noname,"expected F1, g=1.5",Math-85,0,0,16,0.0
+LFP-noname,"expected F1, g=1.5",Math-86,9,0,0,1.0
+LFP-noname,"expected F1, g=1.5",Math-88,2,0,6,0.4
+LFP-noname,"expected F1, g=1.5",Math-91,0,0,0,1.0
+LFP-noname,"expected F1, g=1.5",Math-106,2,0,1,0.8
+LFP-noname,"expected F1, g=1.5",Mockito-5,0,0,2,0.0
+LFP-noname,"expected F1, g=1.5",Mockito-13,9,0,271,0.06228373702422145
+LFP-noname,"expected F1, g=1.5",Mockito-21,1,0,1,0.6666666666666666
+LFP-noname,"expected F1, g=1.5",Mockito-24,4,0,0,1.0
+LFP-noname,"expected F1, g=1.5",Mockito-32,14,24,0,0.5384615384615384
+LFP-noname,"expected F1, g=1.5",Mockito-33,292,46,135,0.7633986928104575
+LFP-noname,"expected F1, g=1.5",Mockito-34,15,25,218,0.10989010989010989
+LFP-noname,"expected F1, g=1.5",Mockito-37,157,46,10,0.8486486486486486
+LFP-noname,"expected F1, g=1.5",Time-2,29,0,110,0.34523809523809523
+LFP-noname,"expected F1, g=1.5",Time-8,16,10,3,0.7111111111111111
+LFP-noname,"expected F1, g=1.5",Time-17,1,0,1,0.6666666666666666
+LFP-noname,"expected F1, g=1.5",Time-20,8,1,0,0.9411764705882353
+LFP-noname,"expected F1, g=1.5",Time-22,0,5,48,0.0
+LFP-noname,"expected F1, g=2",Chart-7,1,0,11,0.15384615384615385
+LFP-noname,"expected F1, g=2",Chart-8,2,0,0,1.0
+LFP-noname,"expected F1, g=2",Chart-12,0,0,3,0.0
+LFP-noname,"expected F1, g=2",Chart-16,6,7,0,0.631578947368421
+LFP-noname,"expected F1, g=2",Chart-20,3,1,91,0.061224489795918366
+LFP-noname,"expected F1, g=2",Closure-1,0,0,91,0.0
+LFP-noname,"expected F1, g=2",Closure-12,0,0,176,0.0
+LFP-noname,"expected F1, g=2",Closure-16,16,2,0,0.9411764705882353
+LFP-noname,"expected F1, g=2",Closure-17,0,1,28,0.0
+LFP-noname,"expected F1, g=2",Closure-20,0,0,0,1.0
+LFP-noname,"expected F1, g=2",Closure-26,2,33,0,0.10810810810810811
+LFP-noname,"expected F1, g=2",Closure-30,0,0,166,0.0
+LFP-noname,"expected F1, g=2",Closure-38,13,0,1649,0.015522388059701492
+LFP-noname,"expected F1, g=2",Closure-56,51,0,0,1.0
+LFP-noname,"expected F1, g=2",Closure-58,2,0,0,1.0
+LFP-noname,"expected F1, g=2",Closure-65,0,0,0,1.0
+LFP-noname,"expected F1, g=2",Closure-66,39,0,2062,0.03644859813084112
+LFP-noname,"expected F1, g=2",Closure-68,1,0,2395,0.0008343763037129745
+LFP-noname,"expected F1, g=2",Closure-72,0,0,144,0.0
+LFP-noname,"expected F1, g=2",Closure-73,6,0,450,0.025974025974025976
+LFP-noname,"expected F1, g=2",Closure-75,0,0,4,0.0
+LFP-noname,"expected F1, g=2",Closure-78,0,0,0,1.0
+LFP-noname,"expected F1, g=2",Closure-83,0,0,15,0.0
+LFP-noname,"expected F1, g=2",Closure-87,0,1,29,0.0
+LFP-noname,"expected F1, g=2",Closure-95,144,0,1990,0.1264266900790167
+LFP-noname,"expected F1, g=2",Closure-108,6,0,259,0.04428044280442804
+LFP-noname,"expected F1, g=2",Closure-111,1,0,0,1.0
+LFP-noname,"expected F1, g=2",Closure-112,17,2,81,0.2905982905982906
+LFP-noname,"expected F1, g=2",Closure-114,0,0,209,0.0
+LFP-noname,"expected F1, g=2",Closure-120,10,6,188,0.09345794392523364
+LFP-noname,"expected F1, g=2",Closure-121,0,0,183,0.0
+LFP-noname,"expected F1, g=2",Lang-8,0,0,5,0.0
+LFP-noname,"expected F1, g=2",Lang-14,16,0,0,1.0
+LFP-noname,"expected F1, g=2",Lang-20,4,229,0,0.03375527426160337
+LFP-noname,"expected F1, g=2",Lang-22,8,15,0,0.5161290322580645
+LFP-noname,"expected F1, g=2",Lang-35,0,0,0,1.0
+LFP-noname,"expected F1, g=2",Lang-39,0,0,1,0.0
+LFP-noname,"expected F1, g=2",Lang-46,1,0,3,0.4
+LFP-noname,"expected F1, g=2",Lang-51,0,0,0,1.0
+LFP-noname,"expected F1, g=2",Lang-54,1,0,0,1.0
+LFP-noname,"expected F1, g=2",Lang-55,4,0,0,1.0
+LFP-noname,"expected F1, g=2",Lang-57,0,0,0,1.0
+LFP-noname,"expected F1, g=2",Lang-59,2,0,0,1.0
+LFP-noname,"expected F1, g=2",Math-2,1,0,5,0.2857142857142857
+LFP-noname,"expected F1, g=2",Math-6,0,0,198,0.0
+LFP-noname,"expected F1, g=2",Math-16,27,61,1,0.46551724137931033
+LFP-noname,"expected F1, g=2",Math-26,0,0,31,0.0
+LFP-noname,"expected F1, g=2",Math-27,1,0,0,1.0
+LFP-noname,"expected F1, g=2",Math-28,0,0,23,0.0
+LFP-noname,"expected F1, g=2",Math-43,4,0,40,0.16666666666666666
+LFP-noname,"expected F1, g=2",Math-47,0,0,13,0.0
+LFP-noname,"expected F1, g=2",Math-51,0,0,21,0.0
+LFP-noname,"expected F1, g=2",Math-58,0,0,5,0.0
+LFP-noname,"expected F1, g=2",Math-62,0,0,1,0.0
+LFP-noname,"expected F1, g=2",Math-65,0,0,43,0.0
+LFP-noname,"expected F1, g=2",Math-69,0,0,5,0.0
+LFP-noname,"expected F1, g=2",Math-77,0,0,0,1.0
+LFP-noname,"expected F1, g=2",Math-78,0,0,84,0.0
+LFP-noname,"expected F1, g=2",Math-85,0,0,16,0.0
+LFP-noname,"expected F1, g=2",Math-86,9,0,0,1.0
+LFP-noname,"expected F1, g=2",Math-88,2,0,6,0.4
+LFP-noname,"expected F1, g=2",Math-91,0,0,0,1.0
+LFP-noname,"expected F1, g=2",Math-106,2,0,1,0.8
+LFP-noname,"expected F1, g=2",Mockito-5,0,0,2,0.0
+LFP-noname,"expected F1, g=2",Mockito-13,9,0,271,0.06228373702422145
+LFP-noname,"expected F1, g=2",Mockito-21,1,0,1,0.6666666666666666
+LFP-noname,"expected F1, g=2",Mockito-24,4,0,0,1.0
+LFP-noname,"expected F1, g=2",Mockito-32,14,20,0,0.5833333333333334
+LFP-noname,"expected F1, g=2",Mockito-33,291,44,136,0.7637795275590551
+LFP-noname,"expected F1, g=2",Mockito-34,15,25,218,0.10989010989010989
+LFP-noname,"expected F1, g=2",Mockito-37,93,43,74,0.6138613861386139
+LFP-noname,"expected F1, g=2",Time-2,1,0,138,0.014285714285714285
+LFP-noname,"expected F1, g=2",Time-8,0,0,19,0.0
+LFP-noname,"expected F1, g=2",Time-17,1,0,1,0.6666666666666666
+LFP-noname,"expected F1, g=2",Time-20,8,1,0,0.9411764705882353
+LFP-noname,"expected F1, g=2",Time-22,0,7,48,0.0

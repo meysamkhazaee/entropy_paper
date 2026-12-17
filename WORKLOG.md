@@ -218,6 +218,23 @@ complexity as in FLUCCS).
   shrinks to 10-13 % (p = 0.003-0.015); CC results hold. Closure alone shows 30-40 %.
 - Limits: own re-implementation of the idea, not MULTRIC / FLUCCS / CombineFL themselves; pooled CC F1 is still weak (0.27-0.57).
 
+### 3.10 Why pooled CC F1 is weak, and a rule that did not fix it (17 Dec, dev)
+`lfp_pooled.py`, `lfp_ef1.py` (dev); `lfp_pooled_fresh.py` (post hoc description of the recorded fresh results, nothing tuned).
+- **Ranking is fine, the cut-off is not.** Median AUC per bug is 1.00, but one threshold does not fit all bugs. Dev pooled F1 of LFP: 0.486; best
+  single threshold 0.600, best threshold per bug 0.696 (both need the true labels). LFP-noname: 0.428, 0.541, 0.742.
+- **A few bugs decide the number.** Dev: 5 of 76 bugs make 64 % of LFP's errors, mostly missed CC tests (Closure-68, -66, -95). Fresh: 5 bugs hold
+  53 % and 20 bugs 90 % of all CC tests; Closure-174, -169, -160, -154 lose 23,984 CC tests.
+- **Tuning the threshold for pooled F1 changes nothing** (same thresholds chosen).
+- **Expected-F1 rule: no reliable gain.** Choose, per bug, the test set with the highest expected F1 under the posterior. Without a parameter: LFP
+  pooled 0.517, per bug 0.592 (p = 0.67); LFP-noname 0.315 and 0.476 (p = 0.48), so worse. With a tuned temperature: 0.526 and 0.324.
+  Not adopted.
+- Uncertainty on the fresh set (bootstrap over bugs): LFP 0.359 [0.22, 0.53], all passing 0.493 [0.34, 0.63], coverage similarity 0.540 [0.40, 0.67].
+  LFP minus coverage similarity -0.18 [-0.39, +0.07]: the deficit is not significant, which is not proof that there is none. LFP minus FPCC
+  +0.10 [+0.01, +0.22].
+- Without the 10 bugs with the most CC tests (post hoc) LFP has 0.523, LFP-noname 0.551, coverage similarity 0.300, all passing 0.231.
+- For the paper: report pooled F1 with its interval and the concentration; per-bug F1 stays primary. A threshold-free measure (AUC per bug) is
+  a candidate, but has not been compared with the other methods.
+
 ## 4. Running things
 
 - Python: `work/method/.venv/bin/python`, run from `experiments/method/`.
@@ -271,3 +288,4 @@ complexity as in FLUCCS).
 | 2026-12-17 | RQ2 on dev: LFP vs learned combinations of 30 SBFL formulas | **FL: tie** when the baseline also gets the names; CC detection from the posterior works with plain formulas too; 3.8 |
 | 2026-12-17 | Learned formula baselines frozen on dev; secondary hypotheses written before their fresh run | `paper/preregistration_fresh.md` addendum 4, `lfp_learned_fresh.py`, `lfp_learned_frozen.json`; `results/lfp_dev_learned_frozen/` is in-sample (code check only) |
 | 2026-12-17 | Frozen formula baselines run once on the fresh set (secondary) | 9 of 11 hypotheses significant: LFP better in FL also when the baseline gets the names; plain-formula posteriors beat TriCoCo and FPCC in CC; LFP features add no CC gain; 3.9 |
+| 2026-12-17 | Diagnosis of the weak pooled CC F1; expected-F1 decision rule tried on dev | cause: one threshold for all bugs and a few huge Closure bugs; the rule is **negative** (not adopted); 3.10 |
