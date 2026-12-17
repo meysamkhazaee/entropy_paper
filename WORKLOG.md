@@ -256,6 +256,27 @@ seeds never differ by more than 0.1). Uses coverage and outcomes only. 76 dev bu
 - The tuned threshold uses CC labels of other projects, so only the 0.5 rows are fully label-free.
 - Dev only; p-values uncorrected. Not run on the fresh set, where the variants without names did much better than on dev (3.6, 3.9).
 
+### 3.12 Generative posteriors on the fresh set (17 Dec), frozen at commit 89290d8, run once, **secondary**
+`lfp_bayes_fresh.py`, `results/lfp_fresh_bayes_frozen/summary.md`; hypotheses: addendum 5. 171 bugs, 165 with a rankable fault.
+
+| Method | CC F1 per bug | CC F1 pooled | mean / median rank |
+|---|---|---|---|
+| LFP | 0.512 | 0.359 | 118.8 / 12.5 |
+| LFP-noname | 0.527 | 0.411 | 127.4 / 15 |
+| LFP spectra only | 0.520 | 0.381 | 138.4 / 15.5 |
+| Bayes multi (tau 0.05 / 0.5) | 0.438 / 0.280 | 0.214 / 0.039 | 146.5 / 18.5 |
+| Bayes single (tau 0.1 / 0.5) | 0.414 / 0.341 | 0.276 / 0.109 | 153.2 / 17.5 |
+| FPCC; TriCoCo; Ochiai | 0.439; 0.342; - | | Ochiai 155.7 / 17.5 |
+
+- **All eleven hypotheses significant after Holm** (adjusted p ≤ 0.015). The condition fixed in advance holds: LFP spectra-only beats multi (p = 0.005) and
+  single (p = 0.002) in CC, so "learning the posterior improves CC detection" may be claimed for this set.
+- **This differs from dev** (3.11: no CC gain with spectra only, 0.435 vs 0.481, leave-one-project-out). Report both. Names add nothing to CC here.
+- Without Closure (137 bugs, post hoc, uncorrected; `lfp_bayes_seen.py`, `seen_unseen.txt`): smaller but same direction. CC spectra-only vs multi 0.538 vs 0.496
+  (p = 0.036), vs single 0.460 (p = 0.007); **full LFP vs multi not significant** (p = 0.15); FL 8-15 % lower rank (p 0.004-0.04; the interval of spectra-only vs multi includes 1).
+- FL gain of spectra-only is modest: rank ratio 0.88 vs both. Bayes multi also beats TriCoCo in CC (0.433 vs 0.342, p = 0.015): a label-free posterior
+  with one tuned threshold is already better, which supports the general idea but is not new with respect to JBI-FPPD.
+- Not the original JBI-FPPD / BARINEL tools.
+
 ## 4. Running things
 
 - Python: `work/method/.venv/bin/python`, run from `experiments/method/`.
@@ -289,7 +310,7 @@ seeds never differ by more than 0.1). Uses coverage and outcomes only. 76 dev bu
   approved the central claim on 2026-12-17. Venue open, no text written.
 - Missing experiment with the highest priority: freeze RQ3 (with the control) and run it on held-out bugs as a secondary result.
 - **Novelty:** JBI-FPPD (Nov 2026, product lines) already derives a false-pass decision from a fault posterior. "First" cannot be claimed. Narrower
-  claim proposed in `paper/outline.md`, section 5; a generative-posterior baseline at test level is done on dev (3.11), held-out run missing.
+  claim proposed in `paper/outline.md`, section 5; a generative-posterior baseline at test level is done on dev (3.11) and fresh (3.12).
 - Pooled CC F1 is weak and matters more now that CC detection is the main contribution (owner agreed on 2026-12-17).
 
 ## 7. Change log
@@ -319,3 +340,4 @@ seeds never differ by more than 0.1). Uses coverage and outcomes only. 76 dev bu
 | 2026-12-17 | Generative (Bayesian) fault posteriors as baseline on dev | LFP better in both tasks; but with spectra alone learning gives **no CC gain**; 3.11 |
 | 2026-12-17 | Public coverage downloaded and built; FPCC run on it | totals do not match the TriCoCo paper; TriCoCo / EVANS training started; section 6 |
 | 2026-12-17 | Bayesian baselines frozen on dev; secondary hypotheses and their reading written before the fresh run | `paper/preregistration_fresh.md` addendum 5, `lfp_bayes_fresh.py`, `lfp_bayes_frozen.json`; `results/lfp_dev_bayes_frozen/` is in-sample for the learned models and tau (code check only) |
+| 2026-12-17 | Frozen Bayesian baselines run once on the fresh set (secondary) | all 11 hypotheses significant; learning helps CC also with spectra alone, **unlike dev**; weaker without Closure (full LFP vs multi p = 0.15); 3.12 |

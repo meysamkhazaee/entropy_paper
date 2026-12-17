@@ -1,0 +1,24 @@
+without Closure 137 bugs; uncorrected p
+  CC LFP vs multi: n=137 0.531 vs 0.496 better 65 worse 38 p=0.154
+  CC LFP vs multi tau 0.5: n=137 0.531 vs 0.325 better 91 worse 28 p=0.000403
+  CC LFP vs single: n=137 0.531 vs 0.460 better 63 worse 40 p=0.0283
+  CC LFP-noname vs multi: n=137 0.541 vs 0.496 better 68 worse 32 p=0.0259
+  CC spectra logit vs multi: n=137 0.538 vs 0.496 better 67 worse 34 p=0.0363
+  CC spectra logit vs single: n=137 0.538 vs 0.460 better 64 worse 35 p=0.00705
+  CC multi vs tricoco: n=137 0.496 vs 0.379 better 67 worse 47 p=0.00467
+  FL LFP vs single: n=131 better 60 worse 36 p=0.00382 ratio 0.846 [0.749, 0.958]
+  FL LFP-noname vs single: n=131 better 64 worse 41 p=0.0076 ratio 0.847 [0.736, 0.961]
+  FL spectra logit vs single: n=131 better 60 worse 33 p=0.00732 ratio 0.898 [0.804, 0.997]
+  FL spectra logit vs multi: n=131 better 57 worse 36 p=0.0366 ratio 0.916 [0.806, 1.034]
+Closure only 34 bugs; uncorrected p
+  CC LFP vs multi: n=34 0.434 vs 0.206 better 25 worse 8 p=0.00218
+  CC LFP vs multi tau 0.5: n=34 0.434 vs 0.099 better 32 worse 2 p=5.14e-06
+  CC LFP vs single: n=34 0.434 vs 0.225 better 26 worse 8 p=0.00233
+  CC LFP-noname vs multi: n=34 0.470 vs 0.206 better 22 worse 10 p=0.00398
+  CC spectra logit vs multi: n=34 0.448 vs 0.206 better 23 worse 10 p=0.00546
+  CC spectra logit vs single: n=34 0.448 vs 0.225 better 24 worse 10 p=0.00407
+  CC multi vs tricoco: n=31 0.155 vs 0.180 better 14 worse 11 p=0.798
+  FL LFP vs single: n=34 better 24 worse 6 p=0.00727 ratio 0.572 [0.360, 0.879]
+  FL LFP-noname vs single: n=34 better 26 worse 7 p=0.00182 ratio 0.512 [0.344, 0.742]
+  FL spectra logit vs single: n=34 better 20 worse 12 p=0.14 ratio 0.799 [0.609, 1.034]
+  FL spectra logit vs multi: n=34 better 20 worse 12 p=0.145 ratio 0.765 [0.523, 1.129]
