@@ -1,0 +1,18 @@
+seen project (Closure): 34 bugs for CC, 34 for FL
+  per-bug F1: {'FPCC-F1': 0.286, 'LFP': 0.434, 'LFP-noname': 0.47, 'all_pass': 0.426, 'cov_sim': 0.477, 'names-only': 0.447, 'tech1': 0.424, 'tech2': 0.44}
+  mean rank : {'LFP': 246.2, 'LFP-noname': 273.8, 'dstar2': 370.2, 'names-only': 625.6, 'ochiai': 379.8}
+  LFP vs FPCC-F1: better 21 worse 10 p=0.0035 (uncorrected)
+  LFP vs cov_sim: better 16 worse 17 p=0.5858 (uncorrected)
+  LFP vs ochiai: better 26 worse 5 p=0.0009 (uncorrected)
+  LFP-noname vs FPCC-F1: better 19 worse 12 p=0.0103 (uncorrected)
+  LFP-noname vs cov_sim: better 18 worse 15 p=0.8934 (uncorrected)
+  LFP-noname vs ochiai: better 27 worse 7 p=0.0048 (uncorrected)
+unseen projects: 137 bugs for CC, 131 for FL
+  per-bug F1: {'FPCC-F1': 0.477, 'LFP': 0.531, 'LFP-noname': 0.541, 'all_pass': 0.337, 'cov_sim': 0.455, 'names-only': 0.487, 'tech1': 0.374, 'tech2': 0.415}
+  mean rank : {'LFP': 85.7, 'LFP-noname': 89.3, 'dstar2': 96.8, 'names-only': 141.8, 'ochiai': 97.5}
+  LFP vs FPCC-F1: better 50 worse 29 p=0.0037 (uncorrected)
+  LFP vs cov_sim: better 64 worse 30 p=0.0090 (uncorrected)
+  LFP vs ochiai: better 65 worse 34 p=0.0021 (uncorrected)
+  LFP-noname vs FPCC-F1: better 51 worse 33 p=0.0042 (uncorrected)
+  LFP-noname vs cov_sim: better 67 worse 28 p=0.0003 (uncorrected)
+  LFP-noname vs ochiai: better 65 worse 41 p=0.0014 (uncorrected)

@@ -133,10 +133,39 @@ or has no usable changed line (`excluded.csv`), so nothing is claimed for pure o
   per-bug F1 (LFP 71 better / 39 worse; noname 70 / 45) and Ochiai in rank (91 / 39; 92 / 48).
 - LFP-noname is as good as LFP (p = 0.70), so the result does **not** depend on test names. It also beats coverage
   similarity (p = 0.002), which LFP does not clearly do (p = 0.057).
+- Closure is the only fresh project also in the training data. Without it (137 bugs, post hoc) the result holds: F1 0.531 / 0.541
+  vs FPCC 0.477, rank 85.7 / 89.3 vs Ochiai 97.5 (`lfp_seen.py`, `results/lfp_fresh/seen_unseen.txt`).
 - Weak point: pooled F1 is below coverage similarity, Tech-II and even "all passing". A few bugs with very many CC tests
   dominate it and recall there is low.
-- Pending: hypotheses against TriCoCo (and EVANS) on these bugs. Service `efl-fresh-sota`, script
-  `work/method/pipeline/fresh_sota.sh`, output `results/lfp_fresh_sota/`. Holm must then be taken over all six.
+- **All six primary hypotheses confirmed** (17 Dec; `results/lfp_fresh_sota/`, `lfp_primary.py`; Holm over six, largest p = 0.00013).
+  Against TriCoCo, released decision, 168 bugs, per-bug F1: LFP 0.509 vs 0.342 (89 better / 32 worse), LFP-noname 0.525 (87 / 35).
+  With a dev-tuned threshold TriCoCo reaches 0.352.
+- EVANS: 0.152 as released, 0.331 with a dev threshold. It was **not reproduced** (3.4), so this is no evidence of being better than EVANS.
+- TriCoCo / EVANS did not finish on 3 of 171 bugs (Closure-144, 158, 165; presumably the 4 h limit).
+- Pooled F1 on the 168 bugs: LFP 0.324, noname 0.383, TriCoCo 0.100, coverage similarity 0.557, all passing 0.524.
+
+### 3.7 One posterior or two steps? RQ3 on dev (17 Dec)
+`lfp_twostep.py`, `results/lfp_dev_twostep.txt`. 76 dev bugs, leave-one-project-out. Two-step route: detect CC tests, then relabel or
+remove them, then Ochiai / DStar. Its threshold is tuned for FL on the other projects and may be "treat nothing".
+
+| Method | mean / median rank | Top-1 / 5 / 10 |
+|---|---|---|
+| **LFP direct** | 69.9 / 9.5 | 11 / 30 / 39 |
+| LFP-noname direct | 102.2 / 13.5 | 10 / 30 / 37 |
+| Ochiai / DStar, untreated | 118.7 / 21, 115.3 / 21 | 4 / 21 / 32 |
+| Two steps with LFP: remove, then DStar | 113.6 / 16 | 3 / 20 / 33 |
+| Two steps with LFP: weight by probability, then DStar | 113.9 / 14.75 | 4 / 21 / 34 |
+| Two steps with LFP: relabel | tuning always chose "treat nothing" | |
+| True CC labels: remove, then Ochiai | 41.6 / 11.25 | 3 / 27 / 37 |
+| True CC labels: relabel, then Ochiai | 11.0 / 3.5 | 10 / 45 / 56 |
+
+- Direct ranking beats every realistic two-step variant (LFP: p < 0.0001 each; LFP-noname: p <= 0.022 each; uncorrected).
+- Two steps gain almost nothing over untreated formulas, with LFP, FPCC or TriCoCo as detector. Relabelling at the threshold
+  that is best for CC F1 does harm (mean rank 564 with LFP and Ochiai).
+- The route itself is not useless: with perfect labels, relabelling is far better than LFP. Detection errors are the bottleneck.
+- **Confound, still open:** LFP ranks with more evidence than Ochiai. So this does not yet separate "one step" from "a better
+  ranker". Needed control: the learned ranker on spectra recomputed after removing or down-weighting the detected tests.
+- Dev only. Nothing of this was run on the fresh set.
 
 ## 4. Running things
 
@@ -158,9 +187,12 @@ or has no usable changed line (`excluded.csv`), so nothing is claimed for pure o
 ## 6. Open items
 
 - Answer of the EVANS authors.
-- TriCoCo / EVANS on the fresh set (running, see 3.6).
+- RQ3 control with a learned ranker on dev (`lfp_control.py`), started 2026-12-17.
 - Final (not interim) v1.2 tables for TriCoCo and EVANS when the pipeline ends.
-- Research questions, venue and the paper itself are not written yet.
+- Paper: draft research questions, structure and the list of missing experiments are in `paper/outline.md`; the owner
+  approved the central claim on 2026-12-17. Venue open, no text written.
+- Missing experiments with the highest priority: RQ3 control with a learned ranker after the CC treatment (3.7), then freezing and
+  running RQ3 on held-out bugs; a learned SBFL baseline (RQ2).
 
 ## 7. Change log
 
@@ -175,3 +207,6 @@ or has no usable changed line (`excluded.csv`), so nothing is claimed for pure o
 | 2026-12-16 | Validity check of the re-implementations; e-mail draft to the EVANS authors | TriCoCo credible, EVANS not reproduced; 3.4 |
 | 2026-12-16 | LFP developed on dev, execution-order features added, two variants frozen before opening the fresh set | 3.5, commit 4dca925 |
 | 2026-12-16 | LFP and LFP-noname evaluated once on the fresh set; TriCoCo / EVANS started there; this log, `CLAUDE.md` and the logging rule added | beats FPCC (CC) and Ochiai (FL), also without names; pooled F1 weak; 3.6 |
+| 2026-12-17 | Draft research questions and paper structure; fresh results split by seen / unseen project | `paper/outline.md`; holds on unseen projects; main risk is novelty against learned FL (MULTRIC, FLUCCS, DeepFL, CombineFL); 3.6 |
+| 2026-12-17 | RQ3 on dev: direct ranking vs detect-then-treat | direct clearly better than Ochiai / DStar after CC treatment; ranker confound open; `lfp_twostep.py`, 3.7 |
+| 2026-12-17 | TriCoCo / EVANS finished on the fresh set; frozen comparison and Holm over six | all six primary hypotheses confirmed; 3.6 |

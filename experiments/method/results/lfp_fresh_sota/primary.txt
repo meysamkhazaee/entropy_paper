@@ -1,0 +1,7 @@
+LFP FPCC F1 171 0.512 0.439 better 71 worse 39 p=6.12e-05 holm=0.000122
+LFP TriCoCo F1 168 0.509 0.342 better 89 worse 32 p=2.45e-07 holm=1.22e-06
+LFP Ochiai rank 165 118.782 155.67 better 91 worse 39 p=5.08e-06 holm=2.03e-05
+LFP-noname FPCC F1 171 0.527 0.439 better 70 worse 45 p=0.000127 holm=0.000127
+LFP-noname TriCoCo F1 168 0.525 0.342 better 87 worse 35 p=9.69e-08 holm=5.81e-07
+LFP-noname Ochiai rank 165 127.352 155.67 better 92 worse 48 p=7.31e-06 holm=2.19e-05
+missing ['Closure-144', 'Closure-158', 'Closure-165'] max diff 0.0
