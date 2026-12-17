@@ -163,9 +163,38 @@ remove them, then Ochiai / DStar. Its threshold is tuned for FL on the other pro
 - Two steps gain almost nothing over untreated formulas, with LFP, FPCC or TriCoCo as detector. Relabelling at the threshold
   that is best for CC F1 does harm (mean rank 564 with LFP and Ochiai).
 - The route itself is not useless: with perfect labels, relabelling is far better than LFP. Detection errors are the bottleneck.
-- **Confound, still open:** LFP ranks with more evidence than Ochiai. So this does not yet separate "one step" from "a better
-  ranker". Needed control: the learned ranker on spectra recomputed after removing or down-weighting the detected tests.
+- **Control with the same learned ranker on both sides** (`lfp_control.py`, `results/lfp_dev_control.txt`): the advantage disappears.
+  Direct LFP 69.9; after the CC treatment, with features recomputed and the ranker re-trained: remove at 0.9 69.5, down-weight 69.6,
+  relabel at 0.9 67.6 (p = 0.37-0.58). Low thresholds are no better or worse (relabel at 0.5: 86.6, p = 0.0001). Spectra-only features
+  show the same pattern. With true CC labels: remove 29.9, relabel 16.1.
+- Conclusion: the gain over "detect, then Ochiai" comes from the learned ranker, **not** from skipping a step. What can be claimed:
+  one model serves both tasks, and a separate CC step adds no measurable FL gain. "Two steps are worse" cannot be claimed.
+  A non-significant difference on 76 bugs is not proof of equality. LFP-noname was not in the control (no order features).
 - Dev only. Nothing of this was run on the fresh set.
+
+### 3.8 LFP against learned combinations of SBFL formulas, RQ2 on dev (17 Dec)
+`lfp_learned.py`, `results/lfp_dev_learned.txt`. 30 published formulas per line, combined by RankSVM, by LFP's conditional logit or by a small
+MLP; leave-one-project-out, 76 bugs, all settings reported. MULTRIC / CombineFL style, not the original tools (no age, churn or
+complexity as in FLUCCS).
+
+| Input, learner (best or matching setting) | mean / median rank | LFP better / worse (p) | CC F1 per bug |
+|---|---|---|---|
+| **LFP** (spectra + names) | 69.9 / 9.5 | | 0.622 |
+| formulas as log rank + names, logit | 70.9 / 11 | 28 / 30 (0.35) | 0.568 |
+| same, l2 0.1 | 72.3 / 8.25 | 29 / 29 (0.29) | 0.594 |
+| formulas as log rank + names, RankSVM | 73.5 / 9.5 | 30 / 26 (0.22) | |
+| LFP spectra only | 87.0 / 16.25 | 32 / 14 (0.005) | 0.435 |
+| formulas as log rank, logit | 101.7 / 18.5 | 43 / 20 (0.0001) | 0.499 |
+| LFP-noname | 102.2 / 13.5 | 44 / 19 (0.02) | 0.516 |
+| formulas min-max, RankSVM (classic setup) | 116.2 / 22.75 | 48 / 16 (< 0.0001) | |
+
+- **LFP is not better at FL than a learned formula combination that also gets the names.** It clearly beats combinations without names,
+  but that is the extra information, not the features or the learner.
+- Without names the evidence is weak: LFP spectra only vs the best formula combination 35 / 28, p = 0.07; LFP-noname 37 / 30, p = 0.11.
+  LFP-noname vs LFP spectra only: p = 0.90, so order features bring no FL gain.
+- The learner hardly matters with names (logit, RankSVM, MLP 71-79 with log-rank input). Log-rank scaling helps when names are used.
+- **Useful finding:** the step from posterior to CC detection also works with plain formulas (per-bug F1 0.50-0.59; TriCoCo 0.40 on 74 bugs).
+  The contribution is therefore that step, not LFP's feature set. CC differences between these variants were not tested.
 
 ## 4. Running things
 
@@ -186,13 +215,17 @@ remove them, then Ochiai / DStar. Its threshold is tuned for FL on the other pro
 
 ## 6. Open items
 
-- Answer of the EVANS authors.
-- RQ3 control with a learned ranker on dev (`lfp_control.py`), started 2026-12-17.
+- EVANS: plan as if the authors never answer (owner, 2026-12-17; `paper/outline.md`, section 4). Whether the e-mail was sent is
+  not recorded here; the paper may mention it only if it was.
+- **Running:** TriCoCo / EVANS / FPCC on the public GZoltar coverage of Defects4J v1.2 (fault-localization.cs.washington.edu). Service
+  `efl-uw`, script `work/method/pipeline/uw.sh` (download, `uw_build.py`, `uw_eval.py fpcc`, training, `uw_eval.py sota`), done when
+  `state/uw.done` exists; results in `results/uw/`. Fault labels: `fld.tsv` of the Defects4J instrumenter. First check there: do
+  the totals match the 333,018 tests / 58,524 CC tests of the TriCoCo paper?
 - Final (not interim) v1.2 tables for TriCoCo and EVANS when the pipeline ends.
 - Paper: draft research questions, structure and the list of missing experiments are in `paper/outline.md`; the owner
   approved the central claim on 2026-12-17. Venue open, no text written.
-- Missing experiments with the highest priority: RQ3 control with a learned ranker after the CC treatment (3.7), then freezing and
-  running RQ3 on held-out bugs; a learned SBFL baseline (RQ2).
+- Missing experiments with the highest priority: freeze the learned SBFL baselines (3.8) and RQ3, then run
+  both on held-out bugs as secondary results.
 
 ## 7. Change log
 
@@ -210,3 +243,8 @@ remove them, then Ochiai / DStar. Its threshold is tuned for FL on the other pro
 | 2026-12-17 | Draft research questions and paper structure; fresh results split by seen / unseen project | `paper/outline.md`; holds on unseen projects; main risk is novelty against learned FL (MULTRIC, FLUCCS, DeepFL, CombineFL); 3.6 |
 | 2026-12-17 | RQ3 on dev: direct ranking vs detect-then-treat | direct clearly better than Ochiai / DStar after CC treatment; ranker confound open; `lfp_twostep.py`, 3.7 |
 | 2026-12-17 | TriCoCo / EVANS finished on the fresh set; frozen comparison and Holm over six | all six primary hypotheses confirmed; 3.6 |
+| 2026-12-17 | EVANS without the authors: checked the bug list in their artifact, found public coverage data | list (256 bugs) does not explain the gap: our EVANS 8.7, oracle threshold 58.0, FPCC 63.8, TriCoCo 52.3 on the 249 shared bugs; `sota_ccinfo.py`, `results/sota_ccinfo.txt` |
+| 2026-12-17 | RQ3 control: learned ranker on both sides (dev) | **negative for the strong claim**: no difference between one and two steps; 3.7 |
+| 2026-12-17 | Started FPCC / TriCoCo / EVANS on public Defects4J coverage | `uw_build.py`, `uw_eval.py`, service `efl-uw`; section 6 |
+| 2026-12-17 | RQ2 on dev: LFP vs learned combinations of 30 SBFL formulas | **FL: tie** when the baseline also gets the names; CC detection from the posterior works with plain formulas too; 3.8 |
+| 2026-12-17 | Learned formula baselines frozen on dev; secondary hypotheses written before their fresh run | `paper/preregistration_fresh.md` addendum 4, `lfp_learned_fresh.py`, `lfp_learned_frozen.json`; `results/lfp_dev_learned_frozen/` is in-sample (code check only) |

@@ -41,3 +41,23 @@ bugs where they finished. The run without them comes first, because they take mu
 
 Known threat, stated in advance: failing tests in Defects4J are usually written with the fix, so their names may hint
 at the fault. Hence LFP-noname and names-only are reported next to LFP whatever the outcome.
+
+# Addendum 4: learned combinations of SBFL formulas (written 2026-12-17, before any of them is run on the fresh set)
+
+State of knowledge: LFP, FPCC, TriCoCo, EVANS, Ochiai and DStar **have been evaluated on the fresh set and their results are known**.
+No learned formula combination and no spectra-only LFP has been run there. Everything below is therefore **secondary**; the six primary
+hypotheses of addendum 3 are unchanged. LFP itself is not changed.
+
+Frozen: `experiments/method/lfp_learned_frozen.json` (trained on the 76 dev bugs), code `lfp_learned.py`, `lfp_learned_fresh.py` at
+the commit that adds this text. Inputs: 30 formulas per line as -log rank (F) or min-max scaled (Fmm), with or without LFP's two name
+features; learners: conditional logit, RankSVM, MLP. Regularisation: the value with the best dev mean rank of its family; the F logits are frozen
+with both values (0.01, 0.1), because 0.01 was better in FL and 0.1 in CC detection. All frozen models are reported.
+
+Secondary hypotheses (two-sided Wilcoxon over bugs, log rank for FL, Holm over the eleven):
+- FL, with names: LFP vs F+names logit .01 / RankSVM / MLP. On dev these were ties. "On par" is claimed only if the 95 % bootstrap interval of the
+  geometric mean rank ratio lies within [0.80, 1.25]; a non-significant p alone is not called equality.
+- FL, without names: LFP-noname and LFP spectra-only vs F logit .01.
+- CC, per-bug F1: the posterior of the plain formulas (F+names logit .1 and F logit .1) vs TriCoCo (released decision) and vs FPCC. This tests
+  whether CC detection from a learned fault posterior works without LFP's features.
+- CC, per-bug F1: LFP vs F+names logit .1; LFP-noname vs F logit .1.
+Run once; a crash may be repaired only if the repair does not touch models, thresholds or metrics.

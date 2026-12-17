@@ -1,0 +1,30 @@
+allinfo 387, CCinfo 256, ours 371, ours with CC 328; in CCinfo and ours 249, of these with CC in our labels 249; our CC bugs not in CCinfo 79
+
+all: 371 bugs; mean over projects of F1 from averaged P and R; in brackets mean per-bug F1
+  TriCoCo                       50.8  [ 41.0]
+  EVANS ours (same>.5)          18.8  [ 15.7]
+  EVANS all unlabelled = CC     33.8  [ 27.5]
+  FPCC-F1                       59.7  [ 47.9]
+  all passing = CC              33.2  [ 27.7]
+  EVANS ORACLE same             64.0  [ 55.7]
+  EVANS ORACLE different        53.9  [ 44.0]
+
+with CC (our labels): 328 bugs; mean over projects of F1 from averaged P and R; in brackets mean per-bug F1
+  TriCoCo                       52.8  [ 41.9]
+  EVANS ours (same>.5)           9.5  [  6.6]
+  EVANS all unlabelled = CC     37.0  [ 30.3]
+  FPCC-F1                       64.1  [ 51.0]
+  all passing = CC              36.3  [ 30.5]
+  EVANS ORACLE same             59.0  [ 50.3]
+  EVANS ORACLE different        47.2  [ 37.5]
+
+in CCinfo: 249 bugs; mean over projects of F1 from averaged P and R; in brackets mean per-bug F1
+  TriCoCo                       52.3  [ 42.1]
+  EVANS ours (same>.5)           8.7  [  6.5]
+  EVANS all unlabelled = CC     36.4  [ 29.6]
+  FPCC-F1                       63.8  [ 50.6]
+  all passing = CC              36.4  [ 30.4]
+  EVANS ORACLE same             58.0  [ 49.1]
+  EVANS ORACLE different        46.6  [ 36.6]
+
+published: {'TriCoCo': 55.2, 'EVANS': 68.2}

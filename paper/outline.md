@@ -8,6 +8,16 @@ Numbers come from `WORKLOG.md` sections 3.4-3.6 and the result files named there
 **One sentence.** Finding the faulty line and finding the coincidentally correct (CC) tests are the same inference
 problem, so one fault posterior, learned from past bugs, solves both better than methods built for either one.
 
+**Status after the RQ3 control (2026-12-17).** The sentence above still stands: LFP beats FPCC and TriCoCo in per-bug F1 and Ochiai
+in rank. What does *not* stand is "one step is better than two". With the same learned ranker on both sides there is no
+measurable difference (`WORKLOG.md` 3.7). Proposed wording: one learned posterior serves both tasks, and a separate
+CC-detection step adds no measurable localization gain. The owner agreed on 2026-12-17.
+
+**Status after the learned baselines (2026-12-17, dev).** LFP ties in localization with a learned combination of SBFL formulas that
+also gets the name features (`WORKLOG.md` 3.8). Localization can therefore not be the main contribution. Proposed order:
+(1) CC detection derived from a learned fault posterior, which works with LFP's features and with plain formulas;
+(2) localization on par with learned combinations from the same model; (3) no separate CC step needed. Not confirmed by the owner yet.
+
 **Argument**
 1. A passing test is CC exactly when it executes a faulty line. If we knew where the fault is, CC detection would be trivial.
 2. Existing work goes the other way: first classify the tests, then relabel or remove them, then rank lines. Errors of the
@@ -28,12 +38,12 @@ of the order features in LFP-noname.
 | RQ | Question | Evidence | Status |
 |---|---|---|---|
 | **RQ1** CC detection | How well does LFP detect CC tests compared with label-free heuristics, FPCC, TriCoCo and EVANS? | fresh set, per-bug and pooled F1, precision, recall | Done |
-| **RQ2** Fault localization | How well does LFP rank the faulty line compared with Ochiai, DStar and a learned combination of SBFL formulas? | fresh set, mean and median rank, Top-k | Ochiai and DStar done; **learned baseline missing** |
-| **RQ3** One posterior or two steps | Is ranking by the posterior better than detecting CC tests first and then relabelling or removing them? | Ochiai and DStar after relabel / clean with the predictions of LFP, FPCC, TriCoCo, EVANS | Dev done, supports the claim (`WORKLOG.md` 3.7); **missing:** control with a learned ranker after the treatment, held-out run |
+| **RQ2** Fault localization | How well does LFP rank the faulty line compared with Ochiai, DStar and a learned combination of SBFL formulas? | fresh set, mean and median rank, Top-k | Ochiai and DStar done; learned baselines done on dev (tie when they get names), held-out run missing |
+| **RQ3** One posterior or two steps | Is ranking by the posterior better than detecting CC tests first and then relabelling or removing them? | Ochiai and DStar after relabel / clean with the predictions of LFP, FPCC, TriCoCo, EVANS | Dev done: direct beats two steps with Ochiai / DStar, but **ties** with two steps when both use the learned ranker (`WORKLOG.md` 3.7); held-out run missing |
 | **RQ4** Sources of evidence | What do spectra, execution order and name similarity each contribute? | dev ablation; LFP, LFP-noname and names-only on the fresh set | Done; order alone was not isolated on the fresh set |
 | **RQ5** Generality and limits | Does LFP hold on projects absent from training, and on which bugs does it fail? | fresh set by project, number of failing tests, number of CC tests | Seen / unseen split done; rest missing |
 
-RQ3 carries the claim of section 1. If the two-step variant turns out equally good, the claim must be weakened to
+RQ3 was meant to carry the claim of section 1. The two-step variant turned out equally good on dev, so the claim becomes
 "one model is enough for both tasks".
 
 ### What we can say today
@@ -54,6 +64,7 @@ RQ3 carries the claim of section 1. If the two-step variant turns out equally go
   even below "every passing test is CC" (0.493).
 - Anything about pure omission faults: 58 of 229 fresh bugs had no usable fault label, almost all for this reason.
 - "Entropy improves fault localization".
+- "LFP localizes better than learned fault localization": on dev it ties when the baseline also gets the names.
 
 ## 3. Sections
 
@@ -97,6 +108,27 @@ not support the claim. The n-gram result may get one paragraph in the motivation
 - **Knowledge of the data.** Baselines added from now on run on a fresh set whose LFP results are known. Answer: tune them
   on dev only and label them as added later.
 
+### EVANS: plan that does not depend on the authors (decided 2026-12-17)
+
+The owner asked to plan as if the authors share nothing. The paper then works like this:
+
+- No hypothesis and no contribution depends on EVANS. TriCoCo, whose re-implementation is credible, is the main competitor.
+- EVANS appears in the tables as "EVANS (our re-implementation)", next to its published numbers, with the caveat in the caption.
+- We explain the gap instead of hiding it. The artifact has a data sample for Chart only, no decision rule, and an empty
+  `self_supervised_model.py`. The bug list shipped with it does not explain the gap (`results/sota_ccinfo.txt`). Even the best
+  threshold per bug, chosen with the true labels, gives 64.0 against the published 68.2.
+- **Replacement for the missing data:** the GZoltar coverage of the Defects4J v1.2 faults is public at
+  http://fault-localization.cs.washington.edu/data, in the `matrix` / `spectra` format both artifacts read. The TriCoCo readme
+  names this project as its data source; that EVANS used it too is likely but not stated. Running EVANS, TriCoCo and FPCC on
+  it removes "your traces differ" as an explanation. LFP can run there only without order features.
+
+Text for the threats section (the last sentence only if it is true at submission):
+
+> We could not reproduce the published results of EVANS. The public artifact contains neither the decision threshold nor
+> the progressive fine-tuning step, and provides coverage data for a sample of one project only. We completed the missing
+> steps from the paper and report the results as our re-implementation, next to the published values. We therefore draw no
+> conclusion about the relative merit of EVANS. [We contacted the authors on DATE and had received no answer by DATE.]
+
 ## 5. Biggest risk: novelty against learned fault localization
 
 Reviewers will compare LFP with methods that learn to combine suspiciousness scores: MULTRIC (ICSME 2014), FLUCCS,
@@ -105,7 +137,7 @@ well: BARINEL (ASE 2009) models faulty components that fail only intermittently,
 (TSE 2025) infers fault posteriors on Defects4J.
 
 - Learning a ranking from spectra is therefore **not** new. The candidate novelty is deriving CC detection from the same
-  learned posterior, and the evidence that this beats the two-step route.
+  learned posterior, and the evidence that a separate CC step is then unnecessary.
 - One quick search found no earlier work that does this. That is not enough to claim "first"; a systematic search and
   full-text reading of the six papers above are needed.
 
@@ -114,8 +146,8 @@ well: BARINEL (ASE 2009) models faulty components that fail only intermittently,
 | # | Work | For | Needed before submission? |
 |---|---|---|---|
 | 1 | Finish TriCoCo / EVANS on the fresh set; Holm over all six hypotheses | RQ1 | done 2026-12-17, all six confirmed |
-| 2 | RQ3: learned ranker on spectra after the CC treatment (dev), then freeze and run RQ3 on held-out bugs | RQ3 | yes |
-| 3 | Learned SBFL baseline: same training data, line-level formulas only (MULTRIC / FLUCCS style), tuned on dev | RQ2 | yes |
+| 2 | RQ3: freeze the comparison and run it on held-out bugs (dev control done) | RQ3 | yes |
+| 3 | Learned SBFL baselines: dev done; freeze and run on the fresh set as a secondary result, for FL and CC | RQ1, RQ2 | yes |
 | 4 | Read and add learned and probabilistic FL papers to the related-work matrix; search for prior joint approaches | novelty | yes |
 | 5 | Breakdown by number of failing tests and of CC tests; inspect the bugs that pull pooled F1 down | RQ5 | yes |
 | 6 | Frozen LFP on the v1.2 test bugs, as a secondary result on the benchmark the competitors use | RQ1, RQ2 | recommended |
