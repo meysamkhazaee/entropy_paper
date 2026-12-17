@@ -196,6 +196,28 @@ complexity as in FLUCCS).
 - **Useful finding:** the step from posterior to CC detection also works with plain formulas (per-bug F1 0.50-0.59; TriCoCo 0.40 on 74 bugs).
   The contribution is therefore that step, not LFP's feature set. CC differences between these variants were not tested.
 
+### 3.9 Learned formula combinations on the fresh set (17 Dec), frozen at commit c0e5d3d, run once, **secondary**
+`lfp_learned_fresh.py`, `results/lfp_fresh_learned_frozen/summary.md`, rules in addendum 4. LFP's fresh results were known before.
+
+| Method | mean / median rank | Top-1 / 5 / 10 | LFP better / worse | CC F1 per bug |
+|---|---|---|---|---|
+| **LFP** | 118.8 / 12.5 | 27 / 57 / 77 | | 0.512 |
+| **LFP-noname** | 127.4 / 15 | 34 / 60 / 77 | 64 / 69 | 0.527 |
+| formulas + names, RankSVM | 132.2 / 17 | 20 / 54 / 69 | 71 / 45 | |
+| formulas + names, logit 0.1 | 136.4 / 15.5 | 25 / 56 / 73 | 73 / 40 | 0.506 |
+| formulas + names, MLP | 137.7 / 15.5 | 24 / 55 / 71 | 71 / 39 | 0.443 |
+| LFP spectra only | 138.4 / 15.5 | 26 / 55 / 72 | 53 / 47 | 0.520 |
+| formulas + names, logit 0.01 | 150.1 / 16.5 | 25 / 56 / 70 | 75 / 39 | 0.508 |
+| formulas, logit 0.1 | 172.1 / 17.5 | 21 / 52 / 66 | 88 / 38 | 0.494 |
+
+- FL: LFP beats the three formula combinations with names (Holm p <= 0.0015); its rank is 15-18 % lower (geometric mean). LFP-noname and LFP
+  spectra-only beat the combination without names (p < 0.0001). **This differs from the tie on dev (3.8)**; report both.
+- CC: the posterior of plain formulas beats TriCoCo and FPCC, with and without names (all p <= 0.0006). LFP's features add nothing significant to
+  CC detection (p = 0.61 with names; noname p = 0.12). So the step works with any of these posteriors.
+- Without Closure (137 bugs, post hoc, uncorrected; `lfp_learned_seen.py`, `seen_unseen.txt`) the FL gain over combinations with names
+  shrinks to 10-13 % (p = 0.003-0.015); CC results hold. Closure alone shows 30-40 %.
+- Limits: own re-implementation of the idea, not MULTRIC / FLUCCS / CombineFL themselves; pooled CC F1 is still weak (0.27-0.57).
+
 ## 4. Running things
 
 - Python: `work/method/.venv/bin/python`, run from `experiments/method/`.
@@ -224,8 +246,8 @@ complexity as in FLUCCS).
 - Final (not interim) v1.2 tables for TriCoCo and EVANS when the pipeline ends.
 - Paper: draft research questions, structure and the list of missing experiments are in `paper/outline.md`; the owner
   approved the central claim on 2026-12-17. Venue open, no text written.
-- Missing experiments with the highest priority: freeze the learned SBFL baselines (3.8) and RQ3, then run
-  both on held-out bugs as secondary results.
+- Missing experiment with the highest priority: freeze RQ3 (with the control) and run it on held-out bugs as a secondary result.
+- Pooled CC F1 is weak and matters more now that CC detection is the main contribution (owner agreed on 2026-12-17).
 
 ## 7. Change log
 
@@ -248,3 +270,4 @@ complexity as in FLUCCS).
 | 2026-12-17 | Started FPCC / TriCoCo / EVANS on public Defects4J coverage | `uw_build.py`, `uw_eval.py`, service `efl-uw`; section 6 |
 | 2026-12-17 | RQ2 on dev: LFP vs learned combinations of 30 SBFL formulas | **FL: tie** when the baseline also gets the names; CC detection from the posterior works with plain formulas too; 3.8 |
 | 2026-12-17 | Learned formula baselines frozen on dev; secondary hypotheses written before their fresh run | `paper/preregistration_fresh.md` addendum 4, `lfp_learned_fresh.py`, `lfp_learned_frozen.json`; `results/lfp_dev_learned_frozen/` is in-sample (code check only) |
+| 2026-12-17 | Frozen formula baselines run once on the fresh set (secondary) | 9 of 11 hypotheses significant: LFP better in FL also when the baseline gets the names; plain-formula posteriors beat TriCoCo and FPCC in CC; LFP features add no CC gain; 3.9 |

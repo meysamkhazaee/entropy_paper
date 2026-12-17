@@ -16,7 +16,11 @@ CC-detection step adds no measurable localization gain. The owner agreed on 2026
 **Status after the learned baselines (2026-12-17, dev).** LFP ties in localization with a learned combination of SBFL formulas that
 also gets the name features (`WORKLOG.md` 3.8). Localization can therefore not be the main contribution. Proposed order:
 (1) CC detection derived from a learned fault posterior, which works with LFP's features and with plain formulas;
-(2) localization on par with learned combinations from the same model; (3) no separate CC step needed. Not confirmed by the owner yet.
+(2) localization on par with learned combinations from the same model; (3) no separate CC step needed. The owner agreed on 2026-12-17.
+
+**Status after the frozen run on the fresh set (2026-12-17, secondary).** The order stays. Contribution (1) is supported: posteriors of plain
+formulas beat TriCoCo and FPCC. Contribution (2) became stronger: LFP ranks better than the learned combinations with names
+(15-18 % lower rank, 10-13 % without Closure), although dev showed a tie. Both must be reported (`WORKLOG.md` 3.9).
 
 **Argument**
 1. A passing test is CC exactly when it executes a faulty line. If we knew where the fault is, CC detection would be trivial.
@@ -38,7 +42,7 @@ of the order features in LFP-noname.
 | RQ | Question | Evidence | Status |
 |---|---|---|---|
 | **RQ1** CC detection | How well does LFP detect CC tests compared with label-free heuristics, FPCC, TriCoCo and EVANS? | fresh set, per-bug and pooled F1, precision, recall | Done |
-| **RQ2** Fault localization | How well does LFP rank the faulty line compared with Ochiai, DStar and a learned combination of SBFL formulas? | fresh set, mean and median rank, Top-k | Ochiai and DStar done; learned baselines done on dev (tie when they get names), held-out run missing |
+| **RQ2** Fault localization | How well does LFP rank the faulty line compared with Ochiai, DStar and a learned combination of SBFL formulas? | fresh set, mean and median rank, Top-k | Done; learned baselines as a secondary result (tie on dev, LFP better on the fresh set) |
 | **RQ3** One posterior or two steps | Is ranking by the posterior better than detecting CC tests first and then relabelling or removing them? | Ochiai and DStar after relabel / clean with the predictions of LFP, FPCC, TriCoCo, EVANS | Dev done: direct beats two steps with Ochiai / DStar, but **ties** with two steps when both use the learned ranker (`WORKLOG.md` 3.7); held-out run missing |
 | **RQ4** Sources of evidence | What do spectra, execution order and name similarity each contribute? | dev ablation; LFP, LFP-noname and names-only on the fresh set | Done; order alone was not isolated on the fresh set |
 | **RQ5** Generality and limits | Does LFP hold on projects absent from training, and on which bugs does it fail? | fresh set by project, number of failing tests, number of CC tests | Seen / unseen split done; rest missing |
@@ -54,6 +58,8 @@ RQ3 was meant to carry the claim of section 1. The two-step variant turned out e
 | Both beat Ochiai in the rank of the first faulty line (118.8 and 127.4 vs 155.7) | primary, confirmed |
 | Both beat our re-implementation of TriCoCo in per-bug F1 (0.509 and 0.525 vs 0.342, 168 bugs) | primary, confirmed |
 | The result does not need test names (LFP vs LFP-noname p = 0.70) | secondary |
+| A posterior learned from 30 plain formulas also beats TriCoCo in per-bug F1 (0.503 with names, 0.493 without, vs 0.342, 168 bugs) | secondary, Holm |
+| LFP ranks better than learned formula combinations that get the names (118.8 vs 132.2-150.1) | secondary, Holm; tie on dev |
 | It holds without Closure, the only fresh project also used in training: F1 0.531 and 0.541 vs 0.477; rank 85.7 and 89.3 vs 97.5 | secondary, post hoc, `results/lfp_fresh/seen_unseen.txt` |
 
 ### What we must not say
@@ -64,7 +70,9 @@ RQ3 was meant to carry the claim of section 1. The two-step variant turned out e
   even below "every passing test is CC" (0.493).
 - Anything about pure omission faults: 58 of 229 fresh bugs had no usable fault label, almost all for this reason.
 - "Entropy improves fault localization".
-- "LFP localizes better than learned fault localization": on dev it ties when the baseline also gets the names.
+- "LFP localizes better than MULTRIC / FLUCCS / CombineFL": we compared with our own learned combinations of 30 formulas, not with those tools.
+- That this comparison was a primary hypothesis, or that it was clear throughout: on dev it was a tie.
+- "LFP's features improve CC detection over plain formulas": the difference is not significant.
 
 ## 3. Sections
 
@@ -147,13 +155,13 @@ well: BARINEL (ASE 2009) models faulty components that fail only intermittently,
 |---|---|---|---|
 | 1 | Finish TriCoCo / EVANS on the fresh set; Holm over all six hypotheses | RQ1 | done 2026-12-17, all six confirmed |
 | 2 | RQ3: freeze the comparison and run it on held-out bugs (dev control done) | RQ3 | yes |
-| 3 | Learned SBFL baselines: dev done; freeze and run on the fresh set as a secondary result, for FL and CC | RQ1, RQ2 | yes |
+| 3 | Learned SBFL baselines, frozen, on the fresh set as a secondary result, for FL and CC | RQ1, RQ2 | done 2026-12-17 |
 | 4 | Read and add learned and probabilistic FL papers to the related-work matrix; search for prior joint approaches | novelty | yes |
 | 5 | Breakdown by number of failing tests and of CC tests; inspect the bugs that pull pooled F1 down | RQ5 | yes |
 | 6 | Frozen LFP on the v1.2 test bugs, as a secondary result on the benchmark the competitors use | RQ1, RQ2 | recommended |
 | 7 | Run time of LFP and the baselines | discussion | recommended |
 
-Before items 2, 3 and 6 are run on held-out bugs, their settings are written down and committed, and they are reported as
+Before items 2 and 6 are run on held-out bugs, their settings are written down and committed, and they are reported as
 secondary.
 
 ## 7. Open decisions for the owner

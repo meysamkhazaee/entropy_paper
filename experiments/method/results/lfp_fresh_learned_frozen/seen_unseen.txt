@@ -1,0 +1,30 @@
+without Closure 137 bugs; uncorrected p
+  FL LFP vs F+names logit .01: n=131 better 52 worse 32 p=0.00298 ratio 0.896 [0.828, 0.971]
+  FL LFP vs F+names logit .1: n=131 better 52 worse 31 p=0.00953 ratio 0.901 [0.831, 0.973]
+  FL LFP vs F+names RankSVM: n=131 better 49 worse 37 p=0.0125 ratio 0.867 [0.781, 0.954]
+  FL LFP vs F+names MLP: n=131 better 49 worse 31 p=0.0148 ratio 0.903 [0.835, 0.973]
+  FL LFP-noname vs F logit .01: n=131 better 68 worse 38 p=0.000205 ratio 0.799 [0.700, 0.899]
+  FL LFP-noname vs F logit .1: n=131 better 68 worse 39 p=0.000614 ratio 0.814 [0.714, 0.915]
+  FL spectra logit vs F logit .01: n=131 better 63 worse 32 p=0.00017 ratio 0.847 [0.768, 0.922]
+  FL LFP-noname vs F+names logit .1: n=131 better 53 worse 51 p=0.244 ratio 0.902 [0.777, 1.030]
+  CC F+names logit .1 vs tricoco: n=137 0.522 vs 0.379 better 68 worse 31 p=5.26e-05
+  CC F+names logit .1 vs FPCC-F1: n=137 0.522 vs 0.477 better 52 worse 29 p=0.00237
+  CC F logit .1 vs tricoco: n=137 0.526 vs 0.379 better 69 worse 32 p=2.51e-05
+  CC F logit .1 vs FPCC-F1: n=137 0.526 vs 0.477 better 41 worse 24 p=0.000423
+  CC LFP vs F+names logit .1: n=137 0.531 vs 0.522 better 33 worse 30 p=0.603
+  CC LFP-noname vs F logit .1: n=137 0.541 vs 0.526 better 44 worse 37 p=0.463
+Closure only 34 bugs; uncorrected p
+  FL LFP vs F+names logit .01: n=34 better 23 worse 7 p=0.0075 ratio 0.599 [0.421, 0.824]
+  FL LFP vs F+names logit .1: n=34 better 21 worse 9 p=0.0148 ratio 0.704 [0.548, 0.891]
+  FL LFP vs F+names RankSVM: n=34 better 22 worse 8 p=0.0121 ratio 0.661 [0.485, 0.874]
+  FL LFP vs F+names MLP: n=34 better 22 worse 8 p=0.00398 ratio 0.658 [0.508, 0.839]
+  FL LFP-noname vs F logit .01: n=34 better 29 worse 3 p=4.95e-05 ratio 0.354 [0.226, 0.539]
+  FL LFP-noname vs F logit .1: n=34 better 29 worse 3 p=5.81e-05 ratio 0.393 [0.265, 0.578]
+  FL spectra logit vs F logit .01: n=34 better 22 worse 9 p=0.0077 ratio 0.553 [0.372, 0.798]
+  FL LFP-noname vs F+names logit .1: n=34 better 24 worse 9 p=0.0299 ratio 0.630 [0.408, 0.960]
+  CC F+names logit .1 vs tricoco: n=31 0.421 vs 0.180 better 23 worse 7 p=0.0012
+  CC F+names logit .1 vs FPCC-F1: n=34 0.445 vs 0.286 better 21 worse 10 p=0.00255
+  CC F logit .1 vs tricoco: n=31 0.344 vs 0.180 better 19 worse 10 p=0.019
+  CC F logit .1 vs FPCC-F1: n=34 0.364 vs 0.286 better 18 worse 11 p=0.078
+  CC LFP vs F+names logit .1: n=34 0.434 vs 0.445 better 17 worse 12 p=0.82
+  CC LFP-noname vs F logit .1: n=34 0.470 vs 0.364 better 19 worse 11 p=0.0175
