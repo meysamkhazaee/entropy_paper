@@ -43,7 +43,7 @@ of the order features in LFP-noname.
 |---|---|---|---|
 | **RQ1** CC detection | How well does LFP detect CC tests compared with label-free heuristics, FPCC, TriCoCo and EVANS? | fresh set, per-bug and pooled F1, precision, recall | Done |
 | **RQ2** Fault localization | How well does LFP rank the faulty line compared with Ochiai, DStar and a learned combination of SBFL formulas? | fresh set, mean and median rank, Top-k | Done; learned baselines as a secondary result (tie on dev, LFP better on the fresh set) |
-| **RQ3** One posterior or two steps | Is ranking by the posterior better than detecting CC tests first and then relabelling or removing them? | Ochiai and DStar after relabel / clean with the predictions of LFP, FPCC, TriCoCo, EVANS | Dev done: direct beats two steps with Ochiai / DStar, but **ties** with two steps when both use the learned ranker (`WORKLOG.md` 3.7); held-out run missing |
+| **RQ3** One posterior or two steps | Is ranking by the posterior better than detecting CC tests first and then relabelling or removing them? | Ochiai and DStar after relabel / clean with the predictions of LFP, FPCC, TriCoCo, EVANS | Dev done: direct beats two steps with Ochiai / DStar, but **ties** with two steps when both use the learned ranker (`WORKLOG.md` 3.7). **Fresh (secondary, 2026-12-18): same picture, equivalent within [0.80, 1.25] in all six comparisons with the learned ranker (3.13)** |
 | **RQ4** Sources of evidence | What do spectra, execution order and name similarity each contribute? | dev ablation; LFP, LFP-noname and names-only on the fresh set | Done; order alone was not isolated on the fresh set |
 | **RQ5** Generality and limits | Does LFP hold on projects absent from training, and on which bugs does it fail? | fresh set by project, number of failing tests, number of CC tests | Seen / unseen split done; rest missing |
 
@@ -164,7 +164,7 @@ baseline and answers the question "why learn the posterior?".
 | # | Work | For | Needed before submission? |
 |---|---|---|---|
 | 1 | Finish TriCoCo / EVANS on the fresh set; Holm over all six hypotheses | RQ1 | done 2026-12-17, all six confirmed |
-| 2 | RQ3: freeze the comparison and run it on held-out bugs (dev control done) | RQ3 | yes |
+| 2 | RQ3: freeze the comparison and run it on held-out bugs: **done 2026-12-18** (WORKLOG 3.13) | RQ3 | done |
 | 3 | Learned SBFL baselines, frozen, on the fresh set as a secondary result, for FL and CC | RQ1, RQ2 | done 2026-12-17 |
 | 4 | Related work: first search done 2026-12-17; full texts and citation search missing | novelty | yes |
 | 4b | Test-level adaptation of a generative fault posterior (JBI-FPPD / BARINEL style) as a baseline: **done 2026-12-17** (dev: LFP better, but not in CC with spectra alone; fresh, secondary: LFP better in both tasks, also with spectra alone; WORKLOG 3.11, 3.12). Report both sets and the result without Closure | novelty, RQ1 | done |

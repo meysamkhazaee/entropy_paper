@@ -277,6 +277,27 @@ seeds never differ by more than 0.1). Uses coverage and outcomes only. 76 dev bu
   with one tuned threshold is already better, which supports the general idea but is not new with respect to JBI-FPPD.
 - Not the original JBI-FPPD / BARINEL tools.
 
+### 3.13 RQ3 on the fresh set (18 Dec), frozen at commit f2a9851, run once, **secondary**
+`lfp_rq3_fresh.py`, `results/lfp_fresh_rq3_frozen/summary.md`; hypotheses, margin [0.80, 1.25] and reading: addendum 6. 165 rankable bugs.
+Ratio = rank(direct) / rank(two steps), geometric mean, 95 % bootstrap interval; below 1 = direct better.
+
+| Two steps | LFP | Spectra only (route A: LFP-noname) |
+|---|---|---|
+| A: remove, then DStar | 0.75 [0.65, 0.86], p_holm 0.0001 | 0.75 [0.65, 0.86], 0.0002 |
+| A: weight, then DStar | 0.81 [0.70, 0.93], 0.005 | 0.78 [0.68, 0.90], 0.003 |
+| B: remove at 0.9, then learned ranker | 1.00 [0.97, 1.03] | 1.00 [0.97, 1.02] |
+| B: weight, then learned ranker | 1.01 [0.96, 1.05] | **1.05 [1.00, 1.11], p_holm 0.052** |
+| B: relabel at 0.9, then learned ranker | 0.92 [0.82, 1.02] | 0.97 [0.90, 1.04] |
+
+- The condition fixed in advance holds: all six route B intervals lie inside the margin, also without Closure. **Claim allowed: one posterior serves both
+  tasks; a separate CC step adds no relevant FL gain.** Not allowed: "two steps are worse".
+- Spectra-only with soft weights is slightly better than direct (about 5 %, uncorrected p 0.009, just above 0.05 after Holm; without Closure 4 %, p 0.06). Report it.
+- Post hoc (`lfp_rq3_post.py`, `changed_only.txt`): equality is partly because treatment at 0.9 leaves most ranks alone (51 of 165 changed). On the
+  changed bugs only: 1.01 [0.91, 1.11] (remove), 1.01 [0.91, 1.12] (weight), relabel 0.86 [0.68, 1.05]; spectra-only weight 1.11 [1.01, 1.24]. So no gain for
+  LFP there either, but equivalence for relabelling is not shown on that subset. Treating more tests (tau 0.5, 0.35) harms LFP: ratio 0.61-0.77, p <= 0.0025.
+- With true CC labels the treated learned ranker is much better (ratio 1.8 remove, 2.9 relabel): the CC step is useless because of detection errors, not in principle.
+- Route A without Closure: removal still significant (0.81, p_holm 0.003 and 0.007), soft weights not after Holm (0.08, 0.12).
+
 ## 4. Running things
 
 - Python: `work/method/.venv/bin/python`, run from `experiments/method/`.
@@ -308,7 +329,7 @@ seeds never differ by more than 0.1). Uses coverage and outcomes only. 76 dev bu
 - Final (not interim) v1.2 tables for TriCoCo and EVANS when the pipeline ends.
 - Paper: draft research questions, structure and the list of missing experiments are in `paper/outline.md`; the owner
   approved the central claim on 2026-12-17. Venue open, no text written.
-- Missing experiment with the highest priority: freeze RQ3 (with the control) and run it on held-out bugs as a secondary result.
+- RQ3 (with the control) is done on the fresh set as a secondary result (3.13).
 - **Novelty:** JBI-FPPD (Nov 2026, product lines) already derives a false-pass decision from a fault posterior. "First" cannot be claimed. Narrower
   claim proposed in `paper/outline.md`, section 5; a generative-posterior baseline at test level is done on dev (3.11) and fresh (3.12).
 - Pooled CC F1 is weak and matters more now that CC detection is the main contribution (owner agreed on 2026-12-17).
@@ -342,3 +363,4 @@ seeds never differ by more than 0.1). Uses coverage and outcomes only. 76 dev bu
 | 2026-12-17 | Bayesian baselines frozen on dev; secondary hypotheses and their reading written before the fresh run | `paper/preregistration_fresh.md` addendum 5, `lfp_bayes_fresh.py`, `lfp_bayes_frozen.json`; `results/lfp_dev_bayes_frozen/` is in-sample for the learned models and tau (code check only) |
 | 2026-12-17 | Frozen Bayesian baselines run once on the fresh set (secondary) | all 11 hypotheses significant; learning helps CC also with spectra alone, **unlike dev**; weaker without Closure (full LFP vs multi p = 0.15); 3.12 |
 | 2026-12-18 | RQ3 frozen on dev (two-step routes with fixed formulas and with the re-trained learned ranker); hypotheses, equivalence margin and reading written before the fresh run | `paper/preregistration_fresh.md` addendum 6, `lfp_rq3_fresh.py`, `lfp_rq3_frozen.json`; `results/lfp_dev_rq3_frozen/` is in-sample (code check only) |
+| 2026-12-18 | Frozen RQ3 comparison run once on the fresh set (secondary) | direct beats detect-then-DStar; **equivalent** to two steps with the learned ranker in all six comparisons (margin 0.80-1.25); spectra-only with soft weights 5 % better than direct, borderline; 3.13 |
