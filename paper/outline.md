@@ -45,7 +45,7 @@ of the order features in LFP-noname.
 | **RQ2** Fault localization | How well does LFP rank the faulty line compared with Ochiai, DStar and a learned combination of SBFL formulas? | fresh set, mean and median rank, Top-k | Done; learned baselines as a secondary result (tie on dev, LFP better on the fresh set) |
 | **RQ3** One posterior or two steps | Is ranking by the posterior better than detecting CC tests first and then relabelling or removing them? | Ochiai and DStar after relabel / clean with the predictions of LFP, FPCC, TriCoCo, EVANS | Dev done: direct beats two steps with Ochiai / DStar, but **ties** with two steps when both use the learned ranker (`WORKLOG.md` 3.7). **Fresh (secondary, 2026-12-18): same picture, equivalent within [0.80, 1.25] in all six comparisons with the learned ranker (3.13)** |
 | **RQ4** Sources of evidence | What do spectra, execution order and name similarity each contribute? | dev ablation; LFP, LFP-noname and names-only on the fresh set | Done; order alone was not isolated on the fresh set |
-| **RQ5** Generality and limits | Does LFP hold on projects absent from training, and on which bugs does it fail? | fresh set by project, number of failing tests, number of CC tests | Seen / unseen split done; rest missing |
+| **RQ5** Generality and limits | Does LFP hold on projects absent from training, and on which bugs does it fail? | fresh set by project, number of failing tests, number of CC tests | **Done 2026-12-19** (WORKLOG 3.14): fails on bugs without CC tests and on huge Closure bugs; beats TriCoCo elsewhere |
 
 RQ3 was meant to carry the claim of section 1. The two-step variant turned out equally good on dev, so the claim becomes
 "one model is enough for both tasks".
@@ -168,7 +168,7 @@ baseline and answers the question "why learn the posterior?".
 | 3 | Learned SBFL baselines, frozen, on the fresh set as a secondary result, for FL and CC | RQ1, RQ2 | done 2026-12-17 |
 | 4 | Related work: first search done 2026-12-17; full texts and citation search missing | novelty | yes |
 | 4b | Test-level adaptation of a generative fault posterior (JBI-FPPD / BARINEL style) as a baseline: **done 2026-12-17** (dev: LFP better, but not in CC with spectra alone; fresh, secondary: LFP better in both tasks, also with spectra alone; WORKLOG 3.11, 3.12). Report both sets and the result without Closure | novelty, RQ1 | done |
-| 5 | Breakdown by number of failing tests and of CC tests; inspect the bugs that pull pooled F1 down | RQ5 | yes |
+| 5 | Breakdown by number of failing tests and of CC tests; inspect the bugs that pull pooled F1 down: **done 2026-12-19** (WORKLOG 3.14) | RQ5 | done |
 | 6 | Frozen LFP on the v1.2 test bugs, as a secondary result on the benchmark the competitors use | RQ1, RQ2 | recommended |
 | 7 | Run time of LFP and the baselines | discussion | recommended |
 

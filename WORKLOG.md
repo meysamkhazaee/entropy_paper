@@ -298,6 +298,30 @@ Ratio = rank(direct) / rank(two steps), geometric mean, 95 % bootstrap interval;
 - With true CC labels the treated learned ranker is much better (ratio 1.8 remove, 2.9 relabel): the CC step is useless because of detection errors, not in principle.
 - Route A without Closure: removal still significant (0.81, p_holm 0.003 and 0.007), soft weights not after Holm (0.08, 0.12).
 
+### 3.14 RQ5: where LFP works and fails (19 Dec), post hoc, descriptive
+`lfp_rq5.py {dev|fresh}`, `results/lfp_{dev,fresh}_rq5/summary.md` (+ `traits.csv`). Frozen models only; nothing tuned; p uncorrected. Fresh, 171 bugs:
+
+| Group | bugs | LFP | LFP-noname | Bayes multi | FPCC | TriCoCo | all passing |
+|---|---|---|---|---|---|---|---|
+| no CC test | 21 | **0.095** | 0.19 | 0.14 | 0.14 | 0.24 | 0.10 |
+| 1-10 CC tests | 47 | 0.57 | 0.50 | 0.38 | 0.51 | 0.48 | 0.21 |
+| 11-100 | 70 | 0.65 | 0.65 | 0.63 | 0.53 | 0.36 | 0.40 |
+| > 100 | 33 | 0.42 | 0.52 | 0.31 | 0.33 | 0.16 | **0.63** |
+| CC share > 0.75 | 21 | 0.48 | 0.58 | 0.56 | 0.46 | 0.16 | **0.96** |
+| 1 failing test | 105 | 0.56 | 0.55 | 0.46 | 0.47 | 0.34 | 0.36 |
+| 2-3 failing tests | 46 | 0.38 | 0.45 | 0.38 | 0.37 | 0.32 | 0.35 |
+
+1. **Bugs without CC tests are LFP's largest per-bug loss**: it flags tests in 19 of 21 (F1 = 0 each), worse than every competitor. Cause by
+   construction: the posterior always sums to 1, so the tests that run the top points always get a high CC probability; "no passing test reaches the
+   fault" cannot be expressed. Dev shows it less (4 of 8). This costs about 0.1 of the mean per-bug F1 on fresh. A candidate for future work, not to be fixed with fresh data.
+2. **Opposite failure on large Closure bugs**: almost every passing test is CC (e.g. Closure-174: 6,977 of 7,102), LFP flags a few dozen. The 10
+   largest bugs hold 75 % of LFP's errors (5 hold half), all Closure; this is why pooled F1 is weak (3.10). There "all passing" wins.
+3. LFP beats TriCoCo in every group except "no CC test" (wins/losses 21/11, 43/13, 25/5 for 1-10, 11-100, > 100 CC tests).
+4. CC detection does not need exact FL: fresh F1 0.55 when the fault is outside LFP's top 10 vs 0.60 inside (dev 0.58 vs 0.78). The CC probability
+   sums mass over the faulty region. F1 falls with size: Spearman rho -0.37 with passing tests, -0.35 with candidate points; +0.21 with posterior mass on the fault.
+5. LFP-noname is better than LFP on bugs with several failing tests and with many CC tests; LFP is better with 1-10 CC tests.
+6. 35 of 150 fresh bugs with CC tests have F1 < 0.2: few CC tests (median share 0.03 vs 0.17), larger test suites (321 vs 202 passing), fault outside the top 10 in 18.
+
 ## 4. Running things
 
 - Python: `work/method/.venv/bin/python`, run from `experiments/method/`.
@@ -364,3 +388,4 @@ Ratio = rank(direct) / rank(two steps), geometric mean, 95 % bootstrap interval;
 | 2026-12-17 | Frozen Bayesian baselines run once on the fresh set (secondary) | all 11 hypotheses significant; learning helps CC also with spectra alone, **unlike dev**; weaker without Closure (full LFP vs multi p = 0.15); 3.12 |
 | 2026-12-18 | RQ3 frozen on dev (two-step routes with fixed formulas and with the re-trained learned ranker); hypotheses, equivalence margin and reading written before the fresh run | `paper/preregistration_fresh.md` addendum 6, `lfp_rq3_fresh.py`, `lfp_rq3_frozen.json`; `results/lfp_dev_rq3_frozen/` is in-sample (code check only) |
 | 2026-12-18 | Frozen RQ3 comparison run once on the fresh set (secondary) | direct beats detect-then-DStar; **equivalent** to two steps with the learned ranker in all six comparisons (margin 0.80-1.25); spectra-only with soft weights 5 % better than direct, borderline; 3.13 |
+| 2026-12-19 | RQ5 breakdown by failing / CC tests, size and project (post hoc) | LFP fails on bugs without CC tests (flags tests in 19 of 21) and under-flags huge Closure bugs; beats TriCoCo in every other group; 3.14 |
