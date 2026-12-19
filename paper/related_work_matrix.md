@@ -85,3 +85,18 @@ full texts of D2, D5 and D8 and of A2 and A4-A8.
 4. A1, A2, A4 come from the same Chongqing group (Xie, Lei, Liu) and share a Defects4J-based setup — that setup is the de-facto current protocol (CC F1 + relabel/trim gain on DStar and MUSE). We should mirror it.
 5. Full text read: A1, A3. Still needed: A2, A4–A8, A15–A17.
 6. Next step: fetch full text of A1–A8 to fill benchmarks/baselines/code availability columns and pick 3–5 re-implementable baselines.
+
+## E. Search log, 2026-12-19 (second pass)
+
+Queries (web search, extended where noted): CC detection 2025-2026; learned / cross-project CC detection on Defects4J; CC with a probabilistic or
+Bayesian posterior; works citing TriCoCo; CC papers at TOSEM, ICSE, FSE, ISSTA, ASE, JSS, IST in 2025; CORE, SCOPE, GraMuS by name.
+- **Nothing new beyond A1-A17 and D1-D8.** No paper found that computes a per-test CC posterior from a fault posterior learned from past bugs.
+- **CORE (A4)**, from the ASE 2024 abstract: combines coverage and expert features with a semantic representation of the *test code and focal
+  methods*; about 40 % F1 gain over six baselines on Defects4J; DStar +50 % and MUSE +44 % after relabelling. Its test-code semantics overlap with our
+  name-similarity features, so names cannot be sold as new; whether CORE trains across bugs is still unknown (full text needed).
+- **SCOPE (A7)** and **GraMuS (A8)**: still not found by name in any index reached; keep status U, do not cite until verified.
+- New citation for the background: survey "Learning-based Dynamic Fault Localization: From Traditional Machine Learning to Large Language
+  Models", ACM, DOI 10.1145/3787202 (classifies TriCoCo as deep-learning CC detection). Status S.
+- DEFACC is the tool name of A2 (ASE 2025, DOI 10.1109/ASE63991.2025.00041).
+Still missing for a systematic review: full texts of A2, A4, A6-A8 and D2, D5, D8, and a backward/forward citation search through a scholarly index.
+Sources: conf.researchr.org ASE 2024 and 2025 programmes, IEEE Xplore 10720528, ACM DL 10.1145/3787202, arXiv 2006.08605, 1803.09226, 2212.13773.
