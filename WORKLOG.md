@@ -350,7 +350,7 @@ Ratio = rank(direct) / rank(two steps), geometric mean, 95 % bootstrap interval;
   **Checked 2026-12-17: they do not.** 363 of 395 bugs built, 345 usable (the download of 32 failed with connection errors: all 27 Time bugs, Mockito-34 to -38; to be retried when `efl-uw` ends): 497,870 tests, 850 failing, 100,550 CC (paper, 395 bugs: 333,018 /
   5,045 / 58,524). So this is not the papers' exact input, and the run cannot settle the EVANS gap by itself. FPCC there: mean of five projects
   62.1 (published TriCoCo 55.2, EVANS 68.2, over six projects). TriCoCo / EVANS training on the 345 bugs is running.
-- Final (not interim) v1.2 tables for TriCoCo and EVANS when the pipeline ends.
+- Final v1.2 and Siemens tables for TriCoCo and EVANS: done (pipeline ended 2026-12-18; `results/sota_{dev,test,siemens,all}/`). The final dev selection changed `sota_frozen.json` (TriCoCo-dev 0.05 -> 0.003, EVANS-dev 0.0001 -> 0); the fresh run is not affected (it reads `lfp_frozen.json`). v1.2 test, 303 bugs, per-bug F1: FPCC 0.419, TriCoCo 0.313 (147 / 70, p_holm < 0.0001), TriCoCo-dev 0.336, EVANS 0.062, EVANS-dev 0.290. Siemens, 97 versions: FPCC 0.783, TriCoCo 0.372, EVANS 0.365, EVANS-dev 0.672. No CC treatment improves Ochiai on v1.2 test.
 - Paper: draft research questions, structure and the list of missing experiments are in `paper/outline.md`; the owner
   approved the central claim on 2026-12-17. Venue open, no text written.
 - RQ3 (with the control) is done on the fresh set as a secondary result (3.13).
@@ -389,3 +389,4 @@ Ratio = rank(direct) / rank(two steps), geometric mean, 95 % bootstrap interval;
 | 2026-12-18 | RQ3 frozen on dev (two-step routes with fixed formulas and with the re-trained learned ranker); hypotheses, equivalence margin and reading written before the fresh run | `paper/preregistration_fresh.md` addendum 6, `lfp_rq3_fresh.py`, `lfp_rq3_frozen.json`; `results/lfp_dev_rq3_frozen/` is in-sample (code check only) |
 | 2026-12-18 | Frozen RQ3 comparison run once on the fresh set (secondary) | direct beats detect-then-DStar; **equivalent** to two steps with the learned ranker in all six comparisons (margin 0.80-1.25); spectra-only with soft weights 5 % better than direct, borderline; 3.13 |
 | 2026-12-19 | RQ5 breakdown by failing / CC tests, size and project (post hoc) | LFP fails on bugs without CC tests (flags tests in 19 of 21) and under-flags huge Closure bugs; beats TriCoCo in every other group; 3.14 |
+| 2026-12-19 | Pipeline finished: final v1.2 test and Siemens tables of TriCoCo / EVANS / FPCC | same picture as interim; FPCC beats TriCoCo per bug on both; section 6 |
