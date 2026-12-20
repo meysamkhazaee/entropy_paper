@@ -1,0 +1,3 @@
+75 dev bugs, 95613 passing tests, 12473 CC
+(a) folds over bugs, same 11 features: per-bug F1 0.411, pooled F1 0.317
+(b) folds over tests, same 11 features: per-bug F1 0.851, pooled F1 0.974

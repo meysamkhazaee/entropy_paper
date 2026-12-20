@@ -1,0 +1,2 @@
+75 dev bugs, 95613 passing tests, 12473 CC
+(c) folds over the tests of each bug, raw coverage: per-bug F1 0.697, pooled F1 0.992

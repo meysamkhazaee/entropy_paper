@@ -374,6 +374,14 @@ exist for 305, competitor results for 303; Mockito-15 has no candidate point (se
   published 68.2 is above our 67.0 and could not be reproduced, so no claim against it.
 - Per-bug F1 here counts a bug with neither CC tests nor predictions as 1; `results/sota_test` uses 0, hence FPCC 0.453 here and 0.419 there.
 
+### 3.19 Supervised detectors and the unit of the folds (20 Dec, dev bugs, post hoc)
+
+CORE / DEFACC report 79-84 % mean F1, far above LFP (67.0) and TriCoCo (55.2). They need CC labels of tests and use 10-fold
+cross-validation; the unit of the folds is not stated. `lfp_protocol.py`: the same random forest on the same 11 coverage features
+reaches per-bug F1 **0.411 with folds over bugs and 0.851 with folds over tests** (pooled 0.317 / 0.974); one forest per bug on raw
+coverage, folds over tests: 0.697 / 0.992. So these numbers are not comparable with detectors that get no label of the target bug.
+It does not prove how CORE was evaluated. The paper says so (draft 5.1) and no longer calls TriCoCo the state of the art without this qualification.
+
 ## 4. Running things
 
 - Python: `work/method/.venv/bin/python`, run from `experiments/method/`.
@@ -444,3 +452,4 @@ exist for 305, competitor results for 303; Mockito-15 has no candidate point (se
 | 2026-12-20 | Frozen LFP run once on the 302 v1.2 test bugs | **all six hypotheses confirmed**; per-bug F1 0.557 vs TriCoCo 0.357 and FPCC 0.453; median rank 9 vs Ochiai 19; 3.18 |
 | 2026-12-20 | English paper draft 1 written (about 7,000 words, all sections, Tables 1-9, Figure 1); run time measured on 39 v1.2 test bugs | `paper/draft.md`, `paper/fig1_overview.svg`, `lfp_time.py`, `results/lfp_runtime.txt`; main tables compared with the result files; tuned variants of TriCoCo and EVANS are reported too. Open: full texts of CORE / DEFACC, references marked C, archive with DOI, venue and authors |
 | 2026-12-20 | Post hoc check on bugs with CC tests only, so the F1 convention for bugs without CC tests plays no role | LFP and LFP-noname still beat TriCoCo and FPCC on both held-out sets (p_holm <= 0.003); `lfp_withcc.py`, `results/lfp_withcc.txt` |
+| 2026-12-20 | References completed from Crossref (CORE author list corrected); DEFACC read; effect of test-level folds measured on dev | 3.19; `lfp_protocol.py`, `results/lfp_dev_protocol_{ab,c}.txt`; draft 5.1, 6, 7, 8 revised. Open: full text of CORE, authors of reference 7 |

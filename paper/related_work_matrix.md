@@ -93,7 +93,7 @@ Bayesian posterior; works citing TriCoCo; CC papers at TOSEM, ICSE, FSE, ISSTA, 
 - **Nothing new beyond A1-A17 and D1-D8.** No paper found that computes a per-test CC posterior from a fault posterior learned from past bugs.
 - **CORE (A4)**, from the ASE 2024 abstract: combines coverage and expert features with a semantic representation of the *test code and focal
   methods*; about 40 % F1 gain over six baselines on Defects4J; DStar +50 % and MUSE +44 % after relabelling. Its test-code semantics overlap with our
-  name-similarity features, so names cannot be sold as new; whether CORE trains across bugs is still unknown (full text needed).
+  name-similarity features, so names cannot be sold as new; whether CORE trains across bugs is not stated in the papers we could read. 2026-12-20: the EVANS paper (same group) calls CORE "fully supervised" and reports 34-41 % F1 with coverage only. DEFACC (A2, full text read) is an add-on for supervised detectors, Defects4J 1.4, 10-fold cross-validation, unit of the folds not stated; it reports CORE 79.2 % and CORE + DEFACC 84.0 % (mean of project F1). Its public artifact is empty. CORE's own full text is still missing.
 - **SCOPE (A7)** and **GraMuS (A8)**: still not found by name in any index reached; keep status U, do not cite until verified.
 - New citation for the background: survey "Learning-based Dynamic Fault Localization: From Traditional Machine Learning to Large Language
   Models", ACM, DOI 10.1145/3787202 (classifies TriCoCo as deep-learning CC detection). Status S.

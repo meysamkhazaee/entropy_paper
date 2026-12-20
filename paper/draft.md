@@ -7,14 +7,14 @@
 **Context.** A passing test is coincidentally correct (CC) when it executes the faulty code and still passes. CC tests mislead spectrum-based fault localization, and recent detectors train a neural model on the tests of each faulty program to find them.
 **Objective.** We study the opposite direction. If we knew how likely each program point is to be faulty, the probability that a passing test is CC would follow directly.
 **Method.** We present LFP, a linear model that learns a probability distribution over the location of the fault (a *fault posterior*) from past bugs with known fixes. For a new bug, the posterior mass a passing test executes is its CC probability, and the posterior mass of a line is its suspiciousness. The target bug needs no fault or CC label.
-**Results.** We froze the model and wrote down our hypotheses before running it on two sets of Defects4J bugs. On 302 bugs of Defects4J v1.2, LFP reaches a mean per-bug F1 of 0.557, against 0.357 for our re-implementation of the state-of-the-art detector TriCoCo, and it ranks the first faulty line at a median position of 9, against 19 for Ochiai. On 171 bugs added in Defects4J v2, mostly from projects not used for training, the F1 values are 0.512 and 0.342 (0.509 for LFP on the 168 bugs TriCoCo finished). A variant that ignores all names confirms the same hypotheses. When both use the same learned ranker, detecting and treating CC tests before localization brings no relevant gain over ranking by the posterior.
+**Results.** We froze the model and wrote down our hypotheses before running it on two sets of Defects4J bugs. On 302 bugs of Defects4J v1.2, LFP reaches a mean per-bug F1 of 0.557, against 0.357 for our re-implementation of TriCoCo, a recent neural detector that also needs no CC labels, and it ranks the first faulty line at a median position of 9, against 19 for Ochiai. On 171 bugs added in Defects4J v2, mostly from projects not used for training, the F1 values are 0.512 and 0.342 (0.509 for LFP on the 168 bugs TriCoCo finished). A variant that ignores all names confirms the same hypotheses. When both use the same learned ranker, detecting and treating CC tests before localization brings no relevant gain over ranking by the posterior.
 **Conclusion.** One small, interpretable model serves both tasks. Its main weaknesses are bugs without any CC test and very large test suites in which nearly all passing tests are CC.
 
 ## 1. Introduction
 
 Spectrum-based fault localization (SBFL) ranks program elements by how strongly their execution is associated with test failure. It assumes that passing tests speak for the code they execute. A *coincidentally correct* (CC) test breaks this assumption: it executes the faulty code, but the fault does not show in its outcome. CC tests are common. In Defects4J, Abou Assi et al. [1] found many times more CC tests than failing tests. Our data agree: 88,248 of the 450,135 passing tests of our main evaluation set are CC, next to 753 failing tests.
 
-A large body of work therefore tries to detect CC tests, so that they can be removed or relabelled before localization. Early approaches rely on heuristics over suspicious program elements [2], later ones on clustering and classifiers [3, 4]. The most recent detectors are neural. TriCoCo [5] trains a triplet network on the coverage of the tests of one faulty version, and EVANS [6] treats the problem as positive-unlabelled learning. All of them ask the same question: *which passing tests look like failing tests?*
+A large body of work therefore tries to detect CC tests, so that they can be removed or relabelled before localization. Early approaches rely on heuristics over suspicious program elements [2], later ones on clustering and classifiers [3, 4]. The most recent detectors are neural. TriCoCo [5] trains a triplet network on the coverage of the tests of one faulty version, and EVANS [6] treats the problem as positive-unlabelled learning. Others are trained on tests with known CC labels [15, 23]. Such labels require knowing the fault, so they are missing exactly when a developer needs the detector. All of these approaches ask the same question: *which passing tests look like failing tests?*
 
 We start from the definition instead. A passing test is CC exactly when it executes a faulty element. CC detection is thus a question about the location of the fault. If a probability distribution over this location were available, the CC probability of a test would be the probability mass of the elements it executes, and nothing else would have to be learned about tests. Fault localization needs the same distribution. The two tasks, usually chained one after the other, become two readings of one object (Figure 1).
 
@@ -226,6 +226,10 @@ Pooled F1 tells a different story on the two sets. LFP is best on V1-test. On V2
 | EVANS (ours) | 32.5 | 12.4 | 24.9 | 26.8 | 8.5 | 14.3 | 19.9 |
 | EVANS (published) | 71 | 68 | 67 | 75 | 76 | 52 | 68.2 |
 
+**Detectors trained on CC labels.** Higher values have been published for detectors that learn from labelled tests. In the evaluation of DEFACC [16], CORE [15] has a mean F1 of 79.2 over the six projects, and 84.0 with DEFACC's data augmentation. We do not compare with them, because they solve an easier problem: they are fully supervised, and the evaluation uses 10-fold cross-validation without stating whether the tests of one bug stay in the same fold. If they do not, the training data contain labelled tests of the evaluated bug, which reveal where its fault is. With coverage as the only input, the EVANS authors report an F1 of only 34–41 % for CORE [6].
+
+To see how much the folds matter, we trained one random forest on 11 simple coverage features of each test (75 Dev bugs, post hoc). With folds over bugs, its mean per-bug F1 is 0.411. With folds over tests, the same forest and features reach 0.851, and a pooled F1 of 0.974 instead of 0.317. This does not show how CORE was evaluated. It shows that F1 values are comparable only if the target bug is equally unlabelled in both evaluations, as it is for LFP, TriCoCo and EVANS.
+
 **Independent coverage data.** To rule out that our traces favour our methods, we repeated the comparison on public GZoltar coverage of Defects4J v1.2 [13] (348 bugs). LFP was not run there. FPCC, with its frozen constants, reaches a mean of 59.4 and TriCoCo 44.1. The route through a fault posterior thus also holds on coverage that we did not produce. These data overlap with our Dev bugs and differ from the input of the TriCoCo paper in the number of tests.
 
 > **RQ1.** LFP detects CC tests better than TriCoCo and a fixed-formula posterior on both held-out sets, with and without names. This holds for the typical bug. On V2-fresh, pooled over all tests, simple similarity is at least as good.
@@ -306,7 +310,7 @@ With the *true* CC labels, the same pipeline would improve the rank by a factor 
 
 ## 6. Discussion
 
-**Implications for research.** CC detectors are usually compared with each other as classifiers of tests. Our results suggest that a fault localizer whose scores can be read as probabilities is also a CC detector, and a strong baseline for dedicated ones. New detectors should be compared with the posterior of a simple ranker.
+**Implications for research.** CC detectors are usually compared with each other as classifiers of tests. Our results suggest that a fault localizer whose scores can be read as probabilities is also a CC detector, and a strong baseline for dedicated ones. New detectors should be compared with the posterior of a simple ranker. Detectors that learn from CC labels should be evaluated with folds over bugs, since folds over tests can double the F1 (Section 5.1).
 
 **Implications for practice.** The model is a weighted sum that can be inspected. A developer can see both why a line is suspicious and which passing tests probably execute the fault. Such tests are useful starting points for a missing assertion.
 
@@ -317,6 +321,7 @@ With the *true* CC labels, the same pipeline would improve the rank by a factor 
 ## 7. Threats to validity
 
 **Internal validity.** *Re-implementation.* TriCoCo and EVANS are our re-implementations. The TriCoCo results are close to the published ones in some projects and lower in others, so part of its deficit may be ours. LFP also exceeds TriCoCo's published mean, but on different traces. We could not reproduce EVANS. Its public artifact contains neither the decision threshold nor the progressive fine-tuning step, and provides coverage data for a sample of one project only. We completed the missing steps from the paper. Even the best threshold per bug, chosen with the true labels, gave 67.2 on public coverage, below the published 68.2. We therefore make no claim of superiority over EVANS.
+*Different information.* LFP learns from the fixes of past bugs, whereas TriCoCo uses only the tests of the target bug. The comparison shows what past fixes are worth, not that one learning algorithm is better than the other. FPCC, which uses past bugs only to set two constants, also outperforms TriCoCo.
 *Knowledge of the data.* The results of the competitors on V1-test were known when LFP was designed, and those of LFP on V2-fresh when the secondary experiments were designed. Models and settings were nevertheless chosen on Dev only.
 
 **Construct validity.** *Definition of CC.* Like recent detectors, we call every passing test that executes a faulty point CC, even if the fault could not have been triggered. *Fault labels* come from the fixes, which may contain unrelated changes; pure omission faults are excluded where no label exists. *Names* of failing tests may reveal the fault, because the tests are often written with the fix. All primary hypotheses therefore also use LFP-noname. *Conventions.* The score for bugs without CC tests affects per-bug F1. We use the convention of the published evaluation script. As a check added afterwards, we repeated the four comparisons on the bugs that have CC tests, where the convention plays no role. All differences remain significant on both sets ($p_{Holm} \le 0.003$): LFP reaches 0.570 against 0.355 for TriCoCo on V1-test (267 bugs) and 0.568 against 0.357 on V2-fresh (147 bugs).
@@ -327,7 +332,7 @@ With the *true* CC labels, the same pipeline would improve the rank by a factor 
 
 ## 8. Related work
 
-**Detecting CC tests.** Masri and Abou Assi [2] introduced heuristics that derive a CC likelihood from suspicious program elements. Clustering [3] and ensembles of random forests [4] followed. Recent work is neural: ContraCC [14] uses contrastive learning; CORE [15] combines coverage and expert features with semantic representations of test code and focal methods; TriCoCo [5] trains a triplet network; EVANS [6] uses two-stage positive-unlabelled learning; and DEFACC [16] adds diffusion-based augmentation. [TODO read the full texts of CORE and DEFACC: do they train across bugs? Add a comparison if they do.] LFP differs in the object it learns: the location of the fault, not the class of a test.
+**Detecting CC tests.** Masri and Abou Assi [2] introduced heuristics that derive a CC likelihood from suspicious program elements. Clustering [3] and ensembles of random forests [4] followed. Recent work is neural: NeuralCCD [23] combines several feature groups; ContraCC [14] uses contrastive learning; CORE [15] combines coverage and expert features with semantic representations of test code and focal methods; TriCoCo [5] trains a triplet network; EVANS [6] uses two-stage positive-unlabelled learning; and DEFACC [16] generates additional CC samples to balance the training data of other detectors. NeuralCCD, CORE and DEFACC need tests with known CC labels; TriCoCo and EVANS do not. LFP differs in the object it learns: the location of the fault, not the class of a test.
 
 **CC inside fault localization.** Bandyopadhyay and Ghosh [17] alternate between ranking statements and removing likely CC tests, with feedback from the tester. Zhou et al. [18] estimate a CC probability from data and control flow and use it for localization. Both go from CC to the fault. We go from the fault to CC.
 
@@ -345,30 +350,31 @@ Code, frozen models, the committed hypotheses, per-bug results and a log of all 
 
 ## References
 
-<!-- V: checked in an index or in the paper itself. C: complete the bibliographic data before submission. -->
+<!-- Checked against Crossref on 2026-12-20, except where marked C. -->
 
-1. R. Abou Assi, C. Trad, M. Maalouf, W. Masri. Coincidental Correctness in the Defects4J Benchmark. Software Testing, Verification and Reliability 29(3), 2019. (V)
-2. W. Masri, R. Abou Assi. [C: Tech-I / Tech-II paper, 2010.]
-3. Y. Miao et al. Identifying Coincidental Correctness for Fault Localization by Clustering Test Cases. [C]
-4. Detection of Coincidentally Correct Test Cases through Random Forests. arXiv 2006.08605. [C: authors]
-5. H. Xie, Y. Lei, M. Yan, S. Li, X. Mao, Y. Yu, D. Lo. Towards More Precise Coincidental Correctness Detection With Deep Semantic Learning. IEEE TSE 50(12):3265–3289, 2024. [C: check initials]
-6. C. Liu, H. Xie, Y. Lei, Z. Wu, J. Wang. Sifting Truth from Coincidences: A Two-Stage Positive and Unlabeled Learning Model for Coincidental Correctness Detection. ASE 2025. (V)
-7. JBI-FPPD: Joint Bayesian Inference for False-Passing Product Detection in Software Product Lines. github.com/Songluhaining/JBI-FPPD, 2026. [C: venue unknown]
-8. Defects4J. [C]
-9. MULTRIC, ICSME 2014. [C]
-10. FLUCCS. [C]
-11. CombineFL, IEEE TSE, 2019, arXiv 1803.09939. [C]
-12. R. Abreu, P. Zoeteweij, A. J. C. van Gemund. BARINEL paper, ASE 2009. [C: title]
-13. S. Pearson et al. Evaluating and Improving Fault Localization. ICSE 2017. Data: fault-localization.cs.washington.edu. [C]
-14. Li et al. Contrastive Coincidental Correctness Representation Learning. ISSRE 2023, pp. 252–263. [C]
-15. H. Xie, Y. Lei, S. Li, M. Yan, [C] Zhang. Combining Coverage and Expert Features with Semantic Representation for Coincidental Correctness Detection. ASE 2024.
-16. H. Xie, C. Liu, Y. Lei, Z. Wu, J. Wang. From Sparse to Structured: A Diffusion-Enhanced and Feature-Aligned Framework for Coincidental Correctness Detection. ASE 2025. (V)
-17. A. Bandyopadhyay, S. Ghosh. ICST 2012. [C]
-18. Zhou, Wang, Zhao. A Fault-Localization Approach Based on the Coincidental Correctness Probability. QRS 2015. [C: initials]
-19. SmartFL. IEEE TSE 2025, arXiv 2503.23224. [C]
-20. S. Kang et al. A Bayesian Framework for Automated Debugging. arXiv 2212.13773. [C]
-21. DeepFL, ISSTA 2019. [C]
-22. Survey on Learning-based Dynamic Fault Localization: From Traditional Machine Learning to Large Language Models. ACM, DOI 10.1145/3787202. [C]
+1. R. Abou Assi, C. Trad, M. Maalouf, W. Masri. Coincidental Correctness in the Defects4J Benchmark. Software Testing, Verification and Reliability 29(3), 2019. doi:10.1002/stvr.1696
+2. W. Masri, R. Abou Assi. Cleansing Test Suites from Coincidental Correctness to Enhance Fault-Localization. ICST 2010, pp. 165–174. doi:10.1109/ICST.2010.22
+3. Y. Miao, Z. Chen, S. Li, Z. Zhao, Y. Zhou. A Clustering-Based Strategy to Identify Coincidental Correctness in Fault Localization. International Journal of Software Engineering and Knowledge Engineering 23(5):721–741, 2013. doi:10.1142/S0218194013500186
+4. S. Dass, X. Xue, A. Siami Namin. Ensemble Random Forests Classifier for Detecting Coincidentally Correct Test Cases. COMPSAC 2020, pp. 1326–1331. doi:10.1109/COMPSAC48688.2020.00-72
+5. H. Xie, Y. Lei, M. Yan, S. Li, X. Mao, Y. Yu, D. Lo. Towards More Precise Coincidental Correctness Detection With Deep Semantic Learning. IEEE Transactions on Software Engineering 50(12):3265–3289, 2024. doi:10.1109/TSE.2024.3481893
+6. C. Liu, H. Xie, Y. Lei, Z. Wu, J. Wang. Sifting Truth from Coincidences: A Two-Stage Positive and Unlabeled Learning Model for Coincidental Correctness Detection. ASE 2025, pp. 1503–1515. doi:10.1109/ASE63991.2025.00127
+7. JBI-FPPD: Joint Bayesian Inference for False-Passing Product Detection in Software Product Lines. github.com/Songluhaining/JBI-FPPD, 2026. [C: authors and venue unknown]
+8. R. Just, D. Jalali, M. D. Ernst. Defects4J: A Database of Existing Faults to Enable Controlled Testing Studies for Java Programs. ISSTA 2014, pp. 437–440. doi:10.1145/2610384.2628055
+9. J. Xuan, M. Monperrus. Learning to Combine Multiple Ranking Metrics for Fault Localization. ICSME 2014, pp. 191–200. doi:10.1109/ICSME.2014.41
+10. J. Sohn, S. Yoo. FLUCCS: Using Code and Change Metrics to Improve Fault Localization. ISSTA 2017, pp. 273–283. doi:10.1145/3092703.3092717
+11. D. Zou, J. Liang, Y. Xiong, M. D. Ernst, L. Zhang. An Empirical Study of Fault Localization Families and Their Combinations. IEEE Transactions on Software Engineering 47(2):332–347, 2021. doi:10.1109/TSE.2019.2892102
+12. R. Abreu, P. Zoeteweij, A. J. C. van Gemund. Spectrum-Based Multiple Fault Localization. ASE 2009, pp. 88–99. doi:10.1109/ASE.2009.25
+13. S. Pearson, J. Campos, R. Just, G. Fraser, R. Abreu, M. D. Ernst, D. Pang, B. Keller. Evaluating and Improving Fault Localization. ICSE 2017, pp. 609–620. doi:10.1109/ICSE.2017.62. Data: fault-localization.cs.washington.edu
+14. M. Li, Y. Lei, H. Xie, J. Wang, C. Liu, Z. Deng. Contrastive Coincidental Correctness Representation Learning. ISSRE 2023, pp. 252–263. doi:10.1109/ISSRE59848.2023.00074
+15. H. Xie, Y. Lei, M. Li, M. Yan, S. Zhang. Combining Coverage and Expert Features with Semantic Representation for Coincidental Correctness Detection. ASE 2024, pp. 1770–1782. doi:10.1145/3691620.3695542
+16. H. Xie, C. Liu, Y. Lei, Z. Wu, J. Wang. From Sparse to Structured: A Diffusion-Enhanced and Feature-Aligned Framework for Coincidental Correctness Detection. ASE 2025, pp. 406–418. doi:10.1109/ASE63991.2025.00041
+17. A. Bandyopadhyay, S. Ghosh. Tester Feedback Driven Fault Localization. ICST 2012, pp. 41–50. doi:10.1109/ICST.2012.84
+18. X. Zhou, H. Wang, J. Zhao. A Fault-Localization Approach Based on the Coincidental Correctness Probability. QRS 2015, pp. 292–297. doi:10.1109/QRS.2015.48
+19. Y. Wu, Y. Liu, Y. Yin, M. Zeng, Z. Ye, X. Zhang, Y. Xiong, L. Zhang. SmartFL: Semantics Based Probabilistic Fault Localization. IEEE Transactions on Software Engineering 51(7):2161–2180, 2025. doi:10.1109/TSE.2025.3574487
+20. S. Kang, W. Choi, S. Yoo. A Bayesian Framework for Automated Debugging. ISSTA 2023, pp. 880–891. doi:10.1145/3597926.3598103
+21. X. Li, W. Li, Y. Zhang, L. Zhang. DeepFL: Integrating Multiple Fault Diagnosis Dimensions for Deep Fault Localization. ISSTA 2019, pp. 169–180. doi:10.1145/3293882.3330574
+22. C. Liu, Y. Lei, H. Xie, J. Wang, Y. Yu, D. Lo. Survey on Learning-based Dynamic Fault Localization: From Traditional Machine Learning to Large Language Models. ACM Computing Surveys 58(9):1–39, 2026. doi:10.1145/3787202
+23. Z. Tao, Y. Lei, H. Xie, J. Hu. NeuralCCD: Integrating Multiple Features for Neural Coincidental Correctness Detection. SANER 2023, pp. 85–96. doi:10.1109/SANER56733.2023.00018
 
 ## Appendix A. Where the numbers come from (remove before submission)
 
@@ -382,6 +388,7 @@ Code, frozen models, the committed hypotheses, per-bug results and a log of all 
 | Table 8 | `lfp_fresh_rq3_frozen/summary.md`, `changed_only.txt` |
 | Table 9, limits | `lfp_fresh_rq5/summary.md` |
 | Failed attempts | `lfp2_cv_LFP.txt`, `lfp_cal_cv.txt`, `lfp_dev_ef1.txt` |
+| Folds over bugs or tests | `lfp_dev_protocol_ab.txt` |
 | Bugs with CC tests only | `lfp_withcc.txt` |
 | Run time | `lfp_runtime.txt` |
 | Weights, thresholds | `../lfp_frozen.json`, `../frozen.json` |
