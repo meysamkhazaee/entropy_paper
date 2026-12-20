@@ -352,6 +352,28 @@ tests left out): per-bug F1 0.521 (single threshold), 0.443 (logit), 0.443 (GBM)
 the bugs without CC tests either. Note: with nested thresholds LFP itself is 0.521, against 0.539 with LFP's usual tau selection on the same bugs.
 Training on dev + fresh instead of dev does not help on the 76 dev bugs (0.582 vs 0.622, p = 0.45). **LFP stays as frozen on 16 Dec.**
 
+### 3.18 Frozen LFP on the Defects4J v1.2 test bugs (20 Dec), hypotheses at commit 0240581, run once
+`lfp_test_eval.py`, `results/lfp_test_v12/summary.md`, addendum 7. First time any LFP model ran here; the model is the one frozen on 16 Dec. 302 bugs: LFP inputs
+exist for 305, competitor results for 303; Mockito-15 has no candidate point (sensitivity analysis with it: same conclusions).
+
+| Method | per-bug F1 | pooled F1 | paper-style F1, mean of 6 projects | mean / median rank | Top-1 / 5 / 10 |
+|---|---|---|---|---|---|
+| **LFP** | **0.557** | **0.497** | **67.0** | **138.5 / 9** | 36 / 123 / 160 |
+| LFP-noname | 0.499 | 0.474 | 61.4 | 160.4 / 12.5 | 47 / 115 / 144 |
+| LFP spectra only | 0.494 | 0.462 | 60.9 | 177.8 / 16.25 | 30 / 100 / 132 |
+| FPCC | 0.453 | 0.353 | 58.4 | | |
+| TriCoCo, ours (published) | 0.357 | 0.135 | 49.3 (55.2) | | |
+| EVANS, ours (published) | 0.165 | 0.097 | 19.9 (68.2) | | |
+| Ochiai | | | | 195.0 / 19 | 13 / 90 / 124 |
+
+- **All six hypotheses confirmed** (Holm). LFP: vs FPCC 154 / 63, vs TriCoCo 170 / 56, rank ratio to Ochiai 0.54 [0.48, 0.62], p < 0.0001 each. LFP-noname: vs
+  FPCC 124 / 93 (p = 0.008), vs TriCoCo 156 / 72, rank ratio 0.65 [0.58, 0.73], p < 0.0001 both.
+- LFP is ahead of TriCoCo and FPCC on all six projects in per-bug F1, and best of all compared methods in pooled F1 (descriptive; next: tech2 0.407,
+  cov_sim 0.389). On fresh, pooled F1 was weak (3.10), so both must be reported.
+- Limits: same six projects as the training bugs (unseen projects: see 3.6); names help here (0.557 vs 0.499), so the name threat applies; EVANS'
+  published 68.2 is above our 67.0 and could not be reproduced, so no claim against it.
+- Per-bug F1 here counts a bug with neither CC tests nor predictions as 1; `results/sota_test` uses 0, hence FPCC 0.453 here and 0.419 there.
+
 ## 4. Running things
 
 - Python: `work/method/.venv/bin/python`, run from `experiments/method/`.
@@ -419,3 +441,4 @@ Training on dev + fresh instead of dev does not help on the 76 dev bugs (0.582 v
 | 2026-12-20 | LFP-2 (joint training on fault and CC labels) on dev + fresh | **negative**, not adopted; 3.16 |
 | 2026-12-20 | LFP-C (learned decision stage) and more training data on dev + fresh | **negative**, not adopted; 3.17 |
 | 2026-12-20 | Hypotheses for frozen LFP on the v1.2 test bugs written before the run | `paper/preregistration_fresh.md` addendum 7, `lfp_test_eval.py`; `results/lfp_dev_v12/` is in-sample (code check) |
+| 2026-12-20 | Frozen LFP run once on the 302 v1.2 test bugs | **all six hypotheses confirmed**; per-bug F1 0.557 vs TriCoCo 0.357 and FPCC 0.453; median rank 9 vs Ochiai 19; 3.18 |
