@@ -103,3 +103,22 @@ Reading fixed in advance, from the 95 % bootstrap interval of the geometric mean
 - Route A alone does not support "two steps are worse", since it mixes the extra step with a weaker ranker.
 The same table without Closure (the project shared with the training data) is reported next to it.
 Run once; a crash may be repaired only if the repair does not touch models, thresholds or metrics.
+
+# Addendum 7: frozen LFP on the Defects4J v1.2 test bugs (written 2026-12-20, before any LFP model is run on them)
+
+State of knowledge: on these bugs the results of FPCC, TriCoCo, EVANS, the label-free baselines, Ochiai and DStar **are known** (303 bugs). **No LFP model
+has been run on them**; only the LFP input files were built (110 files, no method output printed). LFP was designed after the competitors' test
+results had been seen. The six projects are the ones LFP was trained on (other bugs of them), so this set says nothing about unseen projects.
+
+Frozen, unchanged since addendum 3: `lfp_frozen.json` (LFP, LFP-noname; trained on the 76 dev bugs) and, since addendum 4, "spectra logit" of
+`lfp_learned_frozen.json`. Three later ideas were developed on dev + fresh and rejected there, so nothing new is tested: joint training on fault and CC
+labels (LFP-2), a learned decision stage (LFP-C), and training on dev + fresh instead of dev. Code: `lfp_test_eval.py` at the commit that adds this text.
+
+Hypotheses, the same six as in addendum 3 (two-sided Wilcoxon over bugs, Holm over the six), for LFP and for LFP-noname:
+1. per-bug F1 of CC detection vs FPCC-F1; 2. per-bug F1 vs TriCoCo (released decision); 3. rank of the first faulty line vs Ochiai (log rank).
+Everything else is descriptive: spectra-only LFP, EVANS (our completion, not a faithful reproduction), the dev-threshold variants, pooled F1, per-project
+tables, and F1 from averaged P and R per project as in the papers, next to the published numbers.
+
+Bugs without LFP input (Mockito-15: its failing tests cover no candidate point) are left out of the main comparison and listed. Sensitivity analysis: they
+count as "LFP predicts no CC test" in F1, and as the Ochiai rank in FL.
+Run once; a crash may be repaired only if the repair does not touch models, thresholds or metrics. All outcomes are reported.

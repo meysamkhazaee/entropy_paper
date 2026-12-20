@@ -1,0 +1,10 @@
+LFP-C development, 244 bugs (v1.2 dev + fresh), nested leave-one-project-out. F1_noCC: bugs without CC tests; F1_big: > 100 CC tests. p: Wilcoxon, uncorrected.
+
+| variant    | decision   |   bugs |   F1_perbug |   F1_pooled |   F1_noCC |   F1_1_100 |   F1_big |   F1_dev | vs threshold +/- (p)   |
+|:-----------|:-----------|-------:|------------:|------------:|----------:|-----------:|---------:|---------:|:-----------------------|
+| LFP        | threshold  |    244 |       0.521 |       0.445 |     0.077 |      0.598 |    0.496 |    0.52  | nan                    |
+| LFP        | logit      |    244 |       0.443 |       0.311 |     0.038 |      0.487 |    0.504 |    0.451 | 45/125 (6.78e-08)      |
+| LFP        | gbm        |    244 |       0.443 |       0.317 |     0.038 |      0.486 |    0.507 |    0.46  | 53/126 (1.21e-06)      |
+| LFP-noname | threshold  |    244 |       0.469 |       0.419 |     0.077 |      0.536 |    0.451 |    0.412 | nan                    |
+| LFP-noname | logit      |    244 |       0.414 |       0.297 |     0.038 |      0.44  |    0.52  |    0.405 | 50/138 (2.44e-06)      |
+| LFP-noname | gbm        |    244 |       0.401 |       0.271 |     0.115 |      0.445 |    0.404 |    0.398 | 45/140 (1.37e-07)      |

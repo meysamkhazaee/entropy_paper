@@ -339,12 +339,18 @@ TriCoCo and EVANS results. Nothing tuned there; FPCC keeps its frozen point. Ave
 - FPCC vs TriCoCo per bug: 184 better, 76 worse (bugs with CC tests), p < 0.0001; it is also above TriCoCo's published mean.
 - EVANS cannot be reproduced here either: even the best threshold per bug, chosen with the true labels, stays below the published value.
 - Totals still differ from the TriCoCo paper (510,710 tests, 870 failing, 102,765 CC vs 333,018 / 5,045 / 58,524), so this is not the papers' input. Our TriCoCo
-  is lower than published on 5 of 6 projects; report both numbers and do not claim that the published ones are wrong.
+  is lower than published on 4 of 6 projects (Time 13 vs 58) and 1-3 points higher on Math and Mockito; report both numbers and do not claim that the published ones are wrong.
 
 ### 3.16 LFP-2: posterior also trained on CC labels (19-20 Dec, development): no gain, not adopted
 `lfp2.py`, `results/lfp2_cv_LFP.txt`. 247 bugs (v1.2 dev + fresh, which is development data from now on), leave-one-project-out, 13 projects. Adding
 lam * cross-entropy of the CC labels to the training loss: per-bug F1 0.545 (lam 0 = LFP), 0.550 (lam 1, p = 0.09), 0.545 (lam 3); FL unchanged.
 Bugs without CC tests 0.17 -> 0.21. The linear posterior has no room for this; the single threshold is the weak point.
+
+### 3.17 LFP-C: learned decision stage instead of one threshold (20 Dec, development): worse, not adopted
+`lfp_cal.py`, `results/lfp_cal_cv.txt`. A logit or gradient-boosted model on p(t) and bug context, nested leave-one-project-out, 244 bugs (3 without passing
+tests left out): per-bug F1 0.521 (single threshold), 0.443 (logit), 0.443 (GBM); LFP-noname 0.469, 0.414, 0.401 (p < 0.0001 each). It did not repair
+the bugs without CC tests either. Note: with nested thresholds LFP itself is 0.521, against 0.539 with LFP's usual tau selection on the same bugs.
+Training on dev + fresh instead of dev does not help on the 76 dev bugs (0.582 vs 0.622, p = 0.45). **LFP stays as frozen on 16 Dec.**
 
 ## 4. Running things
 
@@ -411,3 +417,5 @@ Bugs without CC tests 0.17 -> 0.21. The linear posterior has no room for this; t
 | 2026-12-19 | Second related-work search; LFP-2 (posterior trained on fault and CC labels) started on dev + fresh; v1.2 test inputs being built | nothing new beyond A1-A17 / D1-D8; CORE's test-code semantics overlap with our name features; `paper/related_work_matrix.md` E; `lfp2.py`, `lfp_build_test.py` |
 | 2026-12-20 | Public-coverage comparison finished | FPCC 59.4 vs TriCoCo 44.1 (published 55.2); EVANS not reproducible even with an oracle threshold (67.2 vs 68.2 published); 3.15 |
 | 2026-12-20 | LFP-2 (joint training on fault and CC labels) on dev + fresh | **negative**, not adopted; 3.16 |
+| 2026-12-20 | LFP-C (learned decision stage) and more training data on dev + fresh | **negative**, not adopted; 3.17 |
+| 2026-12-20 | Hypotheses for frozen LFP on the v1.2 test bugs written before the run | `paper/preregistration_fresh.md` addendum 7, `lfp_test_eval.py`; `results/lfp_dev_v12/` is in-sample (code check) |
