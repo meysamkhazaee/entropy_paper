@@ -322,6 +322,30 @@ Ratio = rank(direct) / rank(two steps), geometric mean, 95 % bootstrap interval;
 5. LFP-noname is better than LFP on bugs with several failing tests and with many CC tests; LFP is better with 1-10 CC tests.
 6. 35 of 150 fresh bugs with CC tests have F1 < 0.2: few CC tests (median share 0.03 vs 0.17), larger test suites (321 vs 202 passing), fault outside the top 10 in 18.
 
+### 3.15 TriCoCo, EVANS and FPCC on public Defects4J coverage (finished 20 Dec)
+Coverage of others (GZoltar, fault-localization.cs.washington.edu), `uw_build.py`, `uw_eval.py`, `results/uw/`. 368 of 395 bugs built, 350 usable, 348 with
+TriCoCo and EVANS results. Nothing tuned there; FPCC keeps its frozen point. Averaged like the papers (F1 from averaged P and R, mean of six projects):
+
+| Method | mean of projects | mean per-bug F1 |
+|---|---|---|
+| **FPCC** | **59.4** | **48.0** |
+| TriCoCo, our re-implementation | 44.1 | 35.8 |
+| TriCoCo, published | 55.2 | |
+| EVANS, ours (released rule) / every unlabelled test = CC | 18.2 / 40.9 | 17.0 / 35.2 |
+| EVANS, per-bug oracle threshold | 67.2 | 62.3 |
+| EVANS, published | 68.2 | |
+| all passing = CC | 41.2 | 35.7 |
+
+- FPCC vs TriCoCo per bug: 184 better, 76 worse (bugs with CC tests), p < 0.0001; it is also above TriCoCo's published mean.
+- EVANS cannot be reproduced here either: even the best threshold per bug, chosen with the true labels, stays below the published value.
+- Totals still differ from the TriCoCo paper (510,710 tests, 870 failing, 102,765 CC vs 333,018 / 5,045 / 58,524), so this is not the papers' input. Our TriCoCo
+  is lower than published on 5 of 6 projects; report both numbers and do not claim that the published ones are wrong.
+
+### 3.16 LFP-2: posterior also trained on CC labels (19-20 Dec, development): no gain, not adopted
+`lfp2.py`, `results/lfp2_cv_LFP.txt`. 247 bugs (v1.2 dev + fresh, which is development data from now on), leave-one-project-out, 13 projects. Adding
+lam * cross-entropy of the CC labels to the training loss: per-bug F1 0.545 (lam 0 = LFP), 0.550 (lam 1, p = 0.09), 0.545 (lam 3); FL unchanged.
+Bugs without CC tests 0.17 -> 0.21. The linear posterior has no room for this; the single threshold is the weak point.
+
 ## 4. Running things
 
 - Python: `work/method/.venv/bin/python`, run from `experiments/method/`.
@@ -343,13 +367,7 @@ Ratio = rank(direct) / rank(two steps), geometric mean, 95 % bootstrap interval;
 
 - EVANS: plan as if the authors never answer (owner, 2026-12-17; `paper/outline.md`, section 4). Whether the e-mail was sent is
   not recorded here; the paper may mention it only if it was.
-- **Running:** TriCoCo / EVANS / FPCC on the public GZoltar coverage of Defects4J v1.2 (fault-localization.cs.washington.edu). Service
-  `efl-uw`, script `work/method/pipeline/uw.sh` (download, `uw_build.py`, `uw_eval.py fpcc`, training, `uw_eval.py sota`), done when
-  `state/uw.done` exists; results in `results/uw/`. Fault labels: `fld.tsv` of the Defects4J instrumenter. First check there: do
-  the totals match the 333,018 tests / 58,524 CC tests of the TriCoCo paper?
-  **Checked 2026-12-17: they do not.** 363 of 395 bugs built, 345 usable (the download of 32 failed with connection errors: all 27 Time bugs, Mockito-34 to -38; to be retried when `efl-uw` ends): 497,870 tests, 850 failing, 100,550 CC (paper, 395 bugs: 333,018 /
-  5,045 / 58,524). So this is not the papers' exact input, and the run cannot settle the EVANS gap by itself. FPCC there: mean of five projects
-  62.1 (published TriCoCo 55.2, EVANS 68.2, over six projects). TriCoCo / EVANS training on the 345 bugs is running.
+- Public GZoltar coverage: finished 2026-12-20, see 3.15.
 - Final v1.2 and Siemens tables for TriCoCo and EVANS: done (pipeline ended 2026-12-18; `results/sota_{dev,test,siemens,all}/`). The final dev selection changed `sota_frozen.json` (TriCoCo-dev 0.05 -> 0.003, EVANS-dev 0.0001 -> 0); the fresh run is not affected (it reads `lfp_frozen.json`). v1.2 test, 303 bugs, per-bug F1: FPCC 0.419, TriCoCo 0.313 (147 / 70, p_holm < 0.0001), TriCoCo-dev 0.336, EVANS 0.062, EVANS-dev 0.290. Siemens, 97 versions: FPCC 0.783, TriCoCo 0.372, EVANS 0.365, EVANS-dev 0.672. No CC treatment improves Ochiai on v1.2 test.
 - Paper: draft research questions, structure and the list of missing experiments are in `paper/outline.md`; the owner
   approved the central claim on 2026-12-17. Venue open, no text written.
@@ -391,3 +409,5 @@ Ratio = rank(direct) / rank(two steps), geometric mean, 95 % bootstrap interval;
 | 2026-12-19 | RQ5 breakdown by failing / CC tests, size and project (post hoc) | LFP fails on bugs without CC tests (flags tests in 19 of 21) and under-flags huge Closure bugs; beats TriCoCo in every other group; 3.14 |
 | 2026-12-19 | Pipeline finished: final v1.2 test and Siemens tables of TriCoCo / EVANS / FPCC | same picture as interim; FPCC beats TriCoCo per bug on both; section 6 |
 | 2026-12-19 | Second related-work search; LFP-2 (posterior trained on fault and CC labels) started on dev + fresh; v1.2 test inputs being built | nothing new beyond A1-A17 / D1-D8; CORE's test-code semantics overlap with our name features; `paper/related_work_matrix.md` E; `lfp2.py`, `lfp_build_test.py` |
+| 2026-12-20 | Public-coverage comparison finished | FPCC 59.4 vs TriCoCo 44.1 (published 55.2); EVANS not reproducible even with an oracle threshold (67.2 vs 68.2 published); 3.15 |
+| 2026-12-20 | LFP-2 (joint training on fault and CC labels) on dev + fresh | **negative**, not adopted; 3.16 |

@@ -1,0 +1,7 @@
+LFP-2 development: 247 bugs (v1.2 dev + fresh), leave-one-project-out over 13 projects; tau from the training projects. F1_noCC: bugs without CC tests; F1_big: bugs with > 100 CC tests. p: Wilcoxon, uncorrected.
+
+| variant   |   lam |   bugs |   F1_perbug |   F1_pooled |   F1_noCC |   F1_big |     MFR |   median |   Top5 |   Top10 | F1 vs lam 0 +/- (p)   | rank vs lam 0 +/- (p)   |
+|:----------|------:|-------:|------------:|------------:|----------:|---------:|--------:|---------:|-------:|--------:|:----------------------|:------------------------|
+| LFP       |     0 |    247 |       0.545 |       0.448 |     0.172 |    0.534 | 100.39  |       12 |     89 |     114 | nan                   | nan                     |
+| LFP       |     1 |    247 |       0.55  |       0.468 |     0.207 |    0.547 |  99.871 |       12 |     90 |     113 | 70/44 (0.0939)        | 45/37 (0.432)           |
+| LFP       |     3 |    247 |       0.545 |       0.458 |     0.172 |    0.53  | 101.407 |       12 |     86 |     116 | 67/57 (0.282)         | 58/53 (0.397)           |

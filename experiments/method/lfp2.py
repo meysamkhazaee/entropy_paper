@@ -93,6 +93,16 @@ def fit2(T, cols, l2=.1, lam=1.0, steps=400, cap=150, seed=0):
 
 def fold(job):
     v, lam, h = job
+    f = L.CACHE / "lfp2_folds" / f"{v}_{lam}_{h}.pkl"      # resumable after an interruption
+    if f.exists():
+        return pickle.load(open(f, "rb"))
+    out = _fold(v, lam, h)
+    f.parent.mkdir(exist_ok=True)
+    pickle.dump(out, open(f, "wb"))
+    return out
+
+
+def _fold(v, lam, h):
     cols = SETS[v]
     tr, te = [d for d in D if d["project"] != h], [d for d in D if d["project"] == h]
     pi = fit2(tr, cols, lam=lam)

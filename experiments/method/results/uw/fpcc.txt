@@ -1,0 +1,18 @@
+bugs 368, usable 350; totals {'tests': 510710, 'failing': 870, 'CC': 102765}, paper (395 bugs) {'tests': 333018, 'failing': 5045, 'CC': 58524}
+not usable: Chart-13 Chart-23 Closure-28 Closure-31 Closure-62 Closure-63 Closure-70 Closure-119 Closure-132 Lang-21 Lang-23 Lang-25 Lang-29 Lang-56 Lang-58 Math-12 Math-104 Mockito-8
+
+## all bugs (350): F1 from averaged P and R per project, their mean, and mean per-bug F1
+                               Chart  Closure     Lang     Math  Mockito     Time    mean  per-bug
+FPCC-F1                         62.6     55.6     72.1     59.3     60.9     45.3    59.3     47.7
+cov_sim                         53.6     46.2     72.3     57.3     51.0     38.3    53.1     45.1
+all passing = CC                32.4     37.9     43.2     50.9     47.2     36.4    41.3     36.0
+TriCoCo PUBLISHED               71.0     48.0     64.0     46.0     44.0     58.0    55.2
+EVANS PUBLISHED                 71.0     68.0     67.0     75.0     76.0     52.0    68.2
+
+## bugs with CC tests (310): F1 from averaged P and R per project, their mean, and mean per-bug F1
+                               Chart  Closure     Lang     Math  Mockito     Time    mean  per-bug
+FPCC-F1                         73.8     58.4     75.6     70.1     64.9     45.3    64.7     51.6
+cov_sim                         61.7     48.5     79.7     68.9     54.4     38.3    58.6     49.6
+all passing = CC                33.6     39.8     47.5     62.2     50.4     36.4    45.0     39.9
+TriCoCo PUBLISHED               71.0     48.0     64.0     46.0     44.0     58.0    55.2
+EVANS PUBLISHED                 71.0     68.0     67.0     75.0     76.0     52.0    68.2
