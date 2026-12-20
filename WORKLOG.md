@@ -380,7 +380,11 @@ CORE / DEFACC report 79-84 % mean F1, far above LFP (67.0) and TriCoCo (55.2). T
 cross-validation; the unit of the folds is not stated. `lfp_protocol.py`: the same random forest on the same 11 coverage features
 reaches per-bug F1 **0.411 with folds over bugs and 0.851 with folds over tests** (pooled 0.317 / 0.974); one forest per bug on raw
 coverage, folds over tests: 0.697 / 0.992. So these numbers are not comparable with detectors that get no label of the target bug.
-It does not prove how CORE was evaluated. The paper says so (draft 5.1) and no longer calls TriCoCo the state of the art without this qualification.
+**CORE read later the same day** (PDF from the owner, plus the public code): tests of all bugs pooled, balanced to 50 % CC, folds over tests;
+the released scripts (`EFCIdentify.py`, `EFCIdentify2.py`) train on the true CC labels of other passing tests of the evaluated bug. With this
+set-up (`lfp_protocol.py core`, 5 samples) the simple forest gets a mean project F1 of 0.97 with folds over tests and 0.63-0.67 over bugs.
+Seen but not in the paper: in CORE's Table 2 the precision and recall of RF (e.g. Closure 20 % / 100 %) imply far more false positives than
+the balanced set has non-CC tests, so these baselines were probably evaluated on unbalanced data. CORE itself was not run by us. The paper says so (draft 5.1) and no longer calls TriCoCo the state of the art without this qualification.
 
 ## 4. Running things
 
@@ -453,3 +457,4 @@ It does not prove how CORE was evaluated. The paper says so (draft 5.1) and no l
 | 2026-12-20 | English paper draft 1 written (about 7,000 words, all sections, Tables 1-9, Figure 1); run time measured on 39 v1.2 test bugs | `paper/draft.md`, `paper/fig1_overview.svg`, `lfp_time.py`, `results/lfp_runtime.txt`; main tables compared with the result files; tuned variants of TriCoCo and EVANS are reported too. Open: full texts of CORE / DEFACC, references marked C, archive with DOI, venue and authors |
 | 2026-12-20 | Post hoc check on bugs with CC tests only, so the F1 convention for bugs without CC tests plays no role | LFP and LFP-noname still beat TriCoCo and FPCC on both held-out sets (p_holm <= 0.003); `lfp_withcc.py`, `results/lfp_withcc.txt` |
 | 2026-12-20 | References completed from Crossref (CORE author list corrected); DEFACC read; effect of test-level folds measured on dev | 3.19; `lfp_protocol.py`, `results/lfp_dev_protocol_{ab,c}.txt`; draft 5.1, 6, 7, 8 revised. Open: full text of CORE, authors of reference 7 |
+| 2026-12-20 | CORE full text and code read; its data set-up reproduced on dev with a simple forest; authors added to the draft | 3.19, draft 5.1 with new Table 7 (later tables renumbered), `results/lfp_dev_protocol_core.txt`. Open: name spelling (Khazaei / Khazaee Sabor), e-mails, venue |

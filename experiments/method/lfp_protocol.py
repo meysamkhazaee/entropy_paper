@@ -2,7 +2,9 @@
 
 Same features and same random forest, 10 folds made either (a) over bugs or (b) over tests, so that labelled tests of the
 evaluated bug are in the training data. (c) one forest per bug on its raw coverage, folds over its tests.
-Labels of passing tests only. usage: lfp_protocol.py ab | c   -> results/lfp_dev_protocol_<part>.txt"""
+Labels of passing tests only. core: the same comparison with CORE's data set-up (ASE 2024, section 4.1): tests of all bugs pooled, non-CC tests sampled down to
+the number of CC tests, also in the test folds.
+usage: lfp_protocol.py ab | c | core   -> results/lfp_dev_protocol_<part>.txt"""
 import sys
 import time
 from concurrent.futures import ProcessPoolExecutor
@@ -71,6 +73,21 @@ if __name__ == "__main__":
             for a, t in sp:
                 q[t] = RandomForestClassifier(n_jobs=6, **HP).fit(X[a], y[a]).predict(X[t]) == 1
             out.append(summary(name + ", same 11 features", Y, [q[g == i] for i in range(len(R))]))
+    elif PART == "core":
+        P = np.array([r[0].split("-")[0] for r in R])[g]
+        for s in range(5):                                  # repeated sampling
+            rng = np.random.default_rng(s)
+            k = np.sort(np.r_[np.flatnonzero(y == 1), rng.choice(np.flatnonzero(y == 0), y.sum(), replace=False)])
+            Xk, yk, gk, pk = X[k], y[k], g[k], P[k]
+            for name, sp in (("bugs", GroupKFold(10).split(Xk, yk, gk)), ("tests", KFold(10, shuffle=True, random_state=s).split(Xk))):
+                q = np.zeros(len(yk), bool)
+                for a, t in sp:
+                    q[t] = RandomForestClassifier(n_jobs=6, **HP).fit(Xk[a], yk[a]).predict(Xk[t]) == 1
+                f = lambda m, q: 2 * (q & (yk == 1))[m].sum() / (q[m].sum() + yk[m].sum())
+                al = np.ones(len(yk), bool)
+                out.append(f"seed {s}, balanced, folds over {name}: F1 {f(al, q):.3f}, mean of projects "
+                           f"{np.mean([f(pk == u, q) for u in np.unique(pk)]):.3f}; every passing test: {f(al, al):.3f}, "
+                           f"{np.mean([f(pk == u, al) for u in np.unique(pk)]):.3f}")
     else:
         out.append(summary("(c) folds over the tests of each bug, raw coverage", Y, [r[3] for r in R]))
     Path(f"results/lfp_dev_protocol_{PART}.txt").write_text("\n".join(out) + "\n")

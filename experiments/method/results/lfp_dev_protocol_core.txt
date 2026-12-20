@@ -1,0 +1,11 @@
+75 dev bugs, 95613 passing tests, 12473 CC
+seed 0, balanced, folds over bugs: F1 0.498, mean of projects 0.664; every passing test: 0.667, 0.538
+seed 0, balanced, folds over tests: F1 0.986, mean of projects 0.970; every passing test: 0.667, 0.538
+seed 1, balanced, folds over bugs: F1 0.491, mean of projects 0.667; every passing test: 0.667, 0.545
+seed 1, balanced, folds over tests: F1 0.986, mean of projects 0.973; every passing test: 0.667, 0.545
+seed 2, balanced, folds over bugs: F1 0.483, mean of projects 0.662; every passing test: 0.667, 0.543
+seed 2, balanced, folds over tests: F1 0.986, mean of projects 0.974; every passing test: 0.667, 0.543
+seed 3, balanced, folds over bugs: F1 0.521, mean of projects 0.630; every passing test: 0.667, 0.541
+seed 3, balanced, folds over tests: F1 0.985, mean of projects 0.973; every passing test: 0.667, 0.541
+seed 4, balanced, folds over bugs: F1 0.547, mean of projects 0.632; every passing test: 0.667, 0.539
+seed 4, balanced, folds over tests: F1 0.985, mean of projects 0.967; every passing test: 0.667, 0.539

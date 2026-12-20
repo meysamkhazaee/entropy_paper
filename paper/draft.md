@@ -1,5 +1,9 @@
 # One Posterior, Two Tasks: Detecting Coincidentally Correct Tests and Localizing Faults with a Fault Posterior Learned from Past Bugs
 
+**Meysam Khazaei**, **Saeed Parsa**
+School of Computer Engineering, Iran University of Science and Technology, Tehran, Iran
+
+<!-- Authors: confirm spelling of the first name entry, affiliation, e-mails, ORCID and corresponding author. -->
 <!-- Draft 1, 2026-12-20. [TODO ...] marks what is missing. Every number comes from a file in experiments/method/results/ (map in Appendix A). -->
 
 ## Abstract
@@ -226,9 +230,20 @@ Pooled F1 tells a different story on the two sets. LFP is best on V1-test. On V2
 | EVANS (ours) | 32.5 | 12.4 | 24.9 | 26.8 | 8.5 | 14.3 | 19.9 |
 | EVANS (published) | 71 | 68 | 67 | 75 | 76 | 52 | 68.2 |
 
-**Detectors trained on CC labels.** Higher values have been published for detectors that learn from labelled tests. In the evaluation of DEFACC [16], CORE [15] has a mean F1 of 79.2 over the six projects, and 84.0 with DEFACC's data augmentation. We do not compare with them, because they solve an easier problem: they are fully supervised, and the evaluation uses 10-fold cross-validation without stating whether the tests of one bug stay in the same fold. If they do not, the training data contain labelled tests of the evaluated bug, which reveal where its fault is. With coverage as the only input, the EVANS authors report an F1 of only 34–41 % for CORE [6].
+**Detectors trained on CC labels.** CORE [15] reports a mean F1 of 79.2 over the six projects, and 84.0 when DEFACC [16] augments its training data. These values answer a different question, because CORE is trained on CC labels of tests of the bug it is evaluated on. According to the paper, the tests of all 395 bugs are pooled, non-CC tests are sampled down to the number of CC tests, and the result is split into ten equal folds of tests. The scripts in the public artifact follow another procedure, which also uses such labels: for each evaluated bug, a separate coverage network is trained on the true CC labels of a part of its passing tests and applied to the rest. To obtain these labels, one must know where the fault is. With coverage as the only input, the EVANS authors measured an F1 of only 34–41 % for CORE [6].
 
-To see how much the folds matter, we trained one random forest on 11 simple coverage features of each test (75 Dev bugs, post hoc). With folds over bugs, its mean per-bug F1 is 0.411. With folds over tests, the same forest and features reach 0.851, and a pooled F1 of 0.974 instead of 0.317. This does not show how CORE was evaluated. It shows that F1 values are comparable only if the target bug is equally unlabelled in both evaluations, as it is for LFP, TriCoCo and EVANS.
+We measured how much such a design matters, with one random forest on 11 simple coverage features of each test (75 Dev bugs, post hoc; Table 7).
+
+**Table 7.** The same classifier and features under different evaluation designs (Dev). Balanced: non-CC tests sampled as in the CORE paper, range over five samples.
+
+| Design | Folds over bugs | Folds over tests | Every passing test |
+|---|---|---|---|
+| All tests, per-bug F1 | 0.411 | 0.851 | – |
+| All tests, pooled F1 | 0.317 | 0.974 | – |
+| Balanced, pooled F1 | 0.48–0.55 | 0.99 | 0.67 |
+| Balanced, mean of project F1 | 0.63–0.67 | 0.97 | 0.54 |
+
+Labelled tests of the target bug are enough to make a trivial classifier look almost perfect. Balancing alone also raises the F1. F1 values are therefore comparable only if the target bug is equally unlabelled in both evaluations, as it is for LFP, TriCoCo and EVANS. We did not run CORE under our protocol, so we make no statement about how it would perform there.
 
 **Independent coverage data.** To rule out that our traces favour our methods, we repeated the comparison on public GZoltar coverage of Defects4J v1.2 [13] (348 bugs). LFP was not run there. FPCC, with its frozen constants, reaches a mean of 59.4 and TriCoCo 44.1. The route through a fault posterior thus also holds on coverage that we did not produce. These data overlap with our Dev bugs and differ from the input of the TriCoCo paper in the number of tests.
 
@@ -236,7 +251,7 @@ To see how much the folds matter, we trained one random forest on 11 simple cove
 
 ### 5.2 RQ2: fault localization
 
-**Table 7.** Rank of the first faulty line.
+**Table 8.** Rank of the first faulty line.
 
 | Method | V1-test (302 bugs): mean / median | Top-1 / 3 / 5 / 10 | V2-fresh (165 bugs): mean / median | Top-1 / 3 / 5 / 10 |
 |---|---|---|---|---|
@@ -257,9 +272,9 @@ The comparison with learned formula combinations is secondary and mixed. On Dev,
 
 ### 5.3 RQ3: one posterior or two steps?
 
-We compare direct ranking by LFP with pipelines that first treat the CC tests LFP detects. Route A then applies DStar. Its thresholds were tuned on Dev, where relabelling never helped; Route A therefore has no relabelling row in Table 8. Route B recomputes all spectra features and applies a version of LFP's ranker trained on bugs treated in the same way. Only Route B isolates the effect of the CC step, because both sides use the same kind of ranker. Since Dev had suggested a tie, we fixed an equivalence margin of [0.80, 1.25] for the rank ratio before the run.
+We compare direct ranking by LFP with pipelines that first treat the CC tests LFP detects. Route A then applies DStar. Its thresholds were tuned on Dev, where relabelling never helped; Route A therefore has no relabelling row in Table 9. Route B recomputes all spectra features and applies a version of LFP's ranker trained on bugs treated in the same way. Only Route B isolates the effect of the CC step, because both sides use the same kind of ranker. Since Dev had suggested a tie, we fixed an equivalence margin of [0.80, 1.25] for the rank ratio before the run.
 
-**Table 8.** Direct ranking against two steps on V2-fresh (secondary). A ratio below 1 favours direct ranking.
+**Table 9.** Direct ranking against two steps on V2-fresh (secondary). A ratio below 1 favours direct ranking.
 
 | Treatment of detected CC tests, then ranker | Rank ratio direct / two steps | $p_{Holm}$ | Equivalent |
 |---|---|---|---|
@@ -291,7 +306,7 @@ With the *true* CC labels, the same pipeline would improve the rank by a factor 
 
 **Unseen projects.** Without Closure, V2-fresh contains only projects that are absent from training (137 bugs). LFP reaches 0.531 and LFP-noname 0.541 there, against 0.477 for FPCC, and mean ranks of 85.7 and 89.3 against 97.5 for Ochiai (post hoc, uncorrected $p \le 0.005$).
 
-**Table 9.** Per-bug F1 on V2-fresh by the number of CC tests (post hoc, descriptive).
+**Table 10.** Per-bug F1 on V2-fresh by the number of CC tests (post hoc, descriptive).
 
 | CC tests of the bug | Bugs | LFP | LFP-noname | TriCoCo | Every passing test |
 |---|---|---|---|---|---|
@@ -380,15 +395,15 @@ Code, frozen models, the committed hypotheses, per-bug results and a log of all 
 
 | Text | File under `experiments/method/results/` |
 |---|---|
-| Tables 4–7, V1-test | `lfp_test_v12/summary.md` |
-| Tables 4, 5, 7, V2-fresh; unseen projects | `lfp_fresh/summary.md`, `lfp_fresh_sota/`, `lfp_fresh/seen_unseen.txt`, `lfp_fresh/pooled_uncertainty.txt` |
+| Tables 4–6 and 8, V1-test | `lfp_test_v12/summary.md` |
+| Tables 4, 5, 8, V2-fresh; unseen projects | `lfp_fresh/summary.md`, `lfp_fresh_sota/`, `lfp_fresh/seen_unseen.txt`, `lfp_fresh/pooled_uncertainty.txt` |
 | Public coverage | `uw/sota.txt` |
 | Learned formula combinations | `lfp_fresh_learned_frozen/`, `lfp_dev_learned.txt` |
 | Generative posteriors | `lfp_fresh_bayes_frozen/`, `lfp_dev_bayes.txt` |
-| Table 8 | `lfp_fresh_rq3_frozen/summary.md`, `changed_only.txt` |
-| Table 9, limits | `lfp_fresh_rq5/summary.md` |
+| Table 9 | `lfp_fresh_rq3_frozen/summary.md`, `changed_only.txt` |
+| Table 10, limits | `lfp_fresh_rq5/summary.md` |
 | Failed attempts | `lfp2_cv_LFP.txt`, `lfp_cal_cv.txt`, `lfp_dev_ef1.txt` |
-| Folds over bugs or tests | `lfp_dev_protocol_ab.txt` |
+| Table 7 | `lfp_dev_protocol_ab.txt`, `lfp_dev_protocol_core.txt` |
 | Bugs with CC tests only | `lfp_withcc.txt` |
 | Run time | `lfp_runtime.txt` |
 | Weights, thresholds | `../lfp_frozen.json`, `../frozen.json` |
