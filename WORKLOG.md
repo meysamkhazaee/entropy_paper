@@ -19,7 +19,7 @@ without CC labels on the target bug. Task 2 is fault localization (FL): rank the
 | EFL of the thesis (n-gram cross-entropy + clustering) | On Siemens about as good as "every passing test is CC"; order information does not help CC detection |
 | FPCC (coverage-based fault posterior, label-free) | Better than TriCoCo on our traces (v1.2 test); no FL gain |
 | Flaky tests (sequence models) | Beats published baselines in part, never beats the stack trace |
-| **LFP (learned fault posterior)**, current method | Confirmed on the fresh set: better than FPCC in per-bug CC F1 and better than Ochiai in FL, also without names (3.6). Pooled F1 is still below simple baselines |
+| **LFP (learned fault posterior)**, current method | Confirmed on the fresh set (3.6) and on the v1.2 test bugs (3.18): better than TriCoCo and FPCC in per-bug CC F1 and better than Ochiai in FL, also without names. Pooled F1 is best on v1.2 test but below simple baselines on the fresh set |
 
 **Working rules of the owner**
 - Answer in Persian. Commit only when asked; one-line commit messages; no AI attribution or co-author lines.
@@ -396,9 +396,9 @@ exist for 305, competitor results for 303; Mockito-15 has no candidate point (se
 - EVANS: plan as if the authors never answer (owner, 2026-12-17; `paper/outline.md`, section 4). Whether the e-mail was sent is
   not recorded here; the paper may mention it only if it was.
 - Public GZoltar coverage: finished 2026-12-20, see 3.15.
-- Final v1.2 and Siemens tables for TriCoCo and EVANS: done (pipeline ended 2026-12-18; `results/sota_{dev,test,siemens,all}/`). The final dev selection changed `sota_frozen.json` (TriCoCo-dev 0.05 -> 0.003, EVANS-dev 0.0001 -> 0); the fresh run is not affected (it reads `lfp_frozen.json`). v1.2 test, 303 bugs, per-bug F1: FPCC 0.419, TriCoCo 0.313 (147 / 70, p_holm < 0.0001), TriCoCo-dev 0.336, EVANS 0.062, EVANS-dev 0.290. Siemens, 97 versions: FPCC 0.783, TriCoCo 0.372, EVANS 0.365, EVANS-dev 0.672. No CC treatment improves Ochiai on v1.2 test.
+- Final v1.2 and Siemens tables for TriCoCo and EVANS: done (pipeline ended 2026-12-18; `results/sota_{dev,test,siemens,all}/`). The final dev selection changed `sota_frozen.json` (TriCoCo-dev 0.05 -> 0.003, EVANS-dev 0.0001 -> 0); the fresh run is not affected (it reads `lfp_frozen.json`). v1.2 test, 303 bugs, per-bug F1: FPCC 0.419, TriCoCo 0.313 (147 / 70, p_holm < 0.0001), TriCoCo-dev 0.336, EVANS 0.062, EVANS-dev 0.290. (These values score an empty prediction on a bug without CC tests as 0; 3.18 and the paper score it as 1, like the authors' script: 0.452, 0.356, 0.352, 0.164, 0.300 on the same 303 bugs.) Siemens, 97 versions: FPCC 0.783, TriCoCo 0.372, EVANS 0.365, EVANS-dev 0.672. No CC treatment improves Ochiai on v1.2 test.
 - Paper: draft research questions, structure and the list of missing experiments are in `paper/outline.md`; the owner
-  approved the central claim on 2026-12-17. Venue open, no text written.
+  approved the central claim on 2026-12-17. English draft 1 is in `paper/draft.md` (2026-12-20). Venue open.
 - RQ3 (with the control) is done on the fresh set as a secondary result (3.13).
 - **Novelty:** JBI-FPPD (Nov 2026, product lines) already derives a false-pass decision from a fault posterior. "First" cannot be claimed. Narrower
   claim proposed in `paper/outline.md`, section 5; a generative-posterior baseline at test level is done on dev (3.11) and fresh (3.12).
@@ -442,3 +442,5 @@ exist for 305, competitor results for 303; Mockito-15 has no candidate point (se
 | 2026-12-20 | LFP-C (learned decision stage) and more training data on dev + fresh | **negative**, not adopted; 3.17 |
 | 2026-12-20 | Hypotheses for frozen LFP on the v1.2 test bugs written before the run | `paper/preregistration_fresh.md` addendum 7, `lfp_test_eval.py`; `results/lfp_dev_v12/` is in-sample (code check) |
 | 2026-12-20 | Frozen LFP run once on the 302 v1.2 test bugs | **all six hypotheses confirmed**; per-bug F1 0.557 vs TriCoCo 0.357 and FPCC 0.453; median rank 9 vs Ochiai 19; 3.18 |
+| 2026-12-20 | English paper draft 1 written (about 7,000 words, all sections, Tables 1-9, Figure 1); run time measured on 39 v1.2 test bugs | `paper/draft.md`, `paper/fig1_overview.svg`, `lfp_time.py`, `results/lfp_runtime.txt`; main tables compared with the result files; tuned variants of TriCoCo and EVANS are reported too. Open: full texts of CORE / DEFACC, references marked C, archive with DOI, venue and authors |
+| 2026-12-20 | Post hoc check on bugs with CC tests only, so the F1 convention for bugs without CC tests plays no role | LFP and LFP-noname still beat TriCoCo and FPCC on both held-out sets (p_holm <= 0.003); `lfp_withcc.py`, `results/lfp_withcc.txt` |

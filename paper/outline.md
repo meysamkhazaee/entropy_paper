@@ -170,6 +170,7 @@ baseline and answers the question "why learn the posterior?".
 | 4b | Test-level adaptation of a generative fault posterior (JBI-FPPD / BARINEL style) as a baseline: **done 2026-12-17** (dev: LFP better, but not in CC with spectra alone; fresh, secondary: LFP better in both tasks, also with spectra alone; WORKLOG 3.11, 3.12). Report both sets and the result without Closure | novelty, RQ1 | done |
 | 5 | Breakdown by number of failing tests and of CC tests; inspect the bugs that pull pooled F1 down: **done 2026-12-19** (WORKLOG 3.14) | RQ5 | done |
 | 6 | Frozen LFP on the v1.2 test bugs: **done 2026-12-20**, all six hypotheses confirmed (WORKLOG 3.18). Main result next to the fresh set; the public-coverage comparison (3.15) supports FPCC vs TriCoCo | RQ1, RQ2 | done |
+| 7 | English draft 1: **written 2026-12-20**, `paper/draft.md`; open points are marked TODO and C there | all | done |
 | 7 | Run time of LFP and the baselines | discussion | recommended |
 
 Before items 2 and 6 are run on held-out bugs, their settings are written down and committed, and they are reported as

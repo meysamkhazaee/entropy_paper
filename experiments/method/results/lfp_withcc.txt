@@ -1,0 +1,10 @@
+V1-test: EVANS 0.071, EVANS-dev 0.327, FPCC-F1 0.475, FPCC-FL 0.383, LFP 0.570, LFP spectra only 0.529, LFP-noname 0.535, TriCoCo 0.355, TriCoCo-dev 0.381, all_pass 0.335, core_all 0.158, cov_sim 0.430, tech1 0.387, tech2 0.409
+  LFP vs TriCoCo: 267 bugs, better 164 worse 53, mean difference 0.215, p 2e-16, Holm over 4 7.8e-16
+  LFP-noname vs TriCoCo: 267 bugs, better 156 worse 67, mean difference 0.180, p 1.3e-11, Holm over 4 3.8e-11
+  LFP vs FPCC-F1: 267 bugs, better 147 worse 62, mean difference 0.094, p 6.9e-08, Holm over 4 1.4e-07
+  LFP-noname vs FPCC-F1: 267 bugs, better 122 worse 89, mean difference 0.059, p 0.0028, Holm over 4 0.0028
+V2-fresh: FPCC-F1 0.481, LFP 0.568, LFP-noname 0.573, all_pass 0.395, cov_sim 0.514, evans 0.037, evans-dev 0.365, names-only 0.530, tech1 0.422, tech2 0.462, TriCoCo 0.357, tricoco-dev 0.382
+  LFP vs TriCoCo: 147 bugs, better 89 worse 29, mean difference 0.211, p 5.8e-09, Holm over 4 2.3e-08
+  LFP-noname vs TriCoCo: 147 bugs, better 86 worse 33, mean difference 0.216, p 1.3e-08, Holm over 4 4e-08
+  LFP vs FPCC-F1: 147 bugs, better 69 worse 37, mean difference 0.087, p 3.8e-05, Holm over 4 7.7e-05
+  LFP-noname vs FPCC-F1: 147 bugs, better 67 worse 44, mean difference 0.092, p 0.00032, Holm over 4 0.00032
