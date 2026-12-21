@@ -34,6 +34,7 @@ def main():
         else:
             D.append(r)
     rows += [("-".join(f.parts[-3:-1]), f.read_text()) for f in SRC.glob("bugs/*/*/failed.txt")]
+    L.CACHE.mkdir(parents=True, exist_ok=True)
     pickle.dump(D, open(L.CACHE / "bugsinpy.pkl", "wb"), protocol=4)
     if not ds:
         return print(len(ps), "feature files;", len(D), "eligible bugs")
