@@ -20,6 +20,7 @@ pip install -q -e "/src$OPT" || pip install -q -e /src || pip install -q --no-de
 python -c 'import pytest,sys; sys.exit(int(pytest.__version__.split(".")[0]) < 3)' || pip install -q 'pytest<7'
 python -c 'import mock' 2>/dev/null || pip install -q 'mock<5'
 python -c 'import pytest_mock' 2>/dev/null || { python -c 'import pytest,sys; sys.exit(int(pytest.__version__.split(".")[0]) < 5)' && pip install -q --no-deps 'pytest-mock<3.7' || pip install -q --no-deps 'pytest-mock<2'; }
+grep -qs -- 'getoption("--reactor")' /src/conftest.py && { python -c 'import pytest_twisted' 2>/dev/null || pip install -q 'pytest-twisted<1.14'; }
 cd /tmp && cp /efl/efltrace.c . && gcc -O2 -shared -fPIC $(python3-config --includes) efltrace.c -o /env/lib/python$V/site-packages/efltrace.so
 cp /efl/eflplug.py /env/lib/python$V/site-packages/
 python -c 'import efltrace, eflplug' 2>&1 | grep -v EFL_LOG

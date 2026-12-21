@@ -86,7 +86,7 @@ def trees(p, i, d):
     root = d / "fixed" / TEST_ROOT.get(p, "tests")                             # data files that the fix added for its tests
     for f in root.rglob("*") if root.is_dir() else ():
         g = d / "buggy" / f.relative_to(d / "fixed")
-        if f.is_file() and f.suffix != ".py" and not g.exists():
+        if f.is_file() and not TEST_FILE.search(str(f.relative_to(d / "fixed"))) and not g.exists():
             g.parent.mkdir(parents=True, exist_ok=True)
             shutil.copy(f, g)
     if p == "black":
@@ -116,15 +116,19 @@ def environment(p, i, d, ver):
     shutil.rmtree(d / "env", ignore_errors=True)
     (d / "env").mkdir()
     (W / "pipcache").mkdir(exist_ok=True)
+    before = d / "tree_before.json"
+    if not before.exists():
+        before.write_text(json.dumps([str(f.relative_to(d / "buggy")) for f in (d / "buggy").rglob("*")]))
     docker(ver, ["-v", f"{d}/buggy:/src", "-v", f"{d}/env:/env", "-v", f"{d}/req.txt:/req.txt:ro", "-v", f"{HERE}:/efl:ro", "-v", f"{W}/pipcache:/pip",
                  "-e", "PIP_CACHE_DIR=/pip", "-e", f"EXTRA={' '.join(extra)}", "-e", f"PRETEND={PRETEND.get(p, '1.0.0')}", "-e", f"OPT={OPT.get(p, '')}",
                  "-e", f"V={ver}"], ["bash", "/efl/build_env.sh"], True, d / "env.log", 2400, f"bip-env-{p}-{i}")
     if not (d / "env" / "ok").exists():
         raise RuntimeError("environment could not be built")
-    # files that the build put into the tree (egg-info, compiled modules) are also needed by the fixed version
+    # files that the build put into the tree (egg-info, version files, compiled modules) are also needed by the fixed version
+    old = set(json.loads(before.read_text()))
     for f in (d / "buggy").rglob("*"):
         r = f.relative_to(d / "buggy")
-        if f.is_file() and (f.suffix == ".so" or ".egg-info" in str(r)) and not (d / "fixed" / r).exists():
+        if f.is_file() and str(r) not in old and r.parts[0] != "build" and not (d / "fixed" / r).exists():
             (d / "fixed" / r).parent.mkdir(parents=True, exist_ok=True)
             shutil.copy(f, d / "fixed" / r)
 
@@ -302,6 +306,8 @@ def one(key):
     d.mkdir(parents=True, exist_ok=True)
     if (d / "failed.txt").exists():
         return "failed: " + (d / "failed.txt").read_text()
+    if not (W / "repos" / f"{p}.ok").exists():
+        return "waiting for the repository"
     inf = info(p, i)
     ver = ".".join(inf["python_version"].split(".")[:2])
     trees(p, i, d)
