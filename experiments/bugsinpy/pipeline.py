@@ -317,7 +317,8 @@ def one(key):
         raise RuntimeError("no Python source file in the patch")
     environment(p, i, d, ver)
     root = TEST_ROOT.get(p, "tests")
-    trig = [f for f in inf["test_file"].replace("\r", "").split(";") if TEST_FILE.search(f)]
+    trig = [f for f in inf["test_file"].replace("\r", "").split(";") if TEST_FILE.search(f)] or \
+        [f for f in inf["test_file"].replace("\r", "").split(";") if f.endswith(".py")]
     every = sorted(str(f.relative_to(d / "buggy")) for f in (d / "buggy" / root).rglob("*.py"))
     files = trig + [f for f in every if TEST_FILE.search(f) and f not in trig and f not in OFFLINE.get(p, ())]
     (d / "runs").mkdir(exist_ok=True)
