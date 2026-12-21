@@ -43,14 +43,14 @@ def code():
         sys.exit(f"{d} exists; move it away first")
     d.mkdir(parents=True)
     skip = {"cap.sh", "ndev.sh", "watch_extract.sh", "extract_sched.sh", "extract_all.sh"}
-    for f in git("ls-files", "experiments/method").split("\n"):
+    for f in git("ls-files", "experiments/method", "experiments/bugsinpy").split("\n"):
         if f and Path(f).name not in skip:
             (d / f).parent.mkdir(parents=True, exist_ok=True)
             shutil.copy(R / f, d / f)
-    for n in ("lfp_fresh", "lfp_fresh_sota", "lfp_test_v12"):
+    for n in ("lfp_fresh", "lfp_fresh_sota", "lfp_test_v12", "lfp_bugsinpy", "lfp_bugsinpy_sota"):
         shutil.copytree(R / "experiments/method/results" / n, d / "expected" / n)
     (d / "paper").mkdir()
-    for f in ("preregistration.md", "preregistration_fresh.md", "fresh_population.json"):
+    for f in ("preregistration.md", "preregistration_fresh.md", "preregistration_bugsinpy.md", "fresh_population.json"):
         shutil.copy(R / "paper" / f, d / "paper" / f)
     sub = R / "benchmarks_datasets" / "defects4j_instrumenter"
     for f in git("ls-files", cwd=sub).split("\n"):
@@ -58,7 +58,7 @@ def code():
             t = d / "tools/defects4j_instrumenter" / f
             t.parent.mkdir(parents=True, exist_ok=True)
             shutil.copy(sub / f, t)
-    for p in (R / "work/method/sota/defects4j").rglob("*.npz"):
+    for p in [q for b in ("defects4j", "bugsinpy") for q in (R / "work/method/sota" / b).rglob("*.npz")]:
         t = d / p.relative_to(R)
         t.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy(p, t)
@@ -68,9 +68,9 @@ def code():
     (d / "PROVENANCE.txt").write_text(
         f"Built from commit {git('rev-parse', 'HEAD').strip()}; instrumenter at commit {git('rev-parse', 'HEAD', cwd=sub).strip()}.\n\n"
         "Commits that changed hypotheses, frozen models or held-out results (newest first):\n\n"
-        + git("log", "--format=%H  %ad  %s", "--date=iso", "--", "paper/preregistration.md", "paper/preregistration_fresh.md",
+        + git("log", "--format=%H  %ad  %s", "--date=iso", "--", "paper/preregistration.md", "paper/preregistration_fresh.md", "paper/preregistration_bugsinpy.md",
               *[f"experiments/method/{x}" for x in ("frozen.json", "lfp_frozen.json", "lfp_learned_frozen.json", "lfp_bayes_frozen.json",
-                                                    "lfp_rq3_frozen.json", "results/lfp_fresh", "results/lfp_test_v12")]))
+                                                    "lfp_rq3_frozen.json", "results/lfp_fresh", "results/lfp_test_v12", "results/lfp_bugsinpy", "results/bugsinpy_excluded.csv")]))
     bad = [(str(p.relative_to(d)), m.group(0)) for p in d.rglob("*") if p.is_file() and (m := PRIVATE.search(content(p)))]
     print("private strings:", bad or "none")
     files = sorted(p for p in d.rglob("*") if p.is_file())
@@ -118,9 +118,10 @@ def clean(p):
 
 
 def features():
-    """617 bugs; the pilot trace of Cli-12 in features_full is left out (the bug belongs to V2-fresh)."""
-    return sorted(p for k in ("features_full", "features_fresh") for p in (R / "work/method" / k / "defects4j").glob("*/v*.npz")
-                  if not (k == "features_full" and p.parent.name == "Cli"))
+    """617 Java and 231 Python bugs; the pilot trace of Cli-12 in features_full is left out (the bug belongs to V2-fresh)."""
+    return sorted(p for k in ("features_full", "features_fresh", "features_bugsinpy") for p in (R / "work/method" / k).glob("[bd]*/*/v*.npz")
+                  if p.parent.parent.name in ("defects4j", "bugsinpy")
+                  and not (k == "features_full" and p.parent.name == "Cli"))
 
 
 def data():

@@ -1,0 +1,27 @@
+198 bugs; 198 with TriCoCo; missing [] ; rankable 191
+rerun identical: True
+
+Primary hypotheses (two-sided Wilcoxon, Holm over six)
+LFP vs FPCC F1: n 198, 0.661 vs 0.597, better 60 worse 25, difference 0.063 [0.023, 0.105], p 0.00029, Holm 0.0012
+LFP vs TriCoCo F1: n 198, 0.661 vs 0.567, better 65 worse 36, difference 0.094 [0.034, 0.152], p 0.0017, Holm 0.005
+LFP vs Ochiai rank: n 191, 56.997 vs 58.508, better 100 worse 38, rank ratio 0.714 [0.637, 0.797], p on log ranks 4.2e-09, p 2.9e-06, Holm 1.8e-05
+LFP-noname vs FPCC F1: n 198, 0.576 vs 0.597, better 47 worse 50, difference -0.021 [-0.067, 0.024], p 0.63, Holm 1
+LFP-noname vs TriCoCo F1: n 198, 0.576 vs 0.567, better 58 worse 57, difference 0.009 [-0.059, 0.078], p 0.88, Holm 1
+LFP-noname vs Ochiai rank: n 191, 53.822 vs 58.508, better 102 worse 55, rank ratio 0.763 [0.687, 0.843], p on log ranks 7.7e-07, p 9.2e-05, Holm 0.00046
+
+Bugs with CC tests only
+LFP 0.713 vs tricoco 0.530: n 140, better 65 worse 29, p 2.3e-06
+LFP 0.713 vs FPCC-F1 0.595: n 140, better 60 worse 21, p 2.8e-06
+LFP-noname 0.622 vs tricoco 0.530: n 140, better 58 worse 46, p 0.036
+LFP-noname 0.622 vs FPCC-F1 0.595: n 140, better 47 worse 42, p 0.33
+
+Per-bug F1 by number of CC tests
+method   LFP  LFP-noname  FPCC-F1  tricoco  all_pass  bugs
+n_cc                                                      
+0       0.53        0.47     0.60     0.66      0.07    58
+1-10    0.73        0.56     0.59     0.67      0.18    70
+11-100  0.67        0.63     0.60     0.45      0.41    51
+>100    0.76        0.81     0.60     0.24      0.53    19
+
+Mean over projects: F1 {'LFP': 0.611, 'LFP-noname': 0.526, 'names-only': 0.578, 'FPCC-F1': 0.561}
+CC tests 8537 ; share of the five largest bugs 0.319

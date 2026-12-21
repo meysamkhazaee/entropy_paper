@@ -1,12 +1,12 @@
 {
   "title": "LFP: learned fault posterior for coincidental correctness detection and fault localization (replication package)",
   "upload_type": "software",
-  "description": "<p>Code, frozen models, hypotheses fixed in advance, per-bug results, log of experiments and trace features of 617 Defects4J bugs for the paper <em>One Posterior, Two Tasks: Detecting Coincidentally Correct Tests and Localizing Faults with a Fault Posterior Learned from Past Bugs</em>.</p>",
+  "description": "<p>Code, frozen models, hypotheses fixed in advance, per-bug results, log of experiments and trace features of 617 Defects4J and 231 BugsInPy bugs for the paper <em>One Posterior, Two Tasks: Detecting Coincidentally Correct Tests and Localizing Faults with a Fault Posterior Learned from Past Bugs</em>.</p>",
   "creators": [
     {"name": "Khazaei, Meysam", "affiliation": "Iran University of Science and Technology"},
     {"name": "Parsa, Saeed", "affiliation": "Iran University of Science and Technology"}
   ],
-  "keywords": ["coincidental correctness", "fault localization", "Defects4J", "software testing"],
+  "keywords": ["coincidental correctness", "fault localization", "Defects4J", "BugsInPy", "software testing"],
   "license": "MIT",
   "version": "1.0.0"
 }

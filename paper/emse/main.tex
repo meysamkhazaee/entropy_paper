@@ -19,13 +19,13 @@
 \author[1]{\fnm{Saeed} \sur{Parsa}}\email{TODO@TODO}
 \affil[1]{\orgdiv{School of Computer Engineering}, \orgname{Iran University of Science and Technology}, \orgaddress{\city{Tehran}, \country{Iran}}}
 
-\abstract{\textbf{Context:} A passing test is coincidentally correct (CC) when it executes the faulty code and still passes. CC tests mislead spectrum-based fault localization. Recent detectors train a neural model on the tests of each faulty program to find them.
-\textbf{Objective:} We study the opposite direction. If we knew how likely each program point is to be faulty, the probability that a passing test is CC would follow directly.
-\textbf{Method:} We present LFP, a linear model that learns a probability distribution over the location of the fault (a fault posterior) from past bugs with known fixes. For a new bug, the mass that a test executes is its CC probability, and the mass of a line is its suspiciousness. The new bug needs no fault or CC label. We froze the model and our hypotheses before running it on two sets of Defects4J bugs.
-\textbf{Results:} On 302 bugs of Defects4J v1.2, LFP reaches a mean per-bug F1 of 0.557, against 0.357 for our re-implementation of TriCoCo, a neural detector that also needs no CC labels. It ranks the first faulty line at a median position of 9, against 19 for Ochiai. On bugs added later, mostly from unseen projects, the F1 values are 0.509 and 0.342. Treating detected CC tests before localization brings no relevant gain over ranking by the posterior.
-\textbf{Conclusion:} One small, interpretable model serves both tasks. It is weak on bugs without CC tests and on very large test suites in which nearly all passing tests are CC.}
+\abstract{\textbf{Context:} A passing test is coincidentally correct (CC) when it executes the faulty code and still passes. CC tests mislead spectrum-based fault localization. Recent detectors train a neural model per faulty program.
+\textbf{Objective:} We study the opposite direction: the probability that a passing test is CC follows from how likely each program point is to be faulty.
+\textbf{Method:} We present LFP, a linear model that learns a distribution over the fault location (a fault posterior) from past bugs with known fixes. For a new bug, the mass that a test executes is its CC probability, and the mass of a line is its suspiciousness. The new bug needs no label. We froze model and hypotheses before running them on two sets of Defects4J bugs and on Python bugs from BugsInPy.
+\textbf{Results:} On 302 bugs of Defects4J v1.2, LFP reaches a mean per-bug F1 of 0.557, against 0.357 for our re-implementation of the neural detector TriCoCo. It ranks the first faulty line at a median position of 9, against 19 for Ochiai. On later bugs, mostly from unseen projects, the F1 values are 0.509 and 0.342; on 198 Python bugs, 0.661 and 0.567. Without identifier names, LFP still wins on both Java sets; on Python, it ranks better than Ochiai but does not detect CC tests better than TriCoCo. Treating detected CC tests before localization brings no relevant gain.
+\textbf{Conclusion:} One small, interpretable model serves both tasks and carries over to another language. It is weak on bugs without CC tests.}
 
-\keywords{Coincidental correctness, Fault localization, Spectrum-based fault localization, Learning to rank, Defects4J, Software testing}
+\keywords{Coincidental correctness, Fault localization, Spectrum-based fault localization, Learning to rank, Defects4J, BugsInPy, Software testing}
 
 \maketitle
 
@@ -46,7 +46,7 @@ The paper makes the following contributions:
 \begin{enumerate}
 \item \textbf{A formulation} that obtains CC detection and line ranking from one fault posterior learned from past bugs (Section~\ref{sec:3}), and evidence that the route from posterior to CC tests does not depend on our particular features: posteriors learned from plain SBFL formulas also outperform TriCoCo.
 \item \textbf{LFP}, a small and interpretable model, with a variant, LFP-noname, that uses no identifier names.
-\item \textbf{An evaluation on 473 bugs with hypotheses fixed in advance.} Models, thresholds and hypotheses were committed to version control before each held-out run, and each run was made once. All six hypotheses hold on both sets.
+\item \textbf{An evaluation on 671 bugs in two languages with hypotheses fixed in advance.} Models, thresholds and hypotheses were committed to version control before each held-out run, and each run was made once. All six hypotheses hold on both Java sets. On Python, the three on LFP hold, and of the three on LFP-noname only the one on ranking.
 \item \textbf{An analysis of the usual two-step pipeline.} Treating detected CC tests before ranking is equivalent to ranking by the posterior directly when both sides use the same learned ranker. Perfect CC labels would help a lot, so the bottleneck is detection error.
 \item \textbf{A replication} of TriCoCo and EVANS on our traces and on public coverage data, including a negative result for EVANS.
 \end{enumerate}
@@ -181,6 +181,7 @@ To separate the value of the \emph{route} (Equation~(\ref{eq:2}) from the value 
 \item \textbf{RQ3 (one posterior or two steps).} Does detecting and treating CC tests before ranking improve on ranking by the posterior directly?
 \item \textbf{RQ4 (why it works).} Does learning the posterior pay, and which evidence contributes?
 \item \textbf{RQ5 (limits).} Does LFP work on projects absent from training, and on which bugs does it fail?
+\item \textbf{RQ6 (another language).} Does the model trained on Java bugs work, unchanged, on Python bugs?
 \end{itemize}
 
 \subsection{Bugs and traces}\label{sec:4-2}
@@ -195,6 +196,7 @@ Set & Source & Traced & Used & Passing / failing & CC tests & Role \\
 Dev & v1.2, 20 \% of each project & 77 & 76 & 95,613 / 159 & 12,473 & all training and tuning \\
 \textbf{V1-test} & v1.2, the other 80 \% & 311 & 302 & 450,135 / 753\textsuperscript{a} & 88,248 & held out \\
 \textbf{V2-fresh} & v2 bugs of 8 projects & 229 & 171 & 158,858 / 422 & 51,939 & held out \\
+\textbf{BugsInPy} & Python bugs of 12 projects & 231 & 198 & 72,308 / 400 & 8,537 & held out \\
 \botrule
 \end{tabular}
 \par\smallskip\raggedright \textsuperscript{a}The test counts include one bug without a candidate point (Mockito-15), which is excluded from the comparison.
@@ -206,11 +208,13 @@ We instrumented the classes relevant to each bug and ran the relevant tests, rec
 
 On V1-test, 305 bugs have LFP inputs and 303 have results of all competitors; 302 have both. Mockito-15 has no LFP input, because its failing tests cover no candidate point. Counting it as a failure of LFP changes none of the conclusions.
 
+\textbf{BugsInPy}~\citep{widyasari2020} contains real bugs of Python projects. We took all 244 bugs of 12 projects (ansible, black, cookiecutter, fastapi, httpie, luigi, sanic, scrapy, thefuck, tornado, tqdm, youtube-dl). We left out five projects before any run: pandas, matplotlib and spaCy, which need compiled extensions; Keras, which needs TensorFlow; and PySnooper, which uses the tracing interface itself. The definitions follow those for Java. The tests are those of all test files that load a file changed by the fix, and a point is a line on which a statement inside a function starts. Code that runs at import time has no points. A failing test must fail on the buggy and pass on the fixed version; tests that fail on both are excluded. Of the 244 bugs, 46 are not usable: 30 have a fix without a label (it only adds code or changes only import-time code), 12 have no failing test in our environment, three have failing tests that cover no candidate point, and one could not be installed. Seven of the 198 remaining bugs have no faulty line that can be ranked.
+
 \subsection{Compared methods}\label{sec:4-3}
 
 \paragraph{CC detection.}
 \begin{itemize}
-\item \textbf{TriCoCo}~\citep{xie2024tricoco}, re-implemented from the published code, with its released decision rule. As a check, we compared it with the published F1 on Defects4J v1.2 (Section~\ref{sec:5-1}). We also report it with a decision threshold tuned on Dev. On V2-fresh it did not finish on three Closure bugs within our limit of four hours per bug, so comparisons with it use 168 bugs.
+\item \textbf{TriCoCo}~\citep{xie2024tricoco}, re-implemented from the published code, with its released decision rule. As a check, we compared it with the published F1 on Defects4J v1.2 (Section~\ref{sec:5-1}). We also report it with a decision threshold tuned on Dev. On V2-fresh it did not finish on three Closure bugs within our limit of four hours per bug, so comparisons with it use 168 bugs. It finished on all bugs of BugsInPy.
 \item \textbf{EVANS}~\citep{liu2025evans}, our completion of the public artifact, also reported with a threshold tuned on Dev. We could not reproduce its published results and draw no conclusion about its merit (Section~\ref{sec:7}).
 \item \textbf{FPCC} (Section~\ref{sec:3-4}).
 \item \textbf{Label-free heuristics:} Tech-I and Tech-II~\citep{masri2010}, coverage similarity to the failing tests, and ``every passing test is CC''.
@@ -228,7 +232,7 @@ For localization, we use the rank of the first faulty line, with ties averaged: 
 
 \subsection{Hypotheses fixed in advance}\label{sec:4-5}
 
-For each held-out set, we committed the frozen models, thresholds, evaluation code and hypotheses to the repository before the run, and ran the evaluation once. The protocol is self-imposed; it was not registered with a third party. On both sets the six \textbf{primary hypotheses} are the same: LFP and LFP-noname each differ (1) from FPCC in per-bug F1, (2) from TriCoCo in per-bug F1, and (3) from Ochiai in the rank of the first faulty line. We use two-sided Wilcoxon signed-rank tests over bugs with Holm correction over the six.
+For each held-out set, we committed the frozen models, thresholds, evaluation code and hypotheses to the repository before the run, and ran the evaluation once. The protocol is self-imposed; it was not registered with a third party. On all three sets the six \textbf{primary hypotheses} are the same: LFP and LFP-noname each differ (1) from FPCC in per-bug F1, (2) from TriCoCo in per-bug F1, and (3) from Ochiai in the rank of the first faulty line. We use two-sided Wilcoxon signed-rank tests over bugs with Holm correction over the six.
 
 The order of events matters for reading the results:
 
@@ -238,6 +242,7 @@ The order of events matters for reading the results:
 \item The learned formula combinations, the generative posteriors and the comparison with two-step pipelines were added later. They were developed on Dev, frozen, and run once on V2-fresh, whose LFP results were then known. We call these results \textbf{secondary}.
 \item Three attempts to improve LFP, developed on Dev and V2-fresh, failed and were dropped (Section~\ref{sec:6}).
 \item The unchanged model of step 1 was run on V1-test (primary hypotheses). The competitors' results on V1-test had been known before LFP was designed.
+\item After all other experiments, the same model was run on BugsInPy (primary hypotheses). No method had been run on any of its bugs before.
 \end{enumerate}
 
 Confidence intervals are 95 \% bootstrap intervals over bugs.
@@ -331,7 +336,7 @@ Labelled tests of the target bug are enough to make a trivial classifier look al
 
 \paragraph{Independent coverage data.} To rule out that our traces favour our methods, we repeated the comparison on public GZoltar coverage of Defects4J v1.2~\citep{pearson2017} (348 bugs). LFP was not run there. FPCC, with its frozen constants, reaches a mean of 59.4 and TriCoCo 44.1. The route through a fault posterior thus also holds on coverage that we did not produce. These data overlap with our Dev bugs and differ from the input of the TriCoCo paper in the number of tests.
 
-\smallskip\noindent\fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule}{\textbf{RQ1.} LFP detects CC tests better than TriCoCo and a fixed-formula posterior on both held-out sets, with and without names. This holds for the typical bug. On V2-fresh, pooled over all tests, simple similarity is at least as good.}}\smallskip
+\smallskip\noindent\fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule}{\textbf{RQ1.} LFP detects CC tests better than TriCoCo and a fixed-formula posterior on both Java sets, with and without names. This holds for the typical bug. On V2-fresh, pooled over all tests, simple similarity is at least as good.}}\smallskip
 
 \subsection{RQ2: fault localization}\label{sec:5-2}
 
@@ -396,7 +401,7 @@ With the \emph{true} CC labels, the same pipeline would improve the rank by a fa
 
 \paragraph{Execution order contributes little.} On Dev, order features raised the F1 of the variant without names from 0.44 to 0.52 and did not improve its ranks. Adding them to the full model did not help. On the held-out sets, spectra-only LFP and LFP-noname are close in CC detection (0.494 and 0.499 on V1-test; 0.520 and 0.527 on V2-fresh).
 
-\smallskip\noindent\fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule}{\textbf{RQ4.} The step from a fault posterior to CC tests is the main factor: it works with learned, formula-based and generative posteriors. Learning adds to it on V2-fresh. Names help on V1-test and are not needed for the conclusions.}}\smallskip
+\smallskip\noindent\fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule}{\textbf{RQ4.} The step from a fault posterior to CC tests is the main factor: it works with learned, formula-based and generative posteriors. Learning adds to it on V2-fresh. Names help on V1-test and are not needed for the conclusions on the Java sets.}}\smallskip
 
 \subsection{RQ5: limits}\label{sec:5-5}
 
@@ -427,6 +432,59 @@ Table~\ref{tab:10} groups the bugs by their number of CC tests.
 
 \smallskip\noindent\fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule}{\textbf{RQ5.} LFP carries over to unseen projects. It fails on bugs without CC tests and misses most CC tests when nearly all passing tests are CC.}}\smallskip
 
+\subsection{RQ6: another language}\label{sec:5-6}
+
+\begin{table}[t]
+\caption{Results on BugsInPy (198 Python bugs; ranks on 191). The models, thresholds and constants are those fixed on Java bugs. Best value per column in bold (--: not applicable).}\label{tab:11}
+\footnotesize\centering\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Method & Per-bug F1 & Pooled F1 & Pooled P / R & Mean / med. rank & Top-1 / 3 / 5 / 10 \\
+\midrule
+\textbf{LFP} & \textbf{0.661} & \textbf{0.678} & 0.635 / 0.727 & 57.0 / \textbf{3.5} & 45 / \textbf{92} / \textbf{116} / \textbf{138} \\
+\textbf{LFP-noname} & 0.576 & 0.585 & 0.468 / 0.780 & \textbf{53.8} / 4 & \textbf{48} / 90 / 112 / 131 \\
+Names only & 0.632 & 0.598 & 0.576 / 0.622 & 81.9 / 7.5 & 21 / 56 / 75 / 108 \\
+FPCC & 0.597 & 0.566 & 0.575 / 0.557 & -- & -- \\
+TriCoCo & 0.567 & 0.418 & 0.738 / 0.292 & -- & -- \\
+TriCoCo, tuned on Dev & 0.527 & 0.447 & 0.654 / 0.339 & -- & -- \\
+Coverage similarity & 0.518 & 0.468 & 0.312 / 0.929 & -- & -- \\
+Tech-II & 0.497 & 0.467 & 0.320 / 0.865 & -- & -- \\
+Tech-I & 0.481 & 0.356 & 0.218 / 0.978 & -- & -- \\
+Every passing test & 0.241 & 0.211 & 0.118 / 1.000 & -- & -- \\
+EVANS (completed) & 0.325 & 0.146 & 0.329 / 0.094 & -- & -- \\
+EVANS, tuned on Dev & 0.254 & 0.214 & 0.123 / 0.831 & -- & -- \\
+DStar & -- & -- & -- & 58.5 / 6 & 20 / 67 / 91 / 126 \\
+Ochiai & -- & -- & -- & 58.5 / 6 & 20 / 66 / 90 / 126 \\
+\botrule
+\end{tabular}
+\par\smallskip\raggedright Tuned on Dev: decision threshold chosen on the Java development bugs. P / R: precision and recall.
+\end{table}
+
+\begin{table}[t]
+\caption{Primary hypotheses on BugsInPy. Effect: mean difference in per-bug F1, or geometric mean of the rank ratio (below 1 favours the first method). Holm correction over the six rows.}\label{tab:12}
+\footnotesize\centering
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Comparison & +/$-$ & Effect & $p_{\mathrm{Holm}}$ & Holds \\
+\midrule
+LFP vs TriCoCo, F1 & 65 / 36 & 0.094 [0.034, 0.152] & 0.0050 & yes \\
+LFP vs FPCC, F1 & 60 / 25 & 0.063 [0.023, 0.105] & 0.0012 & yes \\
+LFP vs Ochiai, rank & 100 / 38 & 0.71 [0.64, 0.80] & $<$0.0001 & yes \\
+LFP-noname vs TriCoCo, F1 & 58 / 57 & 0.009 [$-$0.059, 0.078] & 1 & no \\
+LFP-noname vs FPCC, F1 & 47 / 50 & $-$0.021 [$-$0.067, 0.024] & 1 & no \\
+LFP-noname vs Ochiai, rank & 102 / 55 & 0.76 [0.69, 0.84] & 0.0005 & yes \\
+\botrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:11} shows the results of all methods and Table~\ref{tab:12} the tests of the hypotheses. The three hypotheses on LFP hold. LFP detects CC tests better than TriCoCo and FPCC and places the faulty line higher than Ochiai, although it was trained on 76 Java bugs only. Its mean F1 is higher than that of TriCoCo in eight of the 12 projects and lower by at most 0.07 in the others. It also has the best pooled F1, which was its weak point on V2-fresh; here the test suites are smaller, and few bugs have more than 100 CC tests. The mean ranks of LFP and Ochiai are close, because a few bugs whose faulty line comes very late in the list dominate them; the gain is at the top of the list.
+
+\paragraph{Without names, detection is not better.} LFP-noname ranks lines better than Ochiai, but its per-bug F1 does not differ from that of TriCoCo or FPCC. Names alone, in contrast, reach 0.632. One possible explanation is the common convention of naming a Python test file after the module it tests. On this set, the advantage of LFP in CC detection therefore depends on informative test names, unlike on the Java sets.
+
+\paragraph{By number of CC tests.} TriCoCo is better than LFP on the 58 bugs without CC tests (0.66 vs 0.53), where predicting little is rewarded. LFP is better on bugs with 1--10 (0.73 vs 0.67), 11--100 (0.67 vs 0.45) and more than 100 CC tests (0.76 vs 0.24). On the 140 bugs with CC tests, the means are 0.713 for LFP, 0.622 for LFP-noname and 0.530 for TriCoCo (post hoc, descriptive).
+
+\smallskip\noindent\fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule}{\textbf{RQ6.} The unchanged LFP carries over from Java to Python in both tasks. Without names, only the gain in localization carries over.}}\smallskip
+
 \section{Discussion}\label{sec:6}
 
 \paragraph{Implications for research.} CC detectors are usually compared with each other as classifiers of tests. Our results suggest that a fault localizer whose scores can be read as probabilities is also a CC detector, and a strong baseline for dedicated ones. New detectors should be compared with the posterior of a simple ranker. Detectors that learn from CC labels should be evaluated with folds over bugs, since folds over tests can double the F1 (Section~\ref{sec:5-1}).
@@ -445,9 +503,9 @@ Table~\ref{tab:10} groups the bugs by their number of CC tests.
 
 \emph{Knowledge of the data.} The results of the competitors on V1-test were known when LFP was designed, and those of LFP on V2-fresh when the secondary experiments were designed. Models and settings were nevertheless chosen on Dev only.
 
-\paragraph{Construct validity.} \emph{Definition of CC.} Like recent detectors, we call every passing test that executes a faulty point CC, even if the fault could not have been triggered. \emph{Fault labels} come from the fixes, which may contain unrelated changes; pure omission faults are excluded where no label exists. \emph{Names} of failing tests may reveal the fault, because the tests are often written with the fix. All primary hypotheses therefore also use LFP-noname. \emph{Conventions.} The score for bugs without CC tests affects per-bug F1. We use the convention of the published evaluation script. As a check added afterwards, we repeated the four comparisons on the bugs that have CC tests, where the convention plays no role. All differences remain significant on both sets ($p_{\mathrm{Holm}} \le 0.003$): LFP reaches 0.570 against 0.355 for TriCoCo on V1-test (267 bugs) and 0.568 against 0.357 on V2-fresh (147 bugs).
+\paragraph{Construct validity.} \emph{Definition of CC.} Like recent detectors, we call every passing test that executes a faulty point CC, even if the fault could not have been triggered. \emph{Fault labels} come from the fixes, which may contain unrelated changes; pure omission faults are excluded where no label exists. \emph{Names} of failing tests may reveal the fault, because the tests are often written with the fix. All primary hypotheses therefore also use LFP-noname. On the Java sets its results lead to the same conclusions. On BugsInPy it does not outperform TriCoCo or FPCC in CC detection, so there we cannot rule out that LFP profits from names that would be less telling in practice. \emph{Conventions.} The score for bugs without CC tests affects per-bug F1. We use the convention of the published evaluation script. As a check added afterwards, we repeated the four comparisons on the bugs that have CC tests, where the convention plays no role. All differences remain significant on both Java sets ($p_{\mathrm{Holm}} \le 0.003$): LFP reaches 0.570 against 0.355 for TriCoCo on V1-test (267 bugs) and 0.568 against 0.357 on V2-fresh (147 bugs).
 
-\paragraph{External validity.} All bugs are from Java projects in Defects4J, most of them with one failing test. V1-test shares its projects with the training data; V2-fresh covers seven unseen projects, all of them Java libraries or tools.
+\paragraph{External validity.} The bugs come from two benchmarks of open-source projects in Java and Python, and most of them have one failing test. V1-test shares its projects with the training data; seven projects of V2-fresh and all of BugsInPy are unseen. The Python results rest on the 198 of 244 bugs that we could reproduce and label, and leave out projects with compiled extensions. The secondary comparisons (learned formulas, two-step pipelines, generative posteriors) were not repeated on Python.
 
 \paragraph{Conclusion validity.} Bugs of one project are not independent, and Wilcoxon tests ignore this. We report per-project values and results without Closure.
 
@@ -463,7 +521,7 @@ Table~\ref{tab:10} groups the bugs by their number of CC tests.
 
 \section{Conclusion}\label{sec:9}
 
-A passing test is coincidentally correct if it executes the fault, so a model of where the fault is also says which tests are coincidentally correct. We learned such a model from past bugs. On two held-out sets with 473 bugs in total, it detected CC tests better than TriCoCo and ranked faulty lines higher than Ochiai, under hypotheses fixed in advance. A separate detection step before localization brought no relevant gain with the same ranker, although perfect CC labels would. The open problem is calibration: recognizing bugs that have no CC tests at all, and bugs in which almost every passing test is one.
+A passing test is coincidentally correct if it executes the fault, so a model of where the fault is also says which tests are coincidentally correct. We learned such a model from past bugs. On three held-out sets with 671 bugs in Java and Python, it detected CC tests better than TriCoCo and ranked faulty lines higher than Ochiai, under hypotheses fixed in advance. Without identifier names, the gain in ranking held on all three sets, but the gain in detection only on the two Java sets. A separate detection step before localization brought no relevant gain with the same ranker, although perfect CC labels would. The open problem is calibration: recognizing bugs that have no CC tests at all, and bugs in which almost every passing test is one.
 
 \backmatter
 
@@ -477,7 +535,7 @@ A passing test is coincidentally correct if it executes the fault, so a model of
 
 \paragraph{Consent for publication} Not applicable.
 
-\paragraph{Data availability} Code, frozen models, the committed hypotheses, per-bug results and a log of all experiments, including failed ones, are available together with the traces and processed coverage data of all 617 traced bugs at TODO (Zenodo DOI).
+\paragraph{Data availability} Code, frozen models, the committed hypotheses, per-bug results and a log of all experiments, including failed ones, are available together with the traces and processed coverage data of all 848 traced bugs at TODO (Zenodo DOI).
 
 \paragraph{Author contributions} TODO
 

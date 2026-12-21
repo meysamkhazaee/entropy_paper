@@ -19,7 +19,7 @@ without CC labels on the target bug. Task 2 is fault localization (FL): rank the
 | EFL of the thesis (n-gram cross-entropy + clustering) | On Siemens about as good as "every passing test is CC"; order information does not help CC detection |
 | FPCC (coverage-based fault posterior, label-free) | Better than TriCoCo on our traces (v1.2 test); no FL gain |
 | Flaky tests (sequence models) | Beats published baselines in part, never beats the stack trace |
-| **LFP (learned fault posterior)**, current method | Confirmed on the fresh set (3.6) and on the v1.2 test bugs (3.18): better than TriCoCo and FPCC in per-bug CC F1 and better than Ochiai in FL, also without names. Pooled F1 is best on v1.2 test but below simple baselines on the fresh set |
+| **LFP (learned fault posterior)**, current method | Confirmed on the fresh set (3.6) and on the v1.2 test bugs (3.18): better than TriCoCo and FPCC in per-bug CC F1 and better than Ochiai in FL, also without names. Pooled F1 is best on v1.2 test but below simple baselines on the fresh set. On Python bugs (3.20) LFP holds in all three hypotheses; without names only the ranking gain holds |
 
 **Working rules of the owner**
 - Answer in Persian. Commit only when asked; one-line commit messages; no AI attribution or co-author lines.
@@ -35,6 +35,7 @@ without CC labels on the target bug. Task 2 is fault localization (FL): rank the
 | Defects4J v1.2 dev | 77 (76 eligible) | development, tuning | `work/d4j/results`, `work/method/features_full` |
 | Defects4J v1.2 test | 311 (306 eligible) | **used** for FPCC, TriCoCo, EVANS; not a clean test set any more | same |
 | Fresh: Defects4J v2 | 229 (171 eligible) | **used once** for LFP on 2026-12-16, rules in `paper/preregistration_fresh.md`; a further method needs other held-out data | `work/d4j_v2`, `work/method/features_fresh` |
+| BugsInPy (Python) | 231 traced (198 eligible) | **used once** for LFP on 2026-12-21, rules in `paper/preregistration_bugsinpy.md` | `work/bugsinpy`, `work/method/features_bugsinpy` |
 | Flaky tests (IDoFT) | ID: 27 test fixes; OD: 19 test fixes | secondary study, **used** | `work/flaky` |
 
 `work/` and `docs/` are gitignored: a fresh clone has the code, protocols and summary tables, not the traces.
@@ -386,6 +387,28 @@ set-up (`lfp_protocol.py core`, 5 samples) the simple forest gets a mean project
 Seen but not in the paper: in CORE's Table 2 the precision and recall of RF (e.g. Closure 20 % / 100 %) imply far more false positives than
 the balanced set has non-CC tests, so these baselines were probably evaluated on unbalanced data. CORE itself was not run by us. The paper says so (draft 5.1) and no longer calls TriCoCo the state of the art without this qualification.
 
+### 3.20 Frozen LFP on BugsInPy (21 Dec), hypotheses in `paper/preregistration_bugsinpy.md` (commit b23c82c), run once
+Third held-out set, Python. Pipeline `experiments/bugsinpy/`, features and inputs `lfp_bugsinpy.py`, evaluation `lfp_eval.py run bugsinpy [--sota]`, statistics
+`lfp_bugsinpy_stats.py`; results in `results/lfp_bugsinpy/`, `results/lfp_bugsinpy_sota/`, `results/lfp_bugsinpy_stats.txt`. 244 bugs, 231 traced, 198 eligible
+(140 with CC tests, 191 rankable). 46 excluded, reasons in `results/bugsinpy_excluded.csv`; the list was committed (719871d) before any method ran.
+
+| Method | per-bug F1 | pooled F1 | mean / median rank | Top-1 / 5 / 10 |
+|---|---|---|---|---|
+| **LFP** | **0.661** | **0.678** | 57.0 / 3.5 | 45 / 116 / 138 |
+| LFP-noname | 0.576 | 0.585 | 53.8 / 4 | 48 / 112 / 131 |
+| names only | 0.632 | 0.598 | 81.9 / 7.5 | 21 / 75 / 108 |
+| FPCC | 0.597 | 0.566 | | |
+| TriCoCo (dev threshold) | 0.567 (0.527) | 0.418 (0.447) | | |
+| coverage similarity | 0.518 | 0.468 | | |
+| EVANS (dev threshold), not reproduced | 0.325 (0.254) | 0.146 (0.214) | | |
+| Ochiai | | | 58.5 / 6 | 20 / 90 / 126 |
+
+- **Four of six primary hypotheses hold** (Holm over six). LFP: vs TriCoCo 65 / 36 (p = 0.005), vs FPCC 60 / 25 (p = 0.0012), rank ratio to Ochiai 0.71 [0.64, 0.80]
+  (p < 0.0001). LFP-noname: rank ratio 0.76 [0.69, 0.84] (p = 0.0005), but **no gain in CC F1** vs TriCoCo (58 / 57) or FPCC (47 / 50), Holm p = 1.
+- So on Python the CC-detection advantage depends on names (names alone 0.632), unlike on the two Java sets. "Names are not needed" may be claimed for Java only.
+- TriCoCo is better on the 58 bugs without CC tests (0.66 vs 0.53); LFP is better on all groups with CC tests.
+- Not repeated on Python: learned formula combinations, two-step pipelines, generative posteriors. The set is now **used**.
+
 ## 4. Running things
 
 - Python: `work/method/.venv/bin/python`, run from `experiments/method/`.
@@ -463,3 +486,4 @@ the balanced set has non-CC tests, so these baselines were probably evaluated on
 | 2026-12-20 | Zenodo package built and tested (not published) | `paper/artifact/` (builder, README, licences, `reproduce.sh`, `zenodo.json`); archives in `work/zenodo/`: code and results 5 MB, trace features 1.85 GB, raw traces 2.1 GB, 617 bugs. Unpacked in a new folder with a new Python environment: weights and thresholds identical, per-bug results of V2-fresh and V1-test identical. Left out: `fld.tsv` (no licence), public GZoltar coverage, authors' code, flaky-test work. Open: owner confirms the licences (MIT, CC BY 4.0), uploads and puts the DOI into `main.tex` |
 | 2026-12-20 | Word version of the paper | `python3 paper/emse/make_docx.py` -> `work/tex/main.docx` (generated from `main.tex`, which stays the master; needs `work/tools/pandoc` and the CSL file there). 15 pages in LibreOffice, not opened in Word itself. Schema check passed; all 367 decimal and thousands numbers before the references are the same as in the PDF. Open places are marked yellow. The style gives no DOI for conference papers and no URL for JBI-FPPD |
 | 2026-12-21 | Third held-out set started: BugsInPy (owner agreed) | Protocol `paper/preregistration_bugsinpy.md`, written before any method ran. New tracing pipeline in `experiments/bugsinpy/` (C line tracer, pytest plugin, one Docker container per bug, no network for tests), writes efl-dataset-v3; 244 bugs of 12 pure-Python projects. The older `benchmarks_datasets/bugsinpy_instrumenter` was not used (one process per test, v2 format). Run: `experiments/bugsinpy/run_all.sh` (unit `bip-all`, resumable), then `experiments/method/lfp_bugsinpy.py`, then `lfp_eval.py run bugsinpy` once. Pilot: cookiecutter-1 does not reproduce (its bug needs a non-UTF-8 locale) |
+| 2026-12-21 | BugsInPy finished and evaluated once; result added to the paper | 3.20: four of six hypotheses hold, the two on CC detection without names fail. `paper/emse/main.tex`: new RQ6 (Section 5.6, Tables 11 and 12), abstract, contributions, data, threats, conclusion. PDF 21 pages, Word 16 pages, all decimal numbers equal in both. Repaired before the evaluation, without method output: test files with unusual names (httpie-5, scrapy-26, scrapy-36 redone). Replication package extended with the Python bugs (848 bugs), still not published |

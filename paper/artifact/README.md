@@ -6,7 +6,7 @@ from Past Bugs*, Meysam Khazaei and Saeed Parsa.
 | File | Content |
 |---|---|
 | `lfp-artifact.zip` | code, frozen models, hypotheses, per-bug results, log of experiments, predictions of the compared detectors |
-| `lfp-data.zip` | coverage, execution counts, outcomes and fault labels of 617 Defects4J bugs |
+| `lfp-data.zip` | coverage, execution counts, outcomes and fault labels of 617 Defects4J and 231 BugsInPy bugs |
 | `lfp-traces.zip` | the sequence of executed points of every test of these bugs (needed for the execution-order features) |
 
 Extract all three into the same folder; they share the top-level directory `lfp-artifact/`.
@@ -23,6 +23,7 @@ With the other two archives:
 
     ./reproduce.sh fresh                   # LFP on V2-fresh
     ./reproduce.sh v12                     # LFP on V1-test
+    ./reproduce.sh python                  # LFP on BugsInPy
     ./reproduce.sh train                   # learn LFP again on the Dev bugs
 
 Each of these compares its output with the shipped results and prints `OK` or `DIFFERENT`. On a desktop computer (Linux,
@@ -35,6 +36,7 @@ about 11 GB to `work/method/lfp/`; these are Python pickles made by your own run
 |---|---|---|
 | Tables 4-6, 8, V1-test | `lfp_test_v12/` | `lfp_test_eval.py test` |
 | Tables 4, 5, 8, V2-fresh | `lfp_fresh/`, `lfp_fresh_sota/` | `lfp_eval.py`, `lfp_primary.py` |
+| Tables 11, 12, BugsInPy | `lfp_bugsinpy/`, `lfp_bugsinpy_sota/`, `lfp_bugsinpy_stats.txt`, `bugsinpy_excluded.csv` | `lfp_bugsinpy.py`, `lfp_eval.py`, `lfp_bugsinpy_stats.py` |
 | Table 7 | `lfp_dev_protocol_ab.txt`, `lfp_dev_protocol_core.txt` | `lfp_protocol.py` |
 | Table 9 | `lfp_fresh_rq3_frozen/` | `lfp_rq3_fresh.py`, `lfp_rq3_post.py` |
 | Table 10 | `lfp_fresh_rq5/` | `lfp_rq5.py` |
@@ -46,15 +48,15 @@ about 11 GB to `work/method/lfp/`; these are Python pickles made by your own run
 | Attempts that failed | `lfp2_cv_LFP.txt`, `lfp_cal_cv.txt`, `lfp_dev_ef1.txt` | `lfp2.py`, `lfp_cal.py`, `lfp_ef1.py` |
 
 - `experiments/method/lfp.py` holds the features and the model, `lfp_frozen.json` the frozen weights and thresholds.
-- `paper/preregistration.md` and `paper/preregistration_fresh.md` hold the hypotheses and their addenda. `PROVENANCE.txt` lists the
+- `paper/preregistration.md`, `paper/preregistration_fresh.md` and `paper/preregistration_bugsinpy.md` hold the hypotheses and their addenda. `PROVENANCE.txt` lists the
   commits that changed them, with dates. The protocol is self-imposed and was not registered with a third party.
 - `EXPERIMENT_LOG.md` describes all experiments on CC detection and localization, including the failed ones.
-- `tools/defects4j_instrumenter/` records the traces.
+- `tools/defects4j_instrumenter/` records the Java traces, `experiments/bugsinpy/` the Python traces (Docker is needed).
 
 ## Data format
 
 `work/method/features_full/` holds the v1.2 bugs (Dev and V1-test; `experiments/method/split.json` has the split) and
-`work/method/features_fresh/` the bugs of V2-fresh. There is one NumPy file per bug, read by `harness.load`:
+`work/method/features_fresh/` the bugs of V2-fresh, `work/method/features_bugsinpy/` those of BugsInPy. There is one NumPy file per bug, read by `harness.load`:
 
 | Array | Meaning |
 |---|---|
@@ -77,4 +79,4 @@ describes the format and `lfp_order.py` reads it. The instrumenter records such 
 
 ## Licence
 
-Code: MIT (`LICENSE`). Results and data: CC BY 4.0 (`LICENSE-DATA`). Test, class and method names come from the Defects4J projects.
+Code: MIT (`LICENSE`). Results and data: CC BY 4.0 (`LICENSE-DATA`). Test, class and method names come from the Defects4J and BugsInPy projects.
