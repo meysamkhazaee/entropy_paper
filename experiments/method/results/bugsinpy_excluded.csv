@@ -1,0 +1,47 @@
+bug,reason
+ansible-1,no fault label: unlabelled_insertion
+ansible-17,no fault label: unlabelled_insertion
+ansible-4,no fault label: import_time_code;unlabelled_insertion
+black-1,no test fails on the buggy and passes on the fixed version
+black-19,no fault label: unlabelled_insertion
+black-21,no test fails on the buggy and passes on the fixed version
+cookiecutter-1,no test fails on the buggy and passes on the fixed version
+fastapi-10,no fault label: unlabelled_insertion
+fastapi-14,no fault label: import_time_code
+fastapi-15,no fault label: unlabelled_insertion
+fastapi-8,failing tests cover no candidate point
+httpie-1,failing tests cover no candidate point
+httpie-2,no fault label: unlabelled_insertion
+httpie-3,no fault label: unlabelled_insertion
+httpie-4,no test fails on the buggy and passes on the fixed version
+luigi-21,no fault label: unlabelled_insertion
+luigi-32,no fault label: unlabelled_insertion
+sanic-2,no test fails on the buggy and passes on the fixed version
+sanic-4,environment could not be built
+sanic-5,no fault label: import_time_code
+scrapy-11,no test fails on the buggy and passes on the fixed version
+scrapy-12,no fault label: unlabelled_insertion
+scrapy-13,no fault label: import_time_code
+scrapy-28,no fault label: unlabelled_insertion
+scrapy-33,no test fails on the buggy and passes on the fixed version
+scrapy-5,no fault label: unlabelled_insertion
+scrapy-6,no fault label: unlabelled_insertion
+scrapy-7,no test fails on the buggy and passes on the fixed version
+scrapy-8,no fault label: unlabelled_insertion
+scrapy-9,no fault label: unlabelled_insertion
+thefuck-18,no fault label: unlabelled_insertion
+thefuck-24,failing tests cover no candidate point
+tornado-10,no fault label: unlabelled_insertion
+tornado-16,no fault label: unlabelled_insertion
+tornado-6,no fault label: import_time_code;unlabelled_insertion
+tornado-8,no fault label: unlabelled_insertion
+tornado-9,no fault label: unlabelled_insertion
+tqdm-3,no fault label: unlabelled_insertion
+tqdm-7,no fault label: import_time_code
+youtube-dl-17,no fault label: unlabelled_insertion
+youtube-dl-30,no fault label: unlabelled_insertion
+youtube-dl-36,no fault label: import_time_code
+youtube-dl-38,no test fails on the buggy and passes on the fixed version
+youtube-dl-39,no test fails on the buggy and passes on the fixed version
+youtube-dl-40,no test fails on the buggy and passes on the fixed version
+youtube-dl-42,no test fails on the buggy and passes on the fixed version
