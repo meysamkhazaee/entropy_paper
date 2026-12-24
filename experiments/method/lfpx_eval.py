@@ -10,7 +10,7 @@ import json
 import pickle
 import sys
 import warnings
-from concurrent.futures import ProcessPoolExecutor
+from multiprocessing import get_context
 from pathlib import Path
 
 import numpy as np
@@ -55,8 +55,9 @@ def one(ds):
 def build():
     (OUT / "v3new").mkdir(parents=True, exist_ok=True)
     ds = sorted((p.parent for p in TRACES.glob("*/v*/relevant/manifest.json")), key=lambda p: (p / "traces.bin.zst").stat().st_size)
-    with ProcessPoolExecutor(int(sys.argv[2]) if len(sys.argv) > 2 else 3, max_tasks_per_child=4) as ex:
-        list(ex.map(one, ds))
+    with get_context("spawn").Pool(int(sys.argv[2]) if len(sys.argv) > 2 else 3, maxtasksperchild=4) as pool:
+        for _ in pool.imap_unordered(one, ds):
+            pass
     pop = json.loads((H.EP / "paper/v3new_population.json").read_text())["bugs"]
     rows = []
     for b in pop:
