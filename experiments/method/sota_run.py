@@ -44,6 +44,8 @@ def one(p: str):
             return f"{p.parent.name}-{p.stem} not eligible"
         out = {}
         for name, fn in (("tricoco", S.tricoco), ("evans", S.evans)):
+            if name not in os.environ.get("SOTA_ONLY", "tricoco,evans").split(","):
+                continue
             t = time.time()
             pred, prob = fn(bug, return_prob=True) if name == "evans" else _tc(bug)
             out[f"{name}_pred"], out[f"{name}_prob"], out[f"{name}_sec"] = pred, prob, time.time() - t
@@ -51,7 +53,7 @@ def one(p: str):
         tmp = d.with_suffix(".tmp.npz")
         np.savez(tmp, **out)
         tmp.rename(d)
-        return f"{p.parent.name}-{p.stem} tc {out['tricoco_sec']:.0f}s ev {out['evans_sec']:.0f}s"
+        return f"{p.parent.name}-{p.stem} " + " ".join(f"{k} {v:.0f}s" for k, v in out.items() if k.endswith("_sec"))
     except Exception:
         return f"{p.parent.name}-{p.stem} ERROR {traceback.format_exc(limit=3)}"
 

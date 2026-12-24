@@ -409,6 +409,35 @@ Third held-out set, Python. Pipeline `experiments/bugsinpy/`, features and input
 - TriCoCo is better on the 58 bugs without CC tests (0.66 vs 0.53); LFP is better on all groups with CC tests.
 - Not repeated on Python: learned formula combinations, two-step pipelines, generative posteriors. The set is now **used**.
 
+### 3.21 LFP-R: revised model (24 Dec), development on all 750 used bugs
+
+The three held-out sets are used up, so Dev, V1-test, V2-fresh and BugsInPy are now development data (leave-one-project-out, 25 projects).
+A fourth set, V3-new (237 bugs: Collections, JacksonDatabind, JacksonXml, Jsoup), was fixed before tracing (`paper/preregistration_v3new.md`).
+
+**Diagnosis.** LFP-1 ranks the tests almost perfectly (median AUC 1.0; per-bug oracle threshold F1 0.927), so the loss is in where to cut.
+The best single faulty point explains the CC set (oracle 0.977).
+
+**Revised model.** Two conditional logits on the same 72 features: a *location* posterior (faulty points) for ranking and a *reach* posterior
+(trained on the expected F1 of the tests that run a point) for CC detection; the CC set is the one with the highest expected F1, without a threshold.
+
+| development, 750 bugs | per-bug F1 | median rank | Top-1 |
+|---|---|---|---|
+| LFP-R | 0.634 | 5 | 199 |
+| LFP-R-noname | 0.563 | 7 | 155 |
+| LFP-1, retrained | 0.578 | 7 | 118 |
+| direct classifier of tests (same evidence, CC labels of past bugs) | 0.542 | - | - |
+| FPCC / TriCoCo | 0.494 / 0.414 | - | - |
+| Ochiai | - | 12 | 56 |
+
+These are development numbers: settings were chosen on the same bugs. Full tables: `experiments/method/results/lfpx_lopo.txt`.
+
+**Negative or neutral:** boosted trees instead of the logit, context interactions, blends and extra reach features give no gain. Settings hardly matter
+(F1 0.62-0.64 for kappa 1-100, lambda .03-.1). Dropping any one feature group leaves F1 at 0.61-0.64; the extra name features matter most
+(0.613 without), then stack traces (0.620 without). Some reduced sets score up to 0.639, within noise; the registered model was not changed for that.
+
+**Mistake, repaired before any feature of V3-new was computed:** commit 41c482e is titled "Freeze LFP-R", but the freeze script had been cut off by a time limit
+and the commit holds no model file. The models were frozen and committed in the next commit; only then was feature extraction started.
+
 ## 4. Running things
 
 - Python: `work/method/.venv/bin/python`, run from `experiments/method/`.
@@ -488,3 +517,4 @@ Third held-out set, Python. Pipeline `experiments/bugsinpy/`, features and input
 | 2026-12-21 | Third held-out set started: BugsInPy (owner agreed) | Protocol `paper/preregistration_bugsinpy.md`, written before any method ran. New tracing pipeline in `experiments/bugsinpy/` (C line tracer, pytest plugin, one Docker container per bug, no network for tests), writes efl-dataset-v3; 244 bugs of 12 pure-Python projects. The older `benchmarks_datasets/bugsinpy_instrumenter` was not used (one process per test, v2 format). Run: `experiments/bugsinpy/run_all.sh` (unit `bip-all`, resumable), then `experiments/method/lfp_bugsinpy.py`, then `lfp_eval.py run bugsinpy` once. Pilot: cookiecutter-1 does not reproduce (its bug needs a non-UTF-8 locale) |
 | 2026-12-21 | BugsInPy finished and evaluated once; result added to the paper | 3.20: four of six hypotheses hold, the two on CC detection without names fail. `paper/emse/main.tex`: new RQ6 (Section 5.6, Tables 11 and 12), abstract, contributions, data, threats, conclusion. PDF 21 pages, Word 16 pages, all decimal numbers equal in both. Repaired before the evaluation, without method output: test files with unusual names (httpie-5, scrapy-26, scrapy-36 redone). Replication package extended with the Python bugs (848 bugs), still not published |
 | 2026-12-21 | Replication archives rebuilt with the 231 Python bugs and tested | Unpacked in a new folder (project Python environment, not a new one): `reproduce.sh python` starts from the trace features and gives per-bug results identical to the shipped ones. `fresh`, `v12` and `train` were not repeated after the rebuild. Not published |
+| 2026-12-24 | Method and novelty reviewed; LFP-R developed on the 750 used bugs; fourth held-out set fixed and traced; nine hypotheses registered | 3.21; `lfpx*.py`, `lfpx_frozen.json`, `paper/preregistration_v3new.md` part B |

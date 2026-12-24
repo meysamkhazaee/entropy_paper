@@ -169,7 +169,31 @@ The model is readable. In LFP, the largest weights belong to the similarity of t
 
 \subsection{A fixed-formula counterpart}\label{sec:3-4}
 
-To separate the value of the \emph{route} (Equation~(\ref{eq:2}) from the value of \emph{learning}, we also use FPCC, a posterior without learned weights. It sets $\pi(e) \propto \mathrm{rank}_{\mathrm{DStar}}(e)^{-1.25}$ over the points executed by every failing test and predicts CC if $p(t) \ge 0.3$. Its two constants were chosen on the development bugs.
+To separate the value of the \emph{route} (Equation~(\ref{eq:2})) from the value of \emph{learning}, we also use FPCC, a posterior without learned weights. It sets $\pi(e) \propto \mathrm{rank}_{\mathrm{DStar}}(e)^{-1.25}$ over the points executed by every failing test and predicts CC if $p(t) \ge 0.3$. Its two constants were chosen on the development bugs.
+
+\subsection{LFP-R: separate targets for the two readings}\label{sec:3-5}
+
+The results of LFP on the first three held-out sets (Sections~\ref{sec:5-1} to \ref{sec:5-6}) showed two weaknesses, and we revised the model after seeing them. First, one threshold for all bugs does not fit: LFP orders the tests of a bug well, but cuts the list at the wrong place when a bug has no CC tests or when almost every test is CC. Second, the two readings want different things from the posterior. Ranking needs the mass on the faulty \emph{line}. CC detection only needs it on points that are executed by the \emph{same tests} as the fault, wherever they are.
+
+LFP-R (revised) therefore keeps the model of Equation~(\ref{eq:4}) and changes three things.
+
+\paragraph{Two targets.} Let $T_e$ be the passing tests that execute point $e$, and $C_b$ the CC tests of past bug $b$. If $e$ were the fault, $T_e$ would be the CC tests. The \emph{location posterior} is trained with Equation~(\ref{eq:5}) and ranks lines. The \emph{reach posterior} has its own weights and is trained to put its mass on points whose tests match the CC tests:
+
+\begin{equation}
+-\frac{1}{|B|}\sum_{b \in B} \log \sum_{e \in E_b} \pi_b(e)\, \mathrm{F1}(T_e, C_b) + \lambda \lVert w \rVert^2.\label{eq:6}
+\end{equation}
+
+The inner sum is the expected F1 of a fault hypothesis drawn from $\pi_b$. Equation~(\ref{eq:5}) is the special case in which the F1 is replaced by an indicator of faulty points.
+
+\paragraph{A decision without a threshold.} The reach posterior is a distribution over hypotheses, each of which implies a set of CC tests. We predict the set $S$ with the highest expected F1:
+
+\begin{equation}
+S^{*} = \arg\max_{S} \sum_{e \in E} \pi(e)\, \frac{2\,|S \cap T_e|}{|S| + |T_e|},\label{eq:7}
+\end{equation}
+
+where the fraction is 1 if $S$ and $T_e$ are both empty. The search is limited to the prefixes of the tests ordered by $p(t)$. The empty set is a candidate, so the model can state that no passing test reaches the fault. The size of $S^{*}$ adapts to the bug, and no constant is tuned.
+
+\paragraph{More evidence.} The model has 72 features. New are: the position of a point's line, method and file in the stack traces of the failing tests; spectra in which passing tests count more if their coverage resembles that of a failing test; coverage by the nearest passing tests and by the tests of the failing test's class; ranks of methods and files among each other; the position inside the method; and, for names, matches with packages, rare name tokens and the error message. The variant LFP-R-noname has 57 features and reads no identifiers; it still uses the grouping of tests into classes and the position of stack frames. We set $\lambda = 0.03$ and minimize Equations~(\ref{eq:5}) and~(\ref{eq:6}) with L-BFGS, sampling at most 600 points per stratum and bug with an offset that corrects the softmax.
 
 \section{Study design}\label{sec:4}
 
@@ -217,6 +241,7 @@ On V1-test, 305 bugs have LFP inputs and 303 have results of all competitors; 30
 \item \textbf{TriCoCo}~\citep{xie2024tricoco}, re-implemented from the published code, with its released decision rule. As a check, we compared it with the published F1 on Defects4J v1.2 (Section~\ref{sec:5-1}). We also report it with a decision threshold tuned on Dev. On V2-fresh it did not finish on three Closure bugs within our limit of four hours per bug, so comparisons with it use 168 bugs. It finished on all bugs of BugsInPy.
 \item \textbf{EVANS}~\citep{liu2025evans}, our completion of the public artifact, also reported with a threshold tuned on Dev. We could not reproduce its published results and draw no conclusion about its merit (Section~\ref{sec:7}).
 \item \textbf{FPCC} (Section~\ref{sec:3-4}).
+\item \textbf{Direct classifier.} A control for LFP-R: gradient-boosted trees that classify each passing test as CC or not, trained on the CC labels of the same past bugs. It sees the same kind of evidence, aggregated over the points that a test executes, but takes no route through the fault. We also tried a random forest and logistic regression; neither was better on the development bugs.
 \item \textbf{Label-free heuristics:} Tech-I and Tech-II~\citep{masri2010}, coverage similarity to the failing tests, and ``every passing test is CC''.
 \end{itemize}
 
@@ -511,7 +536,7 @@ Table~\ref{tab:11} shows the results of all methods and Table~\ref{tab:12} the t
 
 \section{Related work}\label{sec:8}
 
-\paragraph{Detecting CC tests.} \citet{masri2010} introduced heuristics that derive a CC likelihood from suspicious program elements. Clustering~\citep{miao2013} and ensembles of random forests~\citep{dass2020} followed. Recent work is neural: NeuralCCD~\citep{tao2023} combines several feature groups; ContraCC~\citep{li2023contracc} uses contrastive learning; CORE~\citep{xie2024core} combines coverage and expert features with semantic representations of test code and focal methods; TriCoCo~\citep{xie2024tricoco} trains a triplet network; EVANS~\citep{liu2025evans} uses two-stage positive-unlabelled learning; and DEFACC~\citep{xie2025defacc} generates additional CC samples to balance the training data of other detectors. NeuralCCD, CORE and DEFACC need tests with known CC labels; TriCoCo and EVANS do not. LFP differs in the object it learns: the location of the fault, not the class of a test.
+\paragraph{Detecting CC tests.} \citet{masri2010} introduced heuristics that derive a CC likelihood from suspicious program elements. Clustering~\citep{miao2013} and ensembles of random forests~\citep{dass2020} followed, as did kernel-based~\citep{feyzi2018kernel} and slicing-based~\citep{feyzi2018slicing} detection. Recent work is neural: NeuralCCD~\citep{tao2023} combines several feature groups; ContraCC~\citep{li2023contracc} uses contrastive learning; CORE~\citep{xie2024core} combines coverage and expert features with semantic representations of test code and focal methods; TriCoCo~\citep{xie2024tricoco} trains a triplet network; EVANS~\citep{liu2025evans} uses two-stage positive-unlabelled learning; and DEFACC~\citep{xie2025defacc} generates additional CC samples to balance the training data of other detectors. Two studies of 2026 learn better representations of tests for the same purpose~\citep{hu2026representation,zhang2026hybrid}. NeuralCCD, CORE and DEFACC need tests with known CC labels; TriCoCo and EVANS do not. LFP differs in the object it learns: the location of the fault, not the class of a test.
 
 \paragraph{CC inside fault localization.} \citet{bandyopadhyay2012} alternate between ranking statements and removing likely CC tests, with feedback from the tester. \citet{zhou2015} estimate a CC probability from data and control flow and use it for localization. Both go from CC to the fault. We go from the fault to CC.
 

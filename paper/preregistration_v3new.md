@@ -37,3 +37,7 @@ Secondary: pooled F1, bugs with and without CC tests, Top-k, results per project
 Comparisons with TriCoCo use the bugs on which it finishes (four hours per bug).
 
 **Rules.** `lfpx_eval.py build`, then `lfpx_eval.py run` once. Repairs only if something crashes, without touching models, thresholds or metrics. The result is reported whatever it is.
+
+**Correction (2026-12-24, still before any feature of these bugs was computed).** The commit that added part B does not contain the model file it names:
+the freeze script was cut off by a time limit. The file `lfpx_frozen.json` is added together with this paragraph. Methods, settings and hypotheses are unchanged.
+SHA-256 of the direct classifiers (too large for the repository), `direct_frozen.pkl`: f37b64857da7c6d88e1f10a3b8dbf6164af14ff9fa0612b4466dcaf92b8f588b
