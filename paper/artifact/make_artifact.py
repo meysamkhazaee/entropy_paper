@@ -50,7 +50,7 @@ def code():
     for n in ("lfp_fresh", "lfp_fresh_sota", "lfp_test_v12", "lfp_bugsinpy", "lfp_bugsinpy_sota"):
         shutil.copytree(R / "experiments/method/results" / n, d / "expected" / n)
     (d / "paper").mkdir()
-    for f in ("preregistration.md", "preregistration_fresh.md", "preregistration_bugsinpy.md", "fresh_population.json"):
+    for f in ("preregistration.md", "preregistration_fresh.md", "preregistration_bugsinpy.md", "preregistration_v3new.md", "fresh_population.json", "v3new_population.json"):
         shutil.copy(R / "paper" / f, d / "paper" / f)
     sub = R / "benchmarks_datasets" / "defects4j_instrumenter"
     for f in git("ls-files", cwd=sub).split("\n"):
@@ -68,9 +68,10 @@ def code():
     (d / "PROVENANCE.txt").write_text(
         f"Built from commit {git('rev-parse', 'HEAD').strip()}; instrumenter at commit {git('rev-parse', 'HEAD', cwd=sub).strip()}.\n\n"
         "Commits that changed hypotheses, frozen models or held-out results (newest first):\n\n"
-        + git("log", "--format=%H  %ad  %s", "--date=iso", "--", "paper/preregistration.md", "paper/preregistration_fresh.md", "paper/preregistration_bugsinpy.md",
+        + git("log", "--format=%H  %ad  %s", "--date=iso", "--", "paper/preregistration.md", "paper/preregistration_fresh.md", "paper/preregistration_bugsinpy.md", "paper/preregistration_v3new.md",
               *[f"experiments/method/{x}" for x in ("frozen.json", "lfp_frozen.json", "lfp_learned_frozen.json", "lfp_bayes_frozen.json",
-                                                    "lfp_rq3_frozen.json", "results/lfp_fresh", "results/lfp_test_v12", "results/lfp_bugsinpy", "results/bugsinpy_excluded.csv")]))
+                                                    "lfp_rq3_frozen.json", "results/lfp_fresh", "results/lfp_test_v12", "results/lfp_bugsinpy", "results/bugsinpy_excluded.csv",
+                                                    "lfpx_frozen.json", "results/lfpx_v3new", "results/v3new_excluded.csv")]))
     bad = [(str(p.relative_to(d)), m.group(0)) for p in d.rglob("*") if p.is_file() and (m := PRIVATE.search(content(p)))]
     print("private strings:", bad or "none")
     files = sorted(p for p in d.rglob("*") if p.is_file())
@@ -118,8 +119,8 @@ def clean(p):
 
 
 def features():
-    """617 Java and 231 Python bugs; the pilot trace of Cli-12 in features_full is left out (the bug belongs to V2-fresh)."""
-    return sorted(p for k in ("features_full", "features_fresh", "features_bugsinpy") for p in (R / "work/method" / k).glob("[bd]*/*/v*.npz")
+    """854 Java and 231 Python bugs; the pilot trace of Cli-12 in features_full is left out (the bug belongs to V2-fresh)."""
+    return sorted(p for k in ("features_full", "features_fresh", "features_v3new", "features_bugsinpy") for p in (R / "work/method" / k).glob("[bd]*/*/v*.npz")
                   if p.parent.parent.name in ("defects4j", "bugsinpy")
                   and not (k == "features_full" and p.parent.name == "Cli"))
 

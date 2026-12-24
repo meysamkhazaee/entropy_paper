@@ -19,7 +19,8 @@ without CC labels on the target bug. Task 2 is fault localization (FL): rank the
 | EFL of the thesis (n-gram cross-entropy + clustering) | On Siemens about as good as "every passing test is CC"; order information does not help CC detection |
 | FPCC (coverage-based fault posterior, label-free) | Better than TriCoCo on our traces (v1.2 test); no FL gain |
 | Flaky tests (sequence models) | Beats published baselines in part, never beats the stack trace |
-| **LFP (learned fault posterior)**, current method | Confirmed on the fresh set (3.6) and on the v1.2 test bugs (3.18): better than TriCoCo and FPCC in per-bug CC F1 and better than Ochiai in FL, also without names. Pooled F1 is best on v1.2 test but below simple baselines on the fresh set. On Python bugs (3.20) LFP holds in all three hypotheses; without names only the ranking gain holds |
+| **LFP-R (revised LFP)**, current method | On V3-new better than TriCoCo, FPCC, a direct classifier (CC) and Ochiai (FL); gain over LFP and CC detection without names not confirmed (3.21, 3.22) |
+| **LFP (learned fault posterior)**, first version | Confirmed on the fresh set (3.6) and on the v1.2 test bugs (3.18): better than TriCoCo and FPCC in per-bug CC F1 and better than Ochiai in FL, also without names. Pooled F1 is best on v1.2 test but below simple baselines on the fresh set. On Python bugs (3.20) LFP holds in all three hypotheses; without names only the ranking gain holds |
 
 **Working rules of the owner**
 - Answer in Persian. Commit only when asked; one-line commit messages; no AI attribution or co-author lines.
@@ -36,6 +37,7 @@ without CC labels on the target bug. Task 2 is fault localization (FL): rank the
 | Defects4J v1.2 test | 311 (306 eligible) | **used** for FPCC, TriCoCo, EVANS; not a clean test set any more | same |
 | Fresh: Defects4J v2 | 229 (171 eligible) | **used once** for LFP on 2026-12-16, rules in `paper/preregistration_fresh.md`; a further method needs other held-out data | `work/d4j_v2`, `work/method/features_fresh` |
 | BugsInPy (Python) | 231 traced (198 eligible) | **used once** for LFP on 2026-12-21, rules in `paper/preregistration_bugsinpy.md` | `work/bugsinpy`, `work/method/features_bugsinpy` |
+| V3-new: Defects4J, 4 further projects | 237 traced (155 eligible) | **used once** for LFP-R on 2026-12-24, rules in `paper/preregistration_v3new.md`; all sets are now used | `work/d4j_v3`, `work/method/features_v3new` |
 | Flaky tests (IDoFT) | ID: 27 test fixes; OD: 19 test fixes | secondary study, **used** | `work/flaky` |
 
 `work/` and `docs/` are gitignored: a fresh clone has the code, protocols and summary tables, not the traces.
@@ -438,6 +440,27 @@ These are development numbers: settings were chosen on the same bugs. Full table
 **Mistake, repaired before any feature of V3-new was computed:** commit 41c482e is titled "Freeze LFP-R", but the freeze script had been cut off by a time limit
 and the commit holds no model file. The models were frozen and committed in the next commit; only then was feature extraction started.
 
+### 3.22 LFP-R on V3-new (24 Dec), run once: five of nine hypotheses hold
+
+237 bugs traced (11 needed the TestSOAP repair and a second run), 155 usable: 81 have no fault label (their fix only adds code), Collections-18 has no failing test in the trace.
+TriCoCo finished on all 155. Models and hypotheses at 5e6b7d4, results at 8cc2533, `experiments/method/results/lfpx_v3new/`.
+
+| | per-bug F1 | pooled F1 | median rank | Top-1 |
+|---|---|---|---|---|
+| LFP-R | 0.500 | 0.457 | 8 | 28 |
+| LFP-R-noname | 0.396 | 0.373 | 11 | 24 |
+| LFP-1, retrained | 0.424 | 0.467 | 8 | 13 |
+| direct classifier | 0.384 | 0.434 | - | - |
+| FPCC / TriCoCo | 0.342 / 0.313 | 0.194 / 0.093 | - | - |
+| Ochiai | - | - | 10.5 | 7 |
+
+- **Hold (Holm over nine):** LFP-R vs TriCoCo (+0.187), FPCC (+0.158), direct classifier (+0.116, p 0.015), Ochiai (rank ratio 0.61); LFP-R-noname vs Ochiai (0.76).
+- **Do not hold:** LFP-R vs LFP-1 retrained in F1 (+0.076, p 0.084) and rank (0.79, p 0.057); LFP-R-noname vs TriCoCo (p 0.12) and FPCC (p 0.35).
+- Post hoc (`lfpx_v3new_posthoc.py`): the gain over LFP-1 and part of the gain over the direct classifier come from the 23 bugs without CC tests (false alarms
+  on 12 instead of 22). On the 132 bugs with CC tests, LFP-R beats TriCoCo and FPCC, but not LFP-1 (+0.013) or the direct classifier (+0.053, p 0.12).
+- Read with 3.20: CC detection without names has now failed to beat TriCoCo on two held-out sets in a row. The paper says so in abstract and conclusion.
+- Infrastructure: `lfpx_eval.py build` hung for almost three hours (worker replacement in ProcessPoolExecutor); replaced by a multiprocessing pool. No method was touched.
+
 ## 4. Running things
 
 - Python: `work/method/.venv/bin/python`, run from `experiments/method/`.
@@ -518,3 +541,5 @@ and the commit holds no model file. The models were frozen and committed in the 
 | 2026-12-21 | BugsInPy finished and evaluated once; result added to the paper | 3.20: four of six hypotheses hold, the two on CC detection without names fail. `paper/emse/main.tex`: new RQ6 (Section 5.6, Tables 11 and 12), abstract, contributions, data, threats, conclusion. PDF 21 pages, Word 16 pages, all decimal numbers equal in both. Repaired before the evaluation, without method output: test files with unusual names (httpie-5, scrapy-26, scrapy-36 redone). Replication package extended with the Python bugs (848 bugs), still not published |
 | 2026-12-21 | Replication archives rebuilt with the 231 Python bugs and tested | Unpacked in a new folder (project Python environment, not a new one): `reproduce.sh python` starts from the trace features and gives per-bug results identical to the shipped ones. `fresh`, `v12` and `train` were not repeated after the rebuild. Not published |
 | 2026-12-24 | Method and novelty reviewed; LFP-R developed on the 750 used bugs; fourth held-out set fixed and traced; nine hypotheses registered | 3.21; `lfpx*.py`, `lfpx_frozen.json`, `paper/preregistration_v3new.md` part B |
+| 2026-12-24 | LFP-R evaluated once on V3-new; paper extended | **five of nine hypotheses hold**; 3.22. `paper/emse/main.tex`: Section 3.5, RQ7 (Section 5.7, Tables 13-15), abstract, contributions, threats, conclusion, four missing related papers |
+| 2026-12-24 | Replication package extended with LFP-R and V3-new | `lfpx_repro.py` recomputes LFP-R, LFP-R-noname and the retrained LFP from the trace features: identical on all 155 bugs. The direct classifier is not shipped, only its per-bug results. Not published |

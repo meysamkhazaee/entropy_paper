@@ -85,7 +85,7 @@ def lift(m):
 b = re.sub(r"\\begin\{table\}.*?\\end\{table\}", lift, b, flags=re.S)
 P = re.split(r"\n\s*\n", b)
 for n in sorted(T, key=int):                                   # each table follows the paragraph that mentions it first
-    i = next(i for i, q in enumerate(P) if re.search(rf"Table~{n}\b", q))
+    i = next(i for i, q in enumerate(P) if re.search(rf"(?:Tables?|and)~{n}\b", q))
     while i + 1 < len(P) and P[i + 1].startswith(("\\begin{table}", "\\[", "EQNUM")):
         i += 1
     P.insert(i + 1, T[n])
@@ -157,7 +157,8 @@ d = d.replace("</w:body>", '<w:sectPr><w:footerReference w:type="default" r:id="
 WIDTH = 9298
 COLS = {1: (14, 9, 9, 13, 9, 9, 12, 10, 10), 2: (19, 57, 9, 15), 3: (11, 25, 9, 8, 20, 11, 16), 4: (32, 13, 13, 18, 12, 12),
         5: (23, 10, 20, 9.5, 9, 19, 9.5), 6: (26, 10, 11, 10, 10, 12, 10, 11), 7: (34, 22, 22, 22), 8: (25, 16, 21.5, 16, 21.5), 9: (42, 28, 14, 16),
-        10: (24, 10, 12, 16, 14, 24), 11: (28, 12, 11, 17, 15, 21), 12: (32, 13, 27, 12, 9)}
+        10: (24, 10, 12, 16, 14, 24), 11: (28, 12, 11, 17, 15, 21), 12: (32, 13, 27, 12, 9),
+        13: (33, 11, 10, 17, 14, 20), 14: (33, 12, 27, 12, 9), 15: (20, 8, 11, 16, 16, 11, 11)}
 
 
 def fix_table(m):

@@ -6,7 +6,7 @@ from Past Bugs*, Meysam Khazaei and Saeed Parsa.
 | File | Content |
 |---|---|
 | `lfp-artifact.zip` | code, frozen models, hypotheses, per-bug results, log of experiments, predictions of the compared detectors |
-| `lfp-data.zip` | coverage, execution counts, outcomes and fault labels of 617 Defects4J and 231 BugsInPy bugs |
+| `lfp-data.zip` | coverage, execution counts, outcomes and fault labels of 854 Defects4J and 231 BugsInPy bugs |
 | `lfp-traces.zip` | the sequence of executed points of every test of these bugs (needed for the execution-order features) |
 
 Extract all three into the same folder; they share the top-level directory `lfp-artifact/`.
@@ -24,7 +24,12 @@ With the other two archives:
     ./reproduce.sh fresh                   # LFP on V2-fresh
     ./reproduce.sh v12                     # LFP on V1-test
     ./reproduce.sh python                  # LFP on BugsInPy
+    ./reproduce.sh v3new                   # LFP-R on V3-new
     ./reproduce.sh train                   # learn LFP again on the Dev bugs
+
+`v3new` also needs a checkout of Defects4J 3.0.1, because the stack traces of the failing tests are read from its `trigger_tests` files:
+set `D4J_PROJECTS` to its `framework/projects` folder. It recomputes LFP-R, LFP-R-noname and the retrained LFP; the direct classifier is
+not shipped, only its per-bug results (`lfpx_base.py` and `lfpx_freeze.py` train it).
 
 Each of these compares its output with the shipped results and prints `OK` or `DIFFERENT`. On a desktop computer (Linux,
 limited to 17 GB of memory and 12 CPUs), `fresh` and `train` took 5 minutes each and `v12` 28 minutes. They write intermediate files of
@@ -37,6 +42,8 @@ about 11 GB to `work/method/lfp/`; these are Python pickles made by your own run
 | Tables 4-6, 8, V1-test | `lfp_test_v12/` | `lfp_test_eval.py test` |
 | Tables 4, 5, 8, V2-fresh | `lfp_fresh/`, `lfp_fresh_sota/` | `lfp_eval.py`, `lfp_primary.py` |
 | Tables 11, 12, BugsInPy | `lfp_bugsinpy/`, `lfp_bugsinpy_sota/`, `lfp_bugsinpy_stats.txt`, `bugsinpy_excluded.csv` | `lfp_bugsinpy.py`, `lfp_eval.py`, `lfp_bugsinpy_stats.py` |
+| Tables 13-15, V3-new | `lfpx_v3new/`, `v3new_excluded.csv` | `lfpx_eval.py`, `lfpx_v3new_posthoc.py`, `lfpx_repro.py` |
+| Development of LFP-R | `lfpx_lopo.txt` | `lfpx_dev2.py`, `lfpx_lopo.py`, `lfpx_freeze.py` |
 | Table 7 | `lfp_dev_protocol_ab.txt`, `lfp_dev_protocol_core.txt` | `lfp_protocol.py` |
 | Table 9 | `lfp_fresh_rq3_frozen/` | `lfp_rq3_fresh.py`, `lfp_rq3_post.py` |
 | Table 10 | `lfp_fresh_rq5/` | `lfp_rq5.py` |
@@ -47,8 +54,9 @@ about 11 GB to `work/method/lfp/`; these are Python pickles made by your own run
 | Bugs with CC tests only | `lfp_withcc.txt` | `lfp_withcc.py` |
 | Attempts that failed | `lfp2_cv_LFP.txt`, `lfp_cal_cv.txt`, `lfp_dev_ef1.txt` | `lfp2.py`, `lfp_cal.py`, `lfp_ef1.py` |
 
-- `experiments/method/lfp.py` holds the features and the model, `lfp_frozen.json` the frozen weights and thresholds.
-- `paper/preregistration.md`, `paper/preregistration_fresh.md` and `paper/preregistration_bugsinpy.md` hold the hypotheses and their addenda. `PROVENANCE.txt` lists the
+- `experiments/method/lfp.py` holds the features and the model, `lfp_frozen.json` the frozen weights and thresholds;
+  `lfpx.py`, `lfpx_data.py` and `lfpx_frozen.json` hold the same for LFP-R.
+- `paper/preregistration.md`, `paper/preregistration_fresh.md`, `paper/preregistration_bugsinpy.md` and `paper/preregistration_v3new.md` hold the hypotheses and their addenda. `PROVENANCE.txt` lists the
   commits that changed them, with dates. The protocol is self-imposed and was not registered with a third party.
 - `EXPERIMENT_LOG.md` describes all experiments on CC detection and localization, including the failed ones.
 - `tools/defects4j_instrumenter/` records the Java traces, `experiments/bugsinpy/` the Python traces (Docker is needed).
@@ -56,7 +64,7 @@ about 11 GB to `work/method/lfp/`; these are Python pickles made by your own run
 ## Data format
 
 `work/method/features_full/` holds the v1.2 bugs (Dev and V1-test; `experiments/method/split.json` has the split) and
-`work/method/features_fresh/` the bugs of V2-fresh, `work/method/features_bugsinpy/` those of BugsInPy. There is one NumPy file per bug, read by `harness.load`:
+`work/method/features_fresh/` the bugs of V2-fresh, `work/method/features_v3new/` those of V3-new, `work/method/features_bugsinpy/` those of BugsInPy. There is one NumPy file per bug, read by `harness.load`:
 
 | Array | Meaning |
 |---|---|

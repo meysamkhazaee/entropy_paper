@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import gc
 import json
+import os
 import pickle
 import re
 import sys
@@ -41,7 +42,7 @@ def _t(s):
     return {w for w in L._toks(s) if len(w) > 1}
 
 
-FW = H.EP / "work/d4j_fix/framework/defects4j-3.0.1-0008a40ed495/framework/projects"
+FW = Path(os.environ.get("D4J_PROJECTS", H.EP / "work/d4j_fix/framework/defects4j-3.0.1-0008a40ed495/framework/projects"))
 BIP = H.EP / "work" / "bugsinpy" / "bugs"
 FRAME = re.compile(r"^\s+at ([\w.$]+)\.([\w$<>]+)\((\w+\.java):(\d+)\)")
 
