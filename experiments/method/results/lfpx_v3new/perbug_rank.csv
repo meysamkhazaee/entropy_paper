@@ -1,0 +1,1241 @@
+bug,project,method,rank
+Collections-12,Collections,LFP-R,8.0
+Collections-12,Collections,LFP-R-noname,15.0
+Collections-12,Collections,reach posterior,6.0
+Collections-12,Collections,"LFP-1, retrained",3.0
+Collections-12,Collections,"LFP-1, 16 Dec",3.0
+Collections-12,Collections,"LFP-1-noname, 16 Dec",12.0
+Collections-12,Collections,Ochiai,3.5
+Collections-12,Collections,DStar,3.5
+Collections-13,Collections,LFP-R,3.0
+Collections-13,Collections,LFP-R-noname,3.0
+Collections-13,Collections,reach posterior,12.0
+Collections-13,Collections,"LFP-1, retrained",3.5
+Collections-13,Collections,"LFP-1, 16 Dec",4.5
+Collections-13,Collections,"LFP-1-noname, 16 Dec",5.0
+Collections-13,Collections,Ochiai,3.0
+Collections-13,Collections,DStar,3.0
+Collections-14,Collections,LFP-R,10.0
+Collections-14,Collections,LFP-R-noname,28.0
+Collections-14,Collections,reach posterior,9.0
+Collections-14,Collections,"LFP-1, retrained",8.0
+Collections-14,Collections,"LFP-1, 16 Dec",8.0
+Collections-14,Collections,"LFP-1-noname, 16 Dec",24.0
+Collections-14,Collections,Ochiai,26.0
+Collections-14,Collections,DStar,26.0
+Collections-15,Collections,LFP-R,1.0
+Collections-15,Collections,LFP-R-noname,1.0
+Collections-15,Collections,reach posterior,1.0
+Collections-15,Collections,"LFP-1, retrained",2.0
+Collections-15,Collections,"LFP-1, 16 Dec",2.0
+Collections-15,Collections,"LFP-1-noname, 16 Dec",1.0
+Collections-15,Collections,Ochiai,1.5
+Collections-15,Collections,DStar,1.5
+Collections-16,Collections,LFP-R,1.0
+Collections-16,Collections,LFP-R-noname,1.0
+Collections-16,Collections,reach posterior,1.0
+Collections-16,Collections,"LFP-1, retrained",1.0
+Collections-16,Collections,"LFP-1, 16 Dec",1.0
+Collections-16,Collections,"LFP-1-noname, 16 Dec",1.0
+Collections-16,Collections,Ochiai,1.5
+Collections-16,Collections,DStar,1.5
+Collections-17,Collections,LFP-R,9.0
+Collections-17,Collections,LFP-R-noname,9.0
+Collections-17,Collections,reach posterior,5.0
+Collections-17,Collections,"LFP-1, retrained",4.5
+Collections-17,Collections,"LFP-1, 16 Dec",4.5
+Collections-17,Collections,"LFP-1-noname, 16 Dec",5.0
+Collections-17,Collections,Ochiai,4.5
+Collections-17,Collections,DStar,4.5
+Collections-19,Collections,LFP-R,2.0
+Collections-19,Collections,LFP-R-noname,3.0
+Collections-19,Collections,reach posterior,2.0
+Collections-19,Collections,"LFP-1, retrained",2.5
+Collections-19,Collections,"LFP-1, 16 Dec",2.5
+Collections-19,Collections,"LFP-1-noname, 16 Dec",3.0
+Collections-19,Collections,Ochiai,2.5
+Collections-19,Collections,DStar,2.5
+Collections-2,Collections,LFP-R,3.0
+Collections-2,Collections,LFP-R-noname,2.0
+Collections-2,Collections,reach posterior,1.0
+Collections-2,Collections,"LFP-1, retrained",1.5
+Collections-2,Collections,"LFP-1, 16 Dec",2.5
+Collections-2,Collections,"LFP-1-noname, 16 Dec",1.0
+Collections-2,Collections,Ochiai,1.5
+Collections-2,Collections,DStar,1.5
+Collections-20,Collections,LFP-R,1.0
+Collections-20,Collections,LFP-R-noname,1.0
+Collections-20,Collections,reach posterior,1.0
+Collections-20,Collections,"LFP-1, retrained",1.5
+Collections-20,Collections,"LFP-1, 16 Dec",1.5
+Collections-20,Collections,"LFP-1-noname, 16 Dec",1.0
+Collections-20,Collections,Ochiai,1.5
+Collections-20,Collections,DStar,1.5
+Collections-21,Collections,LFP-R,3.0
+Collections-21,Collections,LFP-R-noname,5.0
+Collections-21,Collections,reach posterior,3.0
+Collections-21,Collections,"LFP-1, retrained",2.0
+Collections-21,Collections,"LFP-1, 16 Dec",2.0
+Collections-21,Collections,"LFP-1-noname, 16 Dec",5.0
+Collections-21,Collections,Ochiai,4.5
+Collections-21,Collections,DStar,4.5
+Collections-22,Collections,LFP-R,4.0
+Collections-22,Collections,LFP-R-noname,4.0
+Collections-22,Collections,reach posterior,12.0
+Collections-22,Collections,"LFP-1, retrained",3.0
+Collections-22,Collections,"LFP-1, 16 Dec",3.0
+Collections-22,Collections,"LFP-1-noname, 16 Dec",5.0
+Collections-22,Collections,Ochiai,7.5
+Collections-22,Collections,DStar,7.5
+Collections-23,Collections,LFP-R,5.0
+Collections-23,Collections,LFP-R-noname,19.0
+Collections-23,Collections,reach posterior,1.0
+Collections-23,Collections,"LFP-1, retrained",8.0
+Collections-23,Collections,"LFP-1, 16 Dec",8.0
+Collections-23,Collections,"LFP-1-noname, 16 Dec",23.0
+Collections-23,Collections,Ochiai,41.0
+Collections-23,Collections,DStar,41.0
+Collections-25,Collections,LFP-R,1.0
+Collections-25,Collections,LFP-R-noname,7.0
+Collections-25,Collections,reach posterior,1.0
+Collections-25,Collections,"LFP-1, retrained",1.0
+Collections-25,Collections,"LFP-1, 16 Dec",1.0
+Collections-25,Collections,"LFP-1-noname, 16 Dec",3.0
+Collections-25,Collections,Ochiai,2.0
+Collections-25,Collections,DStar,2.0
+Collections-26,Collections,LFP-R,26.5
+Collections-26,Collections,LFP-R-noname,26.5
+Collections-26,Collections,reach posterior,26.5
+Collections-26,Collections,"LFP-1, retrained",26.5
+Collections-26,Collections,"LFP-1, 16 Dec",26.5
+Collections-26,Collections,"LFP-1-noname, 16 Dec",26.5
+Collections-26,Collections,Ochiai,26.5
+Collections-26,Collections,DStar,26.5
+Collections-3,Collections,LFP-R,1.0
+Collections-3,Collections,LFP-R-noname,1.0
+Collections-3,Collections,reach posterior,1.0
+Collections-3,Collections,"LFP-1, retrained",1.0
+Collections-3,Collections,"LFP-1, 16 Dec",1.0
+Collections-3,Collections,"LFP-1-noname, 16 Dec",1.0
+Collections-3,Collections,Ochiai,1.0
+Collections-3,Collections,DStar,1.0
+Collections-4,Collections,LFP-R,1.0
+Collections-4,Collections,LFP-R-noname,1.0
+Collections-4,Collections,reach posterior,1.0
+Collections-4,Collections,"LFP-1, retrained",3.5
+Collections-4,Collections,"LFP-1, 16 Dec",6.5
+Collections-4,Collections,"LFP-1-noname, 16 Dec",5.0
+Collections-4,Collections,Ochiai,3.5
+Collections-4,Collections,DStar,3.5
+Collections-5,Collections,LFP-R,4.0
+Collections-5,Collections,LFP-R-noname,5.0
+Collections-5,Collections,reach posterior,4.0
+Collections-5,Collections,"LFP-1, retrained",4.0
+Collections-5,Collections,"LFP-1, 16 Dec",4.0
+Collections-5,Collections,"LFP-1-noname, 16 Dec",5.0
+Collections-5,Collections,Ochiai,3.5
+Collections-5,Collections,DStar,3.5
+Collections-6,Collections,LFP-R,10.0
+Collections-6,Collections,LFP-R-noname,11.0
+Collections-6,Collections,reach posterior,14.0
+Collections-6,Collections,"LFP-1, retrained",8.0
+Collections-6,Collections,"LFP-1, 16 Dec",8.0
+Collections-6,Collections,"LFP-1-noname, 16 Dec",11.0
+Collections-6,Collections,Ochiai,8.0
+Collections-6,Collections,DStar,8.0
+Collections-7,Collections,LFP-R,25.0
+Collections-7,Collections,LFP-R-noname,25.0
+Collections-7,Collections,reach posterior,29.0
+Collections-7,Collections,"LFP-1, retrained",29.0
+Collections-7,Collections,"LFP-1, 16 Dec",29.0
+Collections-7,Collections,"LFP-1-noname, 16 Dec",26.0
+Collections-7,Collections,Ochiai,26.0
+Collections-7,Collections,DStar,26.0
+Collections-8,Collections,LFP-R,12.0
+Collections-8,Collections,LFP-R-noname,11.0
+Collections-8,Collections,reach posterior,11.0
+Collections-8,Collections,"LFP-1, retrained",8.5
+Collections-8,Collections,"LFP-1, 16 Dec",8.5
+Collections-8,Collections,"LFP-1-noname, 16 Dec",8.0
+Collections-8,Collections,Ochiai,7.0
+Collections-8,Collections,DStar,7.0
+Collections-9,Collections,LFP-R,7.0
+Collections-9,Collections,LFP-R-noname,9.0
+Collections-9,Collections,reach posterior,6.0
+Collections-9,Collections,"LFP-1, retrained",3.0
+Collections-9,Collections,"LFP-1, 16 Dec",3.0
+Collections-9,Collections,"LFP-1-noname, 16 Dec",6.0
+Collections-9,Collections,Ochiai,3.0
+Collections-9,Collections,DStar,3.0
+JacksonDatabind-10,JacksonDatabind,LFP-R,8.0
+JacksonDatabind-10,JacksonDatabind,LFP-R-noname,30.0
+JacksonDatabind-10,JacksonDatabind,reach posterior,8.0
+JacksonDatabind-10,JacksonDatabind,"LFP-1, retrained",7.5
+JacksonDatabind-10,JacksonDatabind,"LFP-1, 16 Dec",7.5
+JacksonDatabind-10,JacksonDatabind,"LFP-1-noname, 16 Dec",10.0
+JacksonDatabind-10,JacksonDatabind,Ochiai,21.0
+JacksonDatabind-10,JacksonDatabind,DStar,21.0
+JacksonDatabind-100,JacksonDatabind,LFP-R,11.0
+JacksonDatabind-100,JacksonDatabind,LFP-R-noname,13.0
+JacksonDatabind-100,JacksonDatabind,reach posterior,3.0
+JacksonDatabind-100,JacksonDatabind,"LFP-1, retrained",15.5
+JacksonDatabind-100,JacksonDatabind,"LFP-1, 16 Dec",15.5
+JacksonDatabind-100,JacksonDatabind,"LFP-1-noname, 16 Dec",14.0
+JacksonDatabind-100,JacksonDatabind,Ochiai,17.5
+JacksonDatabind-100,JacksonDatabind,DStar,17.5
+JacksonDatabind-101,JacksonDatabind,LFP-R,2.0
+JacksonDatabind-101,JacksonDatabind,LFP-R-noname,3.0
+JacksonDatabind-101,JacksonDatabind,reach posterior,5.0
+JacksonDatabind-101,JacksonDatabind,"LFP-1, retrained",2.0
+JacksonDatabind-101,JacksonDatabind,"LFP-1, 16 Dec",2.0
+JacksonDatabind-101,JacksonDatabind,"LFP-1-noname, 16 Dec",3.0
+JacksonDatabind-101,JacksonDatabind,Ochiai,2.0
+JacksonDatabind-101,JacksonDatabind,DStar,2.0
+JacksonDatabind-102,JacksonDatabind,LFP-R,10.0
+JacksonDatabind-102,JacksonDatabind,LFP-R-noname,8.0
+JacksonDatabind-102,JacksonDatabind,reach posterior,8.0
+JacksonDatabind-102,JacksonDatabind,"LFP-1, retrained",12.0
+JacksonDatabind-102,JacksonDatabind,"LFP-1, 16 Dec",11.0
+JacksonDatabind-102,JacksonDatabind,"LFP-1-noname, 16 Dec",12.0
+JacksonDatabind-102,JacksonDatabind,Ochiai,11.0
+JacksonDatabind-102,JacksonDatabind,DStar,11.0
+JacksonDatabind-103,JacksonDatabind,LFP-R,20.0
+JacksonDatabind-103,JacksonDatabind,LFP-R-noname,10.0
+JacksonDatabind-103,JacksonDatabind,reach posterior,86.0
+JacksonDatabind-103,JacksonDatabind,"LFP-1, retrained",5.0
+JacksonDatabind-103,JacksonDatabind,"LFP-1, 16 Dec",5.0
+JacksonDatabind-103,JacksonDatabind,"LFP-1-noname, 16 Dec",7.0
+JacksonDatabind-103,JacksonDatabind,Ochiai,7.5
+JacksonDatabind-103,JacksonDatabind,DStar,7.5
+JacksonDatabind-105,JacksonDatabind,LFP-R,547.0
+JacksonDatabind-105,JacksonDatabind,LFP-R-noname,1867.0
+JacksonDatabind-105,JacksonDatabind,reach posterior,389.0
+JacksonDatabind-105,JacksonDatabind,"LFP-1, retrained",1030.0
+JacksonDatabind-105,JacksonDatabind,"LFP-1, 16 Dec",757.0
+JacksonDatabind-105,JacksonDatabind,"LFP-1-noname, 16 Dec",1556.0
+JacksonDatabind-105,JacksonDatabind,Ochiai,886.0
+JacksonDatabind-105,JacksonDatabind,DStar,886.0
+JacksonDatabind-107,JacksonDatabind,LFP-R,5.0
+JacksonDatabind-107,JacksonDatabind,LFP-R-noname,20.0
+JacksonDatabind-107,JacksonDatabind,reach posterior,20.0
+JacksonDatabind-107,JacksonDatabind,"LFP-1, retrained",8.0
+JacksonDatabind-107,JacksonDatabind,"LFP-1, 16 Dec",13.0
+JacksonDatabind-107,JacksonDatabind,"LFP-1-noname, 16 Dec",17.0
+JacksonDatabind-107,JacksonDatabind,Ochiai,7.0
+JacksonDatabind-107,JacksonDatabind,DStar,7.0
+JacksonDatabind-108,JacksonDatabind,LFP-R,1.0
+JacksonDatabind-108,JacksonDatabind,LFP-R-noname,1.0
+JacksonDatabind-108,JacksonDatabind,reach posterior,4.0
+JacksonDatabind-108,JacksonDatabind,"LFP-1, retrained",1.0
+JacksonDatabind-108,JacksonDatabind,"LFP-1, 16 Dec",1.0
+JacksonDatabind-108,JacksonDatabind,"LFP-1-noname, 16 Dec",2.0
+JacksonDatabind-108,JacksonDatabind,Ochiai,1.5
+JacksonDatabind-108,JacksonDatabind,DStar,1.5
+JacksonDatabind-11,JacksonDatabind,LFP-R,4.0
+JacksonDatabind-11,JacksonDatabind,LFP-R-noname,1.0
+JacksonDatabind-11,JacksonDatabind,reach posterior,4.0
+JacksonDatabind-11,JacksonDatabind,"LFP-1, retrained",10.0
+JacksonDatabind-11,JacksonDatabind,"LFP-1, 16 Dec",1.0
+JacksonDatabind-11,JacksonDatabind,"LFP-1-noname, 16 Dec",1.0
+JacksonDatabind-11,JacksonDatabind,Ochiai,20.0
+JacksonDatabind-11,JacksonDatabind,DStar,20.0
+JacksonDatabind-110,JacksonDatabind,LFP-R,7.0
+JacksonDatabind-110,JacksonDatabind,LFP-R-noname,17.0
+JacksonDatabind-110,JacksonDatabind,reach posterior,4.0
+JacksonDatabind-110,JacksonDatabind,"LFP-1, retrained",12.0
+JacksonDatabind-110,JacksonDatabind,"LFP-1, 16 Dec",8.0
+JacksonDatabind-110,JacksonDatabind,"LFP-1-noname, 16 Dec",21.0
+JacksonDatabind-110,JacksonDatabind,Ochiai,32.0
+JacksonDatabind-110,JacksonDatabind,DStar,32.0
+JacksonDatabind-111,JacksonDatabind,LFP-R,1.0
+JacksonDatabind-111,JacksonDatabind,LFP-R-noname,1.0
+JacksonDatabind-111,JacksonDatabind,reach posterior,1.0
+JacksonDatabind-111,JacksonDatabind,"LFP-1, retrained",1.0
+JacksonDatabind-111,JacksonDatabind,"LFP-1, 16 Dec",1.0
+JacksonDatabind-111,JacksonDatabind,"LFP-1-noname, 16 Dec",1.0
+JacksonDatabind-111,JacksonDatabind,Ochiai,1.0
+JacksonDatabind-111,JacksonDatabind,DStar,1.0
+JacksonDatabind-112,JacksonDatabind,LFP-R,187.0
+JacksonDatabind-112,JacksonDatabind,LFP-R-noname,132.0
+JacksonDatabind-112,JacksonDatabind,reach posterior,267.0
+JacksonDatabind-112,JacksonDatabind,"LFP-1, retrained",113.5
+JacksonDatabind-112,JacksonDatabind,"LFP-1, 16 Dec",73.5
+JacksonDatabind-112,JacksonDatabind,"LFP-1-noname, 16 Dec",94.0
+JacksonDatabind-112,JacksonDatabind,Ochiai,106.0
+JacksonDatabind-112,JacksonDatabind,DStar,106.0
+JacksonDatabind-12,JacksonDatabind,LFP-R,370.0
+JacksonDatabind-12,JacksonDatabind,LFP-R-noname,131.0
+JacksonDatabind-12,JacksonDatabind,reach posterior,512.0
+JacksonDatabind-12,JacksonDatabind,"LFP-1, retrained",213.0
+JacksonDatabind-12,JacksonDatabind,"LFP-1, 16 Dec",138.0
+JacksonDatabind-12,JacksonDatabind,"LFP-1-noname, 16 Dec",90.0
+JacksonDatabind-12,JacksonDatabind,Ochiai,231.0
+JacksonDatabind-12,JacksonDatabind,DStar,231.0
+JacksonDatabind-14,JacksonDatabind,LFP-R,12.0
+JacksonDatabind-14,JacksonDatabind,LFP-R-noname,6.0
+JacksonDatabind-14,JacksonDatabind,reach posterior,11.0
+JacksonDatabind-14,JacksonDatabind,"LFP-1, retrained",8.5
+JacksonDatabind-14,JacksonDatabind,"LFP-1, 16 Dec",10.5
+JacksonDatabind-14,JacksonDatabind,"LFP-1-noname, 16 Dec",9.0
+JacksonDatabind-14,JacksonDatabind,Ochiai,10.0
+JacksonDatabind-14,JacksonDatabind,DStar,10.0
+JacksonDatabind-15,JacksonDatabind,LFP-R,9.0
+JacksonDatabind-15,JacksonDatabind,LFP-R-noname,12.0
+JacksonDatabind-15,JacksonDatabind,reach posterior,10.0
+JacksonDatabind-15,JacksonDatabind,"LFP-1, retrained",14.5
+JacksonDatabind-15,JacksonDatabind,"LFP-1, 16 Dec",16.5
+JacksonDatabind-15,JacksonDatabind,"LFP-1-noname, 16 Dec",12.0
+JacksonDatabind-15,JacksonDatabind,Ochiai,14.0
+JacksonDatabind-15,JacksonDatabind,DStar,14.0
+JacksonDatabind-16,JacksonDatabind,LFP-R,739.0
+JacksonDatabind-16,JacksonDatabind,LFP-R-noname,785.0
+JacksonDatabind-16,JacksonDatabind,reach posterior,1114.0
+JacksonDatabind-16,JacksonDatabind,"LFP-1, retrained",967.0
+JacksonDatabind-16,JacksonDatabind,"LFP-1, 16 Dec",980.0
+JacksonDatabind-16,JacksonDatabind,"LFP-1-noname, 16 Dec",883.0
+JacksonDatabind-16,JacksonDatabind,Ochiai,1273.5
+JacksonDatabind-16,JacksonDatabind,DStar,1273.5
+JacksonDatabind-17,JacksonDatabind,LFP-R,6537.0
+JacksonDatabind-17,JacksonDatabind,LFP-R-noname,6537.0
+JacksonDatabind-17,JacksonDatabind,reach posterior,6537.0
+JacksonDatabind-17,JacksonDatabind,"LFP-1, retrained",6537.0
+JacksonDatabind-17,JacksonDatabind,"LFP-1, 16 Dec",6537.0
+JacksonDatabind-17,JacksonDatabind,"LFP-1-noname, 16 Dec",6537.0
+JacksonDatabind-17,JacksonDatabind,Ochiai,6537.0
+JacksonDatabind-17,JacksonDatabind,DStar,6537.0
+JacksonDatabind-18,JacksonDatabind,LFP-R,6.0
+JacksonDatabind-18,JacksonDatabind,LFP-R-noname,7.0
+JacksonDatabind-18,JacksonDatabind,reach posterior,2.0
+JacksonDatabind-18,JacksonDatabind,"LFP-1, retrained",352.0
+JacksonDatabind-18,JacksonDatabind,"LFP-1, 16 Dec",271.0
+JacksonDatabind-18,JacksonDatabind,"LFP-1-noname, 16 Dec",110.0
+JacksonDatabind-18,JacksonDatabind,Ochiai,760.0
+JacksonDatabind-18,JacksonDatabind,DStar,760.0
+JacksonDatabind-22,JacksonDatabind,LFP-R,37.0
+JacksonDatabind-22,JacksonDatabind,LFP-R-noname,59.0
+JacksonDatabind-22,JacksonDatabind,reach posterior,42.0
+JacksonDatabind-22,JacksonDatabind,"LFP-1, retrained",95.0
+JacksonDatabind-22,JacksonDatabind,"LFP-1, 16 Dec",112.0
+JacksonDatabind-22,JacksonDatabind,"LFP-1-noname, 16 Dec",76.0
+JacksonDatabind-22,JacksonDatabind,Ochiai,101.0
+JacksonDatabind-22,JacksonDatabind,DStar,101.0
+JacksonDatabind-24,JacksonDatabind,LFP-R,15.0
+JacksonDatabind-24,JacksonDatabind,LFP-R-noname,38.0
+JacksonDatabind-24,JacksonDatabind,reach posterior,8.0
+JacksonDatabind-24,JacksonDatabind,"LFP-1, retrained",15.0
+JacksonDatabind-24,JacksonDatabind,"LFP-1, 16 Dec",24.0
+JacksonDatabind-24,JacksonDatabind,"LFP-1-noname, 16 Dec",38.0
+JacksonDatabind-24,JacksonDatabind,Ochiai,25.5
+JacksonDatabind-24,JacksonDatabind,DStar,25.5
+JacksonDatabind-25,JacksonDatabind,LFP-R,9.0
+JacksonDatabind-25,JacksonDatabind,LFP-R-noname,12.0
+JacksonDatabind-25,JacksonDatabind,reach posterior,14.0
+JacksonDatabind-25,JacksonDatabind,"LFP-1, retrained",5.0
+JacksonDatabind-25,JacksonDatabind,"LFP-1, 16 Dec",5.0
+JacksonDatabind-25,JacksonDatabind,"LFP-1-noname, 16 Dec",11.0
+JacksonDatabind-25,JacksonDatabind,Ochiai,5.0
+JacksonDatabind-25,JacksonDatabind,DStar,5.0
+JacksonDatabind-27,JacksonDatabind,LFP-R,42.0
+JacksonDatabind-27,JacksonDatabind,LFP-R-noname,54.0
+JacksonDatabind-27,JacksonDatabind,reach posterior,26.0
+JacksonDatabind-27,JacksonDatabind,"LFP-1, retrained",46.0
+JacksonDatabind-27,JacksonDatabind,"LFP-1, 16 Dec",80.0
+JacksonDatabind-27,JacksonDatabind,"LFP-1-noname, 16 Dec",84.0
+JacksonDatabind-27,JacksonDatabind,Ochiai,48.0
+JacksonDatabind-27,JacksonDatabind,DStar,48.0
+JacksonDatabind-28,JacksonDatabind,LFP-R,8.0
+JacksonDatabind-28,JacksonDatabind,LFP-R-noname,4.0
+JacksonDatabind-28,JacksonDatabind,reach posterior,6.0
+JacksonDatabind-28,JacksonDatabind,"LFP-1, retrained",15.0
+JacksonDatabind-28,JacksonDatabind,"LFP-1, 16 Dec",15.0
+JacksonDatabind-28,JacksonDatabind,"LFP-1-noname, 16 Dec",11.0
+JacksonDatabind-28,JacksonDatabind,Ochiai,13.0
+JacksonDatabind-28,JacksonDatabind,DStar,13.0
+JacksonDatabind-3,JacksonDatabind,LFP-R,1.0
+JacksonDatabind-3,JacksonDatabind,LFP-R-noname,1.0
+JacksonDatabind-3,JacksonDatabind,reach posterior,5.0
+JacksonDatabind-3,JacksonDatabind,"LFP-1, retrained",1.5
+JacksonDatabind-3,JacksonDatabind,"LFP-1, 16 Dec",1.5
+JacksonDatabind-3,JacksonDatabind,"LFP-1-noname, 16 Dec",2.0
+JacksonDatabind-3,JacksonDatabind,Ochiai,1.5
+JacksonDatabind-3,JacksonDatabind,DStar,1.5
+JacksonDatabind-31,JacksonDatabind,LFP-R,3.0
+JacksonDatabind-31,JacksonDatabind,LFP-R-noname,3.0
+JacksonDatabind-31,JacksonDatabind,reach posterior,3.0
+JacksonDatabind-31,JacksonDatabind,"LFP-1, retrained",5.5
+JacksonDatabind-31,JacksonDatabind,"LFP-1, 16 Dec",5.5
+JacksonDatabind-31,JacksonDatabind,"LFP-1-noname, 16 Dec",3.0
+JacksonDatabind-31,JacksonDatabind,Ochiai,6.5
+JacksonDatabind-31,JacksonDatabind,DStar,6.5
+JacksonDatabind-33,JacksonDatabind,LFP-R,164.0
+JacksonDatabind-33,JacksonDatabind,LFP-R-noname,215.0
+JacksonDatabind-33,JacksonDatabind,reach posterior,267.0
+JacksonDatabind-33,JacksonDatabind,"LFP-1, retrained",360.0
+JacksonDatabind-33,JacksonDatabind,"LFP-1, 16 Dec",394.0
+JacksonDatabind-33,JacksonDatabind,"LFP-1-noname, 16 Dec",232.0
+JacksonDatabind-33,JacksonDatabind,Ochiai,307.0
+JacksonDatabind-33,JacksonDatabind,DStar,307.0
+JacksonDatabind-34,JacksonDatabind,LFP-R,27.0
+JacksonDatabind-34,JacksonDatabind,LFP-R-noname,35.0
+JacksonDatabind-34,JacksonDatabind,reach posterior,34.0
+JacksonDatabind-34,JacksonDatabind,"LFP-1, retrained",3.5
+JacksonDatabind-34,JacksonDatabind,"LFP-1, 16 Dec",4.5
+JacksonDatabind-34,JacksonDatabind,"LFP-1-noname, 16 Dec",17.0
+JacksonDatabind-34,JacksonDatabind,Ochiai,10.5
+JacksonDatabind-34,JacksonDatabind,DStar,10.5
+JacksonDatabind-35,JacksonDatabind,LFP-R,1.0
+JacksonDatabind-35,JacksonDatabind,LFP-R-noname,1.0
+JacksonDatabind-35,JacksonDatabind,reach posterior,1.0
+JacksonDatabind-35,JacksonDatabind,"LFP-1, retrained",1.0
+JacksonDatabind-35,JacksonDatabind,"LFP-1, 16 Dec",1.0
+JacksonDatabind-35,JacksonDatabind,"LFP-1-noname, 16 Dec",2.0
+JacksonDatabind-35,JacksonDatabind,Ochiai,5.5
+JacksonDatabind-35,JacksonDatabind,DStar,5.5
+JacksonDatabind-37,JacksonDatabind,LFP-R,112.0
+JacksonDatabind-37,JacksonDatabind,LFP-R-noname,161.0
+JacksonDatabind-37,JacksonDatabind,reach posterior,189.0
+JacksonDatabind-37,JacksonDatabind,"LFP-1, retrained",41.5
+JacksonDatabind-37,JacksonDatabind,"LFP-1, 16 Dec",47.5
+JacksonDatabind-37,JacksonDatabind,"LFP-1-noname, 16 Dec",135.0
+JacksonDatabind-37,JacksonDatabind,Ochiai,33.5
+JacksonDatabind-37,JacksonDatabind,DStar,33.5
+JacksonDatabind-38,JacksonDatabind,LFP-R,1.0
+JacksonDatabind-38,JacksonDatabind,LFP-R-noname,1.0
+JacksonDatabind-38,JacksonDatabind,reach posterior,2.0
+JacksonDatabind-38,JacksonDatabind,"LFP-1, retrained",5.5
+JacksonDatabind-38,JacksonDatabind,"LFP-1, 16 Dec",5.5
+JacksonDatabind-38,JacksonDatabind,"LFP-1-noname, 16 Dec",1.0
+JacksonDatabind-38,JacksonDatabind,Ochiai,4.5
+JacksonDatabind-38,JacksonDatabind,DStar,4.5
+JacksonDatabind-41,JacksonDatabind,LFP-R,2.0
+JacksonDatabind-41,JacksonDatabind,LFP-R-noname,2.0
+JacksonDatabind-41,JacksonDatabind,reach posterior,1.0
+JacksonDatabind-41,JacksonDatabind,"LFP-1, retrained",1.0
+JacksonDatabind-41,JacksonDatabind,"LFP-1, 16 Dec",1.0
+JacksonDatabind-41,JacksonDatabind,"LFP-1-noname, 16 Dec",1.0
+JacksonDatabind-41,JacksonDatabind,Ochiai,2.0
+JacksonDatabind-41,JacksonDatabind,DStar,2.0
+JacksonDatabind-43,JacksonDatabind,LFP-R,16.0
+JacksonDatabind-43,JacksonDatabind,LFP-R-noname,53.0
+JacksonDatabind-43,JacksonDatabind,reach posterior,13.0
+JacksonDatabind-43,JacksonDatabind,"LFP-1, retrained",57.5
+JacksonDatabind-43,JacksonDatabind,"LFP-1, 16 Dec",42.5
+JacksonDatabind-43,JacksonDatabind,"LFP-1-noname, 16 Dec",40.0
+JacksonDatabind-43,JacksonDatabind,Ochiai,82.5
+JacksonDatabind-43,JacksonDatabind,DStar,82.5
+JacksonDatabind-45,JacksonDatabind,LFP-R,1.0
+JacksonDatabind-45,JacksonDatabind,LFP-R-noname,1.0
+JacksonDatabind-45,JacksonDatabind,reach posterior,4.0
+JacksonDatabind-45,JacksonDatabind,"LFP-1, retrained",1.0
+JacksonDatabind-45,JacksonDatabind,"LFP-1, 16 Dec",1.0
+JacksonDatabind-45,JacksonDatabind,"LFP-1-noname, 16 Dec",1.0
+JacksonDatabind-45,JacksonDatabind,Ochiai,1.0
+JacksonDatabind-45,JacksonDatabind,DStar,1.0
+JacksonDatabind-46,JacksonDatabind,LFP-R,4.0
+JacksonDatabind-46,JacksonDatabind,LFP-R-noname,2.0
+JacksonDatabind-46,JacksonDatabind,reach posterior,7.0
+JacksonDatabind-46,JacksonDatabind,"LFP-1, retrained",6.0
+JacksonDatabind-46,JacksonDatabind,"LFP-1, 16 Dec",6.0
+JacksonDatabind-46,JacksonDatabind,"LFP-1-noname, 16 Dec",1.0
+JacksonDatabind-46,JacksonDatabind,Ochiai,16.5
+JacksonDatabind-46,JacksonDatabind,DStar,16.5
+JacksonDatabind-52,JacksonDatabind,LFP-R,302.0
+JacksonDatabind-52,JacksonDatabind,LFP-R-noname,189.0
+JacksonDatabind-52,JacksonDatabind,reach posterior,307.0
+JacksonDatabind-52,JacksonDatabind,"LFP-1, retrained",173.0
+JacksonDatabind-52,JacksonDatabind,"LFP-1, 16 Dec",203.0
+JacksonDatabind-52,JacksonDatabind,"LFP-1-noname, 16 Dec",203.0
+JacksonDatabind-52,JacksonDatabind,Ochiai,105.5
+JacksonDatabind-52,JacksonDatabind,DStar,105.5
+JacksonDatabind-53,JacksonDatabind,LFP-R,27.0
+JacksonDatabind-53,JacksonDatabind,LFP-R-noname,67.0
+JacksonDatabind-53,JacksonDatabind,reach posterior,43.0
+JacksonDatabind-53,JacksonDatabind,"LFP-1, retrained",19.0
+JacksonDatabind-53,JacksonDatabind,"LFP-1, 16 Dec",37.0
+JacksonDatabind-53,JacksonDatabind,"LFP-1-noname, 16 Dec",94.0
+JacksonDatabind-53,JacksonDatabind,Ochiai,25.0
+JacksonDatabind-53,JacksonDatabind,DStar,25.0
+JacksonDatabind-54,JacksonDatabind,LFP-R,27.0
+JacksonDatabind-54,JacksonDatabind,LFP-R-noname,32.0
+JacksonDatabind-54,JacksonDatabind,reach posterior,35.0
+JacksonDatabind-54,JacksonDatabind,"LFP-1, retrained",16.5
+JacksonDatabind-54,JacksonDatabind,"LFP-1, 16 Dec",21.5
+JacksonDatabind-54,JacksonDatabind,"LFP-1-noname, 16 Dec",46.0
+JacksonDatabind-54,JacksonDatabind,Ochiai,14.0
+JacksonDatabind-54,JacksonDatabind,DStar,14.0
+JacksonDatabind-55,JacksonDatabind,LFP-R,4.0
+JacksonDatabind-55,JacksonDatabind,LFP-R-noname,6.0
+JacksonDatabind-55,JacksonDatabind,reach posterior,16.0
+JacksonDatabind-55,JacksonDatabind,"LFP-1, retrained",2.0
+JacksonDatabind-55,JacksonDatabind,"LFP-1, 16 Dec",5.0
+JacksonDatabind-55,JacksonDatabind,"LFP-1-noname, 16 Dec",7.0
+JacksonDatabind-55,JacksonDatabind,Ochiai,7.0
+JacksonDatabind-55,JacksonDatabind,DStar,7.0
+JacksonDatabind-56,JacksonDatabind,LFP-R,6.0
+JacksonDatabind-56,JacksonDatabind,LFP-R-noname,6.0
+JacksonDatabind-56,JacksonDatabind,reach posterior,8.0
+JacksonDatabind-56,JacksonDatabind,"LFP-1, retrained",5.0
+JacksonDatabind-56,JacksonDatabind,"LFP-1, 16 Dec",5.0
+JacksonDatabind-56,JacksonDatabind,"LFP-1-noname, 16 Dec",5.0
+JacksonDatabind-56,JacksonDatabind,Ochiai,5.5
+JacksonDatabind-56,JacksonDatabind,DStar,5.5
+JacksonDatabind-57,JacksonDatabind,LFP-R,2.0
+JacksonDatabind-57,JacksonDatabind,LFP-R-noname,2.0
+JacksonDatabind-57,JacksonDatabind,reach posterior,11.0
+JacksonDatabind-57,JacksonDatabind,"LFP-1, retrained",4.5
+JacksonDatabind-57,JacksonDatabind,"LFP-1, 16 Dec",4.5
+JacksonDatabind-57,JacksonDatabind,"LFP-1-noname, 16 Dec",6.0
+JacksonDatabind-57,JacksonDatabind,Ochiai,8.0
+JacksonDatabind-57,JacksonDatabind,DStar,8.0
+JacksonDatabind-6,JacksonDatabind,LFP-R,5.0
+JacksonDatabind-6,JacksonDatabind,LFP-R-noname,13.0
+JacksonDatabind-6,JacksonDatabind,reach posterior,8.0
+JacksonDatabind-6,JacksonDatabind,"LFP-1, retrained",6.0
+JacksonDatabind-6,JacksonDatabind,"LFP-1, 16 Dec",8.0
+JacksonDatabind-6,JacksonDatabind,"LFP-1-noname, 16 Dec",14.0
+JacksonDatabind-6,JacksonDatabind,Ochiai,6.5
+JacksonDatabind-6,JacksonDatabind,DStar,6.5
+JacksonDatabind-60,JacksonDatabind,LFP-R,3.0
+JacksonDatabind-60,JacksonDatabind,LFP-R-noname,2.0
+JacksonDatabind-60,JacksonDatabind,reach posterior,1.0
+JacksonDatabind-60,JacksonDatabind,"LFP-1, retrained",2.0
+JacksonDatabind-60,JacksonDatabind,"LFP-1, 16 Dec",2.0
+JacksonDatabind-60,JacksonDatabind,"LFP-1-noname, 16 Dec",1.0
+JacksonDatabind-60,JacksonDatabind,Ochiai,2.0
+JacksonDatabind-60,JacksonDatabind,DStar,2.0
+JacksonDatabind-63,JacksonDatabind,LFP-R,40.0
+JacksonDatabind-63,JacksonDatabind,LFP-R-noname,22.0
+JacksonDatabind-63,JacksonDatabind,reach posterior,47.0
+JacksonDatabind-63,JacksonDatabind,"LFP-1, retrained",39.5
+JacksonDatabind-63,JacksonDatabind,"LFP-1, 16 Dec",30.5
+JacksonDatabind-63,JacksonDatabind,"LFP-1-noname, 16 Dec",20.0
+JacksonDatabind-63,JacksonDatabind,Ochiai,45.0
+JacksonDatabind-63,JacksonDatabind,DStar,36.0
+JacksonDatabind-64,JacksonDatabind,LFP-R,37.0
+JacksonDatabind-64,JacksonDatabind,LFP-R-noname,24.0
+JacksonDatabind-64,JacksonDatabind,reach posterior,25.0
+JacksonDatabind-64,JacksonDatabind,"LFP-1, retrained",47.0
+JacksonDatabind-64,JacksonDatabind,"LFP-1, 16 Dec",39.0
+JacksonDatabind-64,JacksonDatabind,"LFP-1-noname, 16 Dec",27.0
+JacksonDatabind-64,JacksonDatabind,Ochiai,43.5
+JacksonDatabind-64,JacksonDatabind,DStar,43.5
+JacksonDatabind-66,JacksonDatabind,LFP-R,4.0
+JacksonDatabind-66,JacksonDatabind,LFP-R-noname,5.0
+JacksonDatabind-66,JacksonDatabind,reach posterior,4.0
+JacksonDatabind-66,JacksonDatabind,"LFP-1, retrained",3.5
+JacksonDatabind-66,JacksonDatabind,"LFP-1, 16 Dec",3.5
+JacksonDatabind-66,JacksonDatabind,"LFP-1-noname, 16 Dec",5.0
+JacksonDatabind-66,JacksonDatabind,Ochiai,6.5
+JacksonDatabind-66,JacksonDatabind,DStar,6.5
+JacksonDatabind-67,JacksonDatabind,LFP-R,104.0
+JacksonDatabind-67,JacksonDatabind,LFP-R-noname,95.0
+JacksonDatabind-67,JacksonDatabind,reach posterior,77.0
+JacksonDatabind-67,JacksonDatabind,"LFP-1, retrained",103.0
+JacksonDatabind-67,JacksonDatabind,"LFP-1, 16 Dec",143.0
+JacksonDatabind-67,JacksonDatabind,"LFP-1-noname, 16 Dec",88.0
+JacksonDatabind-67,JacksonDatabind,Ochiai,105.5
+JacksonDatabind-67,JacksonDatabind,DStar,105.5
+JacksonDatabind-68,JacksonDatabind,LFP-R,86.0
+JacksonDatabind-68,JacksonDatabind,LFP-R-noname,72.0
+JacksonDatabind-68,JacksonDatabind,reach posterior,232.0
+JacksonDatabind-68,JacksonDatabind,"LFP-1, retrained",255.0
+JacksonDatabind-68,JacksonDatabind,"LFP-1, 16 Dec",596.0
+JacksonDatabind-68,JacksonDatabind,"LFP-1-noname, 16 Dec",359.0
+JacksonDatabind-68,JacksonDatabind,Ochiai,455.5
+JacksonDatabind-68,JacksonDatabind,DStar,455.5
+JacksonDatabind-69,JacksonDatabind,LFP-R,3.0
+JacksonDatabind-69,JacksonDatabind,LFP-R-noname,18.0
+JacksonDatabind-69,JacksonDatabind,reach posterior,6.0
+JacksonDatabind-69,JacksonDatabind,"LFP-1, retrained",6.0
+JacksonDatabind-69,JacksonDatabind,"LFP-1, 16 Dec",6.0
+JacksonDatabind-69,JacksonDatabind,"LFP-1-noname, 16 Dec",9.0
+JacksonDatabind-69,JacksonDatabind,Ochiai,6.0
+JacksonDatabind-69,JacksonDatabind,DStar,6.0
+JacksonDatabind-70,JacksonDatabind,LFP-R,15.0
+JacksonDatabind-70,JacksonDatabind,LFP-R-noname,12.0
+JacksonDatabind-70,JacksonDatabind,reach posterior,12.0
+JacksonDatabind-70,JacksonDatabind,"LFP-1, retrained",49.5
+JacksonDatabind-70,JacksonDatabind,"LFP-1, 16 Dec",53.5
+JacksonDatabind-70,JacksonDatabind,"LFP-1-noname, 16 Dec",35.0
+JacksonDatabind-70,JacksonDatabind,Ochiai,115.0
+JacksonDatabind-70,JacksonDatabind,DStar,115.0
+JacksonDatabind-71,JacksonDatabind,LFP-R,153.0
+JacksonDatabind-71,JacksonDatabind,LFP-R-noname,59.0
+JacksonDatabind-71,JacksonDatabind,reach posterior,142.0
+JacksonDatabind-71,JacksonDatabind,"LFP-1, retrained",63.0
+JacksonDatabind-71,JacksonDatabind,"LFP-1, 16 Dec",58.0
+JacksonDatabind-71,JacksonDatabind,"LFP-1-noname, 16 Dec",52.0
+JacksonDatabind-71,JacksonDatabind,Ochiai,53.5
+JacksonDatabind-71,JacksonDatabind,DStar,53.5
+JacksonDatabind-73,JacksonDatabind,LFP-R,370.0
+JacksonDatabind-73,JacksonDatabind,LFP-R-noname,173.0
+JacksonDatabind-73,JacksonDatabind,reach posterior,240.0
+JacksonDatabind-73,JacksonDatabind,"LFP-1, retrained",497.0
+JacksonDatabind-73,JacksonDatabind,"LFP-1, 16 Dec",453.0
+JacksonDatabind-73,JacksonDatabind,"LFP-1-noname, 16 Dec",601.0
+JacksonDatabind-73,JacksonDatabind,Ochiai,2193.5
+JacksonDatabind-73,JacksonDatabind,DStar,2193.5
+JacksonDatabind-75,JacksonDatabind,LFP-R,12.0
+JacksonDatabind-75,JacksonDatabind,LFP-R-noname,15.0
+JacksonDatabind-75,JacksonDatabind,reach posterior,4.0
+JacksonDatabind-75,JacksonDatabind,"LFP-1, retrained",6.5
+JacksonDatabind-75,JacksonDatabind,"LFP-1, 16 Dec",6.5
+JacksonDatabind-75,JacksonDatabind,"LFP-1-noname, 16 Dec",14.0
+JacksonDatabind-75,JacksonDatabind,Ochiai,7.0
+JacksonDatabind-75,JacksonDatabind,DStar,7.0
+JacksonDatabind-76,JacksonDatabind,LFP-R,1.0
+JacksonDatabind-76,JacksonDatabind,LFP-R-noname,1.0
+JacksonDatabind-76,JacksonDatabind,reach posterior,1.0
+JacksonDatabind-76,JacksonDatabind,"LFP-1, retrained",2.0
+JacksonDatabind-76,JacksonDatabind,"LFP-1, 16 Dec",2.0
+JacksonDatabind-76,JacksonDatabind,"LFP-1-noname, 16 Dec",1.0
+JacksonDatabind-76,JacksonDatabind,Ochiai,2.0
+JacksonDatabind-76,JacksonDatabind,DStar,2.0
+JacksonDatabind-79,JacksonDatabind,LFP-R,15.0
+JacksonDatabind-79,JacksonDatabind,LFP-R-noname,29.0
+JacksonDatabind-79,JacksonDatabind,reach posterior,9.0
+JacksonDatabind-79,JacksonDatabind,"LFP-1, retrained",6.0
+JacksonDatabind-79,JacksonDatabind,"LFP-1, 16 Dec",9.0
+JacksonDatabind-79,JacksonDatabind,"LFP-1-noname, 16 Dec",22.0
+JacksonDatabind-79,JacksonDatabind,Ochiai,5.0
+JacksonDatabind-79,JacksonDatabind,DStar,5.0
+JacksonDatabind-8,JacksonDatabind,LFP-R,11.0
+JacksonDatabind-8,JacksonDatabind,LFP-R-noname,6.0
+JacksonDatabind-8,JacksonDatabind,reach posterior,15.0
+JacksonDatabind-8,JacksonDatabind,"LFP-1, retrained",7.0
+JacksonDatabind-8,JacksonDatabind,"LFP-1, 16 Dec",7.0
+JacksonDatabind-8,JacksonDatabind,"LFP-1-noname, 16 Dec",6.0
+JacksonDatabind-8,JacksonDatabind,Ochiai,7.0
+JacksonDatabind-8,JacksonDatabind,DStar,7.0
+JacksonDatabind-81,JacksonDatabind,LFP-R,9778.0
+JacksonDatabind-81,JacksonDatabind,LFP-R-noname,9778.0
+JacksonDatabind-81,JacksonDatabind,reach posterior,9778.0
+JacksonDatabind-81,JacksonDatabind,"LFP-1, retrained",9778.0
+JacksonDatabind-81,JacksonDatabind,"LFP-1, 16 Dec",9778.0
+JacksonDatabind-81,JacksonDatabind,"LFP-1-noname, 16 Dec",9778.0
+JacksonDatabind-81,JacksonDatabind,Ochiai,9778.0
+JacksonDatabind-81,JacksonDatabind,DStar,9778.0
+JacksonDatabind-82,JacksonDatabind,LFP-R,87.0
+JacksonDatabind-82,JacksonDatabind,LFP-R-noname,47.0
+JacksonDatabind-82,JacksonDatabind,reach posterior,229.0
+JacksonDatabind-82,JacksonDatabind,"LFP-1, retrained",19.0
+JacksonDatabind-82,JacksonDatabind,"LFP-1, 16 Dec",33.0
+JacksonDatabind-82,JacksonDatabind,"LFP-1-noname, 16 Dec",42.0
+JacksonDatabind-82,JacksonDatabind,Ochiai,17.0
+JacksonDatabind-82,JacksonDatabind,DStar,17.0
+JacksonDatabind-83,JacksonDatabind,LFP-R,31.0
+JacksonDatabind-83,JacksonDatabind,LFP-R-noname,23.0
+JacksonDatabind-83,JacksonDatabind,reach posterior,39.0
+JacksonDatabind-83,JacksonDatabind,"LFP-1, retrained",49.5
+JacksonDatabind-83,JacksonDatabind,"LFP-1, 16 Dec",62.5
+JacksonDatabind-83,JacksonDatabind,"LFP-1-noname, 16 Dec",48.0
+JacksonDatabind-83,JacksonDatabind,Ochiai,91.0
+JacksonDatabind-83,JacksonDatabind,DStar,91.0
+JacksonDatabind-85,JacksonDatabind,LFP-R,2.0
+JacksonDatabind-85,JacksonDatabind,LFP-R-noname,1.0
+JacksonDatabind-85,JacksonDatabind,reach posterior,8.0
+JacksonDatabind-85,JacksonDatabind,"LFP-1, retrained",1.0
+JacksonDatabind-85,JacksonDatabind,"LFP-1, 16 Dec",1.0
+JacksonDatabind-85,JacksonDatabind,"LFP-1-noname, 16 Dec",1.0
+JacksonDatabind-85,JacksonDatabind,Ochiai,1.0
+JacksonDatabind-85,JacksonDatabind,DStar,1.0
+JacksonDatabind-87,JacksonDatabind,LFP-R,1.0
+JacksonDatabind-87,JacksonDatabind,LFP-R-noname,5.0
+JacksonDatabind-87,JacksonDatabind,reach posterior,1.0
+JacksonDatabind-87,JacksonDatabind,"LFP-1, retrained",6.0
+JacksonDatabind-87,JacksonDatabind,"LFP-1, 16 Dec",6.0
+JacksonDatabind-87,JacksonDatabind,"LFP-1-noname, 16 Dec",3.0
+JacksonDatabind-87,JacksonDatabind,Ochiai,7.0
+JacksonDatabind-87,JacksonDatabind,DStar,7.0
+JacksonDatabind-9,JacksonDatabind,LFP-R,43.0
+JacksonDatabind-9,JacksonDatabind,LFP-R-noname,9.0
+JacksonDatabind-9,JacksonDatabind,reach posterior,48.0
+JacksonDatabind-9,JacksonDatabind,"LFP-1, retrained",15.0
+JacksonDatabind-9,JacksonDatabind,"LFP-1, 16 Dec",14.0
+JacksonDatabind-9,JacksonDatabind,"LFP-1-noname, 16 Dec",9.0
+JacksonDatabind-9,JacksonDatabind,Ochiai,10.5
+JacksonDatabind-9,JacksonDatabind,DStar,10.5
+JacksonDatabind-90,JacksonDatabind,LFP-R,47.0
+JacksonDatabind-90,JacksonDatabind,LFP-R-noname,38.0
+JacksonDatabind-90,JacksonDatabind,reach posterior,42.0
+JacksonDatabind-90,JacksonDatabind,"LFP-1, retrained",43.0
+JacksonDatabind-90,JacksonDatabind,"LFP-1, 16 Dec",55.0
+JacksonDatabind-90,JacksonDatabind,"LFP-1-noname, 16 Dec",58.0
+JacksonDatabind-90,JacksonDatabind,Ochiai,55.0
+JacksonDatabind-90,JacksonDatabind,DStar,55.0
+JacksonDatabind-91,JacksonDatabind,LFP-R,321.0
+JacksonDatabind-91,JacksonDatabind,LFP-R-noname,668.0
+JacksonDatabind-91,JacksonDatabind,reach posterior,708.0
+JacksonDatabind-91,JacksonDatabind,"LFP-1, retrained",436.0
+JacksonDatabind-91,JacksonDatabind,"LFP-1, 16 Dec",462.0
+JacksonDatabind-91,JacksonDatabind,"LFP-1-noname, 16 Dec",726.0
+JacksonDatabind-91,JacksonDatabind,Ochiai,482.5
+JacksonDatabind-91,JacksonDatabind,DStar,482.5
+JacksonDatabind-93,JacksonDatabind,LFP-R,4.0
+JacksonDatabind-93,JacksonDatabind,LFP-R-noname,4.0
+JacksonDatabind-93,JacksonDatabind,reach posterior,1.0
+JacksonDatabind-93,JacksonDatabind,"LFP-1, retrained",3.5
+JacksonDatabind-93,JacksonDatabind,"LFP-1, 16 Dec",3.5
+JacksonDatabind-93,JacksonDatabind,"LFP-1-noname, 16 Dec",2.0
+JacksonDatabind-93,JacksonDatabind,Ochiai,3.5
+JacksonDatabind-93,JacksonDatabind,DStar,3.5
+JacksonDatabind-95,JacksonDatabind,LFP-R,38.0
+JacksonDatabind-95,JacksonDatabind,LFP-R-noname,20.0
+JacksonDatabind-95,JacksonDatabind,reach posterior,149.0
+JacksonDatabind-95,JacksonDatabind,"LFP-1, retrained",56.0
+JacksonDatabind-95,JacksonDatabind,"LFP-1, 16 Dec",66.0
+JacksonDatabind-95,JacksonDatabind,"LFP-1-noname, 16 Dec",36.0
+JacksonDatabind-95,JacksonDatabind,Ochiai,46.0
+JacksonDatabind-95,JacksonDatabind,DStar,46.0
+JacksonDatabind-96,JacksonDatabind,LFP-R,59.0
+JacksonDatabind-96,JacksonDatabind,LFP-R-noname,46.0
+JacksonDatabind-96,JacksonDatabind,reach posterior,96.0
+JacksonDatabind-96,JacksonDatabind,"LFP-1, retrained",33.5
+JacksonDatabind-96,JacksonDatabind,"LFP-1, 16 Dec",37.5
+JacksonDatabind-96,JacksonDatabind,"LFP-1-noname, 16 Dec",46.0
+JacksonDatabind-96,JacksonDatabind,Ochiai,17.5
+JacksonDatabind-96,JacksonDatabind,DStar,17.5
+JacksonDatabind-97,JacksonDatabind,LFP-R,4.0
+JacksonDatabind-97,JacksonDatabind,LFP-R-noname,3.0
+JacksonDatabind-97,JacksonDatabind,reach posterior,7.0
+JacksonDatabind-97,JacksonDatabind,"LFP-1, retrained",3.0
+JacksonDatabind-97,JacksonDatabind,"LFP-1, 16 Dec",2.0
+JacksonDatabind-97,JacksonDatabind,"LFP-1-noname, 16 Dec",3.0
+JacksonDatabind-97,JacksonDatabind,Ochiai,3.0
+JacksonDatabind-97,JacksonDatabind,DStar,3.0
+JacksonDatabind-98,JacksonDatabind,LFP-R,1.0
+JacksonDatabind-98,JacksonDatabind,LFP-R-noname,17.0
+JacksonDatabind-98,JacksonDatabind,reach posterior,8.0
+JacksonDatabind-98,JacksonDatabind,"LFP-1, retrained",181.0
+JacksonDatabind-98,JacksonDatabind,"LFP-1, 16 Dec",229.0
+JacksonDatabind-98,JacksonDatabind,"LFP-1-noname, 16 Dec",154.0
+JacksonDatabind-98,JacksonDatabind,Ochiai,244.0
+JacksonDatabind-98,JacksonDatabind,DStar,244.0
+JacksonXml-1,JacksonXml,LFP-R,2.0
+JacksonXml-1,JacksonXml,LFP-R-noname,1.0
+JacksonXml-1,JacksonXml,reach posterior,50.0
+JacksonXml-1,JacksonXml,"LFP-1, retrained",3.5
+JacksonXml-1,JacksonXml,"LFP-1, 16 Dec",57.5
+JacksonXml-1,JacksonXml,"LFP-1-noname, 16 Dec",31.0
+JacksonXml-1,JacksonXml,Ochiai,2.5
+JacksonXml-1,JacksonXml,DStar,2.5
+JacksonXml-2,JacksonXml,LFP-R,137.0
+JacksonXml-2,JacksonXml,LFP-R-noname,167.0
+JacksonXml-2,JacksonXml,reach posterior,147.0
+JacksonXml-2,JacksonXml,"LFP-1, retrained",173.5
+JacksonXml-2,JacksonXml,"LFP-1, 16 Dec",186.5
+JacksonXml-2,JacksonXml,"LFP-1-noname, 16 Dec",186.0
+JacksonXml-2,JacksonXml,Ochiai,195.5
+JacksonXml-2,JacksonXml,DStar,195.5
+JacksonXml-3,JacksonXml,LFP-R,2.0
+JacksonXml-3,JacksonXml,LFP-R-noname,2.0
+JacksonXml-3,JacksonXml,reach posterior,2.0
+JacksonXml-3,JacksonXml,"LFP-1, retrained",2.0
+JacksonXml-3,JacksonXml,"LFP-1, 16 Dec",2.0
+JacksonXml-3,JacksonXml,"LFP-1-noname, 16 Dec",2.0
+JacksonXml-3,JacksonXml,Ochiai,2.0
+JacksonXml-3,JacksonXml,DStar,2.0
+JacksonXml-4,JacksonXml,LFP-R,6.0
+JacksonXml-4,JacksonXml,LFP-R-noname,8.0
+JacksonXml-4,JacksonXml,reach posterior,13.0
+JacksonXml-4,JacksonXml,"LFP-1, retrained",2.5
+JacksonXml-4,JacksonXml,"LFP-1, 16 Dec",2.5
+JacksonXml-4,JacksonXml,"LFP-1-noname, 16 Dec",4.0
+JacksonXml-4,JacksonXml,Ochiai,3.5
+JacksonXml-4,JacksonXml,DStar,3.5
+JacksonXml-5,JacksonXml,LFP-R,106.0
+JacksonXml-5,JacksonXml,LFP-R-noname,63.0
+JacksonXml-5,JacksonXml,reach posterior,292.0
+JacksonXml-5,JacksonXml,"LFP-1, retrained",30.0
+JacksonXml-5,JacksonXml,"LFP-1, 16 Dec",18.0
+JacksonXml-5,JacksonXml,"LFP-1-noname, 16 Dec",28.0
+JacksonXml-5,JacksonXml,Ochiai,16.5
+JacksonXml-5,JacksonXml,DStar,16.5
+Jsoup-1,Jsoup,LFP-R,2.0
+Jsoup-1,Jsoup,LFP-R-noname,2.0
+Jsoup-1,Jsoup,reach posterior,82.0
+Jsoup-1,Jsoup,"LFP-1, retrained",3.0
+Jsoup-1,Jsoup,"LFP-1, 16 Dec",3.0
+Jsoup-1,Jsoup,"LFP-1-noname, 16 Dec",2.0
+Jsoup-1,Jsoup,Ochiai,3.0
+Jsoup-1,Jsoup,DStar,3.0
+Jsoup-12,Jsoup,LFP-R,29.0
+Jsoup-12,Jsoup,LFP-R-noname,25.0
+Jsoup-12,Jsoup,reach posterior,35.0
+Jsoup-12,Jsoup,"LFP-1, retrained",37.0
+Jsoup-12,Jsoup,"LFP-1, 16 Dec",36.0
+Jsoup-12,Jsoup,"LFP-1-noname, 16 Dec",24.0
+Jsoup-12,Jsoup,Ochiai,47.0
+Jsoup-12,Jsoup,DStar,47.0
+Jsoup-15,Jsoup,LFP-R,2999.0
+Jsoup-15,Jsoup,LFP-R-noname,2999.0
+Jsoup-15,Jsoup,reach posterior,2999.0
+Jsoup-15,Jsoup,"LFP-1, retrained",2999.0
+Jsoup-15,Jsoup,"LFP-1, 16 Dec",2999.0
+Jsoup-15,Jsoup,"LFP-1-noname, 16 Dec",2999.0
+Jsoup-15,Jsoup,Ochiai,2999.0
+Jsoup-15,Jsoup,DStar,2999.0
+Jsoup-16,Jsoup,LFP-R,1.0
+Jsoup-16,Jsoup,LFP-R-noname,2.0
+Jsoup-16,Jsoup,reach posterior,3.0
+Jsoup-16,Jsoup,"LFP-1, retrained",1.5
+Jsoup-16,Jsoup,"LFP-1, 16 Dec",6.5
+Jsoup-16,Jsoup,"LFP-1-noname, 16 Dec",8.0
+Jsoup-16,Jsoup,Ochiai,1.5
+Jsoup-16,Jsoup,DStar,1.5
+Jsoup-17,Jsoup,LFP-R,380.0
+Jsoup-17,Jsoup,LFP-R-noname,368.0
+Jsoup-17,Jsoup,reach posterior,409.0
+Jsoup-17,Jsoup,"LFP-1, retrained",409.0
+Jsoup-17,Jsoup,"LFP-1, 16 Dec",370.0
+Jsoup-17,Jsoup,"LFP-1-noname, 16 Dec",366.0
+Jsoup-17,Jsoup,Ochiai,294.0
+Jsoup-17,Jsoup,DStar,294.0
+Jsoup-18,Jsoup,LFP-R,1.0
+Jsoup-18,Jsoup,LFP-R-noname,2.0
+Jsoup-18,Jsoup,reach posterior,1.0
+Jsoup-18,Jsoup,"LFP-1, retrained",2.0
+Jsoup-18,Jsoup,"LFP-1, 16 Dec",2.0
+Jsoup-18,Jsoup,"LFP-1-noname, 16 Dec",1.0
+Jsoup-18,Jsoup,Ochiai,2.5
+Jsoup-18,Jsoup,DStar,2.5
+Jsoup-21,Jsoup,LFP-R,2.0
+Jsoup-21,Jsoup,LFP-R-noname,3.0
+Jsoup-21,Jsoup,reach posterior,1.0
+Jsoup-21,Jsoup,"LFP-1, retrained",3.0
+Jsoup-21,Jsoup,"LFP-1, 16 Dec",6.0
+Jsoup-21,Jsoup,"LFP-1-noname, 16 Dec",4.0
+Jsoup-21,Jsoup,Ochiai,8.0
+Jsoup-21,Jsoup,DStar,6.0
+Jsoup-22,Jsoup,LFP-R,1.0
+Jsoup-22,Jsoup,LFP-R-noname,1.0
+Jsoup-22,Jsoup,reach posterior,1.0
+Jsoup-22,Jsoup,"LFP-1, retrained",1.0
+Jsoup-22,Jsoup,"LFP-1, 16 Dec",1.0
+Jsoup-22,Jsoup,"LFP-1-noname, 16 Dec",1.0
+Jsoup-22,Jsoup,Ochiai,1.0
+Jsoup-22,Jsoup,DStar,1.0
+Jsoup-23,Jsoup,LFP-R,49.0
+Jsoup-23,Jsoup,LFP-R-noname,34.0
+Jsoup-23,Jsoup,reach posterior,46.0
+Jsoup-23,Jsoup,"LFP-1, retrained",31.0
+Jsoup-23,Jsoup,"LFP-1, 16 Dec",38.0
+Jsoup-23,Jsoup,"LFP-1-noname, 16 Dec",116.0
+Jsoup-23,Jsoup,Ochiai,109.5
+Jsoup-23,Jsoup,DStar,109.5
+Jsoup-24,Jsoup,LFP-R,5.0
+Jsoup-24,Jsoup,LFP-R-noname,10.0
+Jsoup-24,Jsoup,reach posterior,5.0
+Jsoup-24,Jsoup,"LFP-1, retrained",3.0
+Jsoup-24,Jsoup,"LFP-1, 16 Dec",3.0
+Jsoup-24,Jsoup,"LFP-1-noname, 16 Dec",15.0
+Jsoup-24,Jsoup,Ochiai,3.0
+Jsoup-24,Jsoup,DStar,3.0
+Jsoup-25,Jsoup,LFP-R,580.0
+Jsoup-25,Jsoup,LFP-R-noname,603.0
+Jsoup-25,Jsoup,reach posterior,611.0
+Jsoup-25,Jsoup,"LFP-1, retrained",607.0
+Jsoup-25,Jsoup,"LFP-1, 16 Dec",607.0
+Jsoup-25,Jsoup,"LFP-1-noname, 16 Dec",614.0
+Jsoup-25,Jsoup,Ochiai,617.5
+Jsoup-25,Jsoup,DStar,617.5
+Jsoup-27,Jsoup,LFP-R,2.0
+Jsoup-27,Jsoup,LFP-R-noname,2.0
+Jsoup-27,Jsoup,reach posterior,2.0
+Jsoup-27,Jsoup,"LFP-1, retrained",3.5
+Jsoup-27,Jsoup,"LFP-1, 16 Dec",3.5
+Jsoup-27,Jsoup,"LFP-1-noname, 16 Dec",1.0
+Jsoup-27,Jsoup,Ochiai,3.5
+Jsoup-27,Jsoup,DStar,3.5
+Jsoup-28,Jsoup,LFP-R,1.0
+Jsoup-28,Jsoup,LFP-R-noname,3.0
+Jsoup-28,Jsoup,reach posterior,1.0
+Jsoup-28,Jsoup,"LFP-1, retrained",2.5
+Jsoup-28,Jsoup,"LFP-1, 16 Dec",29.5
+Jsoup-28,Jsoup,"LFP-1-noname, 16 Dec",33.0
+Jsoup-28,Jsoup,Ochiai,9.0
+Jsoup-28,Jsoup,DStar,8.0
+Jsoup-29,Jsoup,LFP-R,2.0
+Jsoup-29,Jsoup,LFP-R-noname,7.0
+Jsoup-29,Jsoup,reach posterior,7.0
+Jsoup-29,Jsoup,"LFP-1, retrained",8.5
+Jsoup-29,Jsoup,"LFP-1, 16 Dec",8.5
+Jsoup-29,Jsoup,"LFP-1-noname, 16 Dec",11.0
+Jsoup-29,Jsoup,Ochiai,17.0
+Jsoup-29,Jsoup,DStar,17.0
+Jsoup-3,Jsoup,LFP-R,35.0
+Jsoup-3,Jsoup,LFP-R-noname,74.0
+Jsoup-3,Jsoup,reach posterior,53.0
+Jsoup-3,Jsoup,"LFP-1, retrained",4.5
+Jsoup-3,Jsoup,"LFP-1, 16 Dec",37.5
+Jsoup-3,Jsoup,"LFP-1-noname, 16 Dec",167.0
+Jsoup-3,Jsoup,Ochiai,6.5
+Jsoup-3,Jsoup,DStar,16.0
+Jsoup-30,Jsoup,LFP-R,38.0
+Jsoup-30,Jsoup,LFP-R-noname,444.0
+Jsoup-30,Jsoup,reach posterior,13.0
+Jsoup-30,Jsoup,"LFP-1, retrained",176.5
+Jsoup-30,Jsoup,"LFP-1, 16 Dec",88.5
+Jsoup-30,Jsoup,"LFP-1-noname, 16 Dec",272.0
+Jsoup-30,Jsoup,Ochiai,804.5
+Jsoup-30,Jsoup,DStar,804.5
+Jsoup-32,Jsoup,LFP-R,5.0
+Jsoup-32,Jsoup,LFP-R-noname,12.0
+Jsoup-32,Jsoup,reach posterior,5.0
+Jsoup-32,Jsoup,"LFP-1, retrained",2.0
+Jsoup-32,Jsoup,"LFP-1, 16 Dec",2.0
+Jsoup-32,Jsoup,"LFP-1-noname, 16 Dec",10.0
+Jsoup-32,Jsoup,Ochiai,14.5
+Jsoup-32,Jsoup,DStar,14.5
+Jsoup-34,Jsoup,LFP-R,4.0
+Jsoup-34,Jsoup,LFP-R-noname,4.0
+Jsoup-34,Jsoup,reach posterior,3.0
+Jsoup-34,Jsoup,"LFP-1, retrained",4.5
+Jsoup-34,Jsoup,"LFP-1, 16 Dec",4.5
+Jsoup-34,Jsoup,"LFP-1-noname, 16 Dec",5.0
+Jsoup-34,Jsoup,Ochiai,7.5
+Jsoup-34,Jsoup,DStar,7.5
+Jsoup-36,Jsoup,LFP-R,9.0
+Jsoup-36,Jsoup,LFP-R-noname,9.0
+Jsoup-36,Jsoup,reach posterior,9.0
+Jsoup-36,Jsoup,"LFP-1, retrained",11.0
+Jsoup-36,Jsoup,"LFP-1, 16 Dec",1.0
+Jsoup-36,Jsoup,"LFP-1-noname, 16 Dec",1.0
+Jsoup-36,Jsoup,Ochiai,6.0
+Jsoup-36,Jsoup,DStar,6.0
+Jsoup-37,Jsoup,LFP-R,3.0
+Jsoup-37,Jsoup,LFP-R-noname,11.0
+Jsoup-37,Jsoup,reach posterior,12.0
+Jsoup-37,Jsoup,"LFP-1, retrained",11.0
+Jsoup-37,Jsoup,"LFP-1, 16 Dec",11.0
+Jsoup-37,Jsoup,"LFP-1-noname, 16 Dec",15.0
+Jsoup-37,Jsoup,Ochiai,20.0
+Jsoup-37,Jsoup,DStar,20.0
+Jsoup-4,Jsoup,LFP-R,16.0
+Jsoup-4,Jsoup,LFP-R-noname,51.0
+Jsoup-4,Jsoup,reach posterior,13.0
+Jsoup-4,Jsoup,"LFP-1, retrained",2158.5
+Jsoup-4,Jsoup,"LFP-1, 16 Dec",2158.5
+Jsoup-4,Jsoup,"LFP-1-noname, 16 Dec",102.0
+Jsoup-4,Jsoup,Ochiai,1088.5
+Jsoup-4,Jsoup,DStar,1088.5
+Jsoup-40,Jsoup,LFP-R,2.0
+Jsoup-40,Jsoup,LFP-R-noname,2.0
+Jsoup-40,Jsoup,reach posterior,4.0
+Jsoup-40,Jsoup,"LFP-1, retrained",2.5
+Jsoup-40,Jsoup,"LFP-1, 16 Dec",2.5
+Jsoup-40,Jsoup,"LFP-1-noname, 16 Dec",2.0
+Jsoup-40,Jsoup,Ochiai,8.5
+Jsoup-40,Jsoup,DStar,8.5
+Jsoup-41,Jsoup,LFP-R,3.0
+Jsoup-41,Jsoup,LFP-R-noname,11.0
+Jsoup-41,Jsoup,reach posterior,3.0
+Jsoup-41,Jsoup,"LFP-1, retrained",1.5
+Jsoup-41,Jsoup,"LFP-1, 16 Dec",1.5
+Jsoup-41,Jsoup,"LFP-1-noname, 16 Dec",15.0
+Jsoup-41,Jsoup,Ochiai,8.5
+Jsoup-41,Jsoup,DStar,8.5
+Jsoup-42,Jsoup,LFP-R,3.0
+Jsoup-42,Jsoup,LFP-R-noname,3.0
+Jsoup-42,Jsoup,reach posterior,2.0
+Jsoup-42,Jsoup,"LFP-1, retrained",2.0
+Jsoup-42,Jsoup,"LFP-1, 16 Dec",2.0
+Jsoup-42,Jsoup,"LFP-1-noname, 16 Dec",2.0
+Jsoup-42,Jsoup,Ochiai,2.5
+Jsoup-42,Jsoup,DStar,2.5
+Jsoup-43,Jsoup,LFP-R,8.0
+Jsoup-43,Jsoup,LFP-R-noname,17.0
+Jsoup-43,Jsoup,reach posterior,8.0
+Jsoup-43,Jsoup,"LFP-1, retrained",12.0
+Jsoup-43,Jsoup,"LFP-1, 16 Dec",7.0
+Jsoup-43,Jsoup,"LFP-1-noname, 16 Dec",12.0
+Jsoup-43,Jsoup,Ochiai,16.5
+Jsoup-43,Jsoup,DStar,16.5
+Jsoup-45,Jsoup,LFP-R,36.0
+Jsoup-45,Jsoup,LFP-R-noname,140.0
+Jsoup-45,Jsoup,reach posterior,14.0
+Jsoup-45,Jsoup,"LFP-1, retrained",71.5
+Jsoup-45,Jsoup,"LFP-1, 16 Dec",91.5
+Jsoup-45,Jsoup,"LFP-1-noname, 16 Dec",212.0
+Jsoup-45,Jsoup,Ochiai,208.5
+Jsoup-45,Jsoup,DStar,208.5
+Jsoup-46,Jsoup,LFP-R,5.0
+Jsoup-46,Jsoup,LFP-R-noname,3.0
+Jsoup-46,Jsoup,reach posterior,7.0
+Jsoup-46,Jsoup,"LFP-1, retrained",2.0
+Jsoup-46,Jsoup,"LFP-1, 16 Dec",3.0
+Jsoup-46,Jsoup,"LFP-1-noname, 16 Dec",3.0
+Jsoup-46,Jsoup,Ochiai,2.0
+Jsoup-46,Jsoup,DStar,2.0
+Jsoup-47,Jsoup,LFP-R,2.0
+Jsoup-47,Jsoup,LFP-R-noname,1.0
+Jsoup-47,Jsoup,reach posterior,1.0
+Jsoup-47,Jsoup,"LFP-1, retrained",5.0
+Jsoup-47,Jsoup,"LFP-1, 16 Dec",5.0
+Jsoup-47,Jsoup,"LFP-1-noname, 16 Dec",3.0
+Jsoup-47,Jsoup,Ochiai,6.0
+Jsoup-47,Jsoup,DStar,6.0
+Jsoup-48,Jsoup,LFP-R,1.0
+Jsoup-48,Jsoup,LFP-R-noname,1.0
+Jsoup-48,Jsoup,reach posterior,1.0
+Jsoup-48,Jsoup,"LFP-1, retrained",1.5
+Jsoup-48,Jsoup,"LFP-1, 16 Dec",1.5
+Jsoup-48,Jsoup,"LFP-1-noname, 16 Dec",1.0
+Jsoup-48,Jsoup,Ochiai,1.5
+Jsoup-48,Jsoup,DStar,1.5
+Jsoup-49,Jsoup,LFP-R,56.0
+Jsoup-49,Jsoup,LFP-R-noname,39.0
+Jsoup-49,Jsoup,reach posterior,65.0
+Jsoup-49,Jsoup,"LFP-1, retrained",27.5
+Jsoup-49,Jsoup,"LFP-1, 16 Dec",47.5
+Jsoup-49,Jsoup,"LFP-1-noname, 16 Dec",33.0
+Jsoup-49,Jsoup,Ochiai,26.0
+Jsoup-49,Jsoup,DStar,26.0
+Jsoup-5,Jsoup,LFP-R,1.0
+Jsoup-5,Jsoup,LFP-R-noname,1.0
+Jsoup-5,Jsoup,reach posterior,2.0
+Jsoup-5,Jsoup,"LFP-1, retrained",1.0
+Jsoup-5,Jsoup,"LFP-1, 16 Dec",1.0
+Jsoup-5,Jsoup,"LFP-1-noname, 16 Dec",1.0
+Jsoup-5,Jsoup,Ochiai,1.5
+Jsoup-5,Jsoup,DStar,1.5
+Jsoup-50,Jsoup,LFP-R,6.0
+Jsoup-50,Jsoup,LFP-R-noname,17.0
+Jsoup-50,Jsoup,reach posterior,6.0
+Jsoup-50,Jsoup,"LFP-1, retrained",21.0
+Jsoup-50,Jsoup,"LFP-1, 16 Dec",21.0
+Jsoup-50,Jsoup,"LFP-1-noname, 16 Dec",21.0
+Jsoup-50,Jsoup,Ochiai,57.0
+Jsoup-50,Jsoup,DStar,57.0
+Jsoup-51,Jsoup,LFP-R,286.0
+Jsoup-51,Jsoup,LFP-R-noname,274.0
+Jsoup-51,Jsoup,reach posterior,345.0
+Jsoup-51,Jsoup,"LFP-1, retrained",343.5
+Jsoup-51,Jsoup,"LFP-1, 16 Dec",350.5
+Jsoup-51,Jsoup,"LFP-1-noname, 16 Dec",333.0
+Jsoup-51,Jsoup,Ochiai,342.5
+Jsoup-51,Jsoup,DStar,342.5
+Jsoup-52,Jsoup,LFP-R,9.0
+Jsoup-52,Jsoup,LFP-R-noname,6.0
+Jsoup-52,Jsoup,reach posterior,15.0
+Jsoup-52,Jsoup,"LFP-1, retrained",6.5
+Jsoup-52,Jsoup,"LFP-1, 16 Dec",8.5
+Jsoup-52,Jsoup,"LFP-1-noname, 16 Dec",11.0
+Jsoup-52,Jsoup,Ochiai,10.5
+Jsoup-52,Jsoup,DStar,10.5
+Jsoup-56,Jsoup,LFP-R,46.0
+Jsoup-56,Jsoup,LFP-R-noname,20.0
+Jsoup-56,Jsoup,reach posterior,71.0
+Jsoup-56,Jsoup,"LFP-1, retrained",28.0
+Jsoup-56,Jsoup,"LFP-1, 16 Dec",28.0
+Jsoup-56,Jsoup,"LFP-1-noname, 16 Dec",19.0
+Jsoup-56,Jsoup,Ochiai,15.0
+Jsoup-56,Jsoup,DStar,15.0
+Jsoup-57,Jsoup,LFP-R,8.0
+Jsoup-57,Jsoup,LFP-R-noname,8.0
+Jsoup-57,Jsoup,reach posterior,8.0
+Jsoup-57,Jsoup,"LFP-1, retrained",10.5
+Jsoup-57,Jsoup,"LFP-1, 16 Dec",10.5
+Jsoup-57,Jsoup,"LFP-1-noname, 16 Dec",5.0
+Jsoup-57,Jsoup,Ochiai,6.0
+Jsoup-57,Jsoup,DStar,6.0
+Jsoup-58,Jsoup,LFP-R,1.0
+Jsoup-58,Jsoup,LFP-R-noname,1.0
+Jsoup-58,Jsoup,reach posterior,1.0
+Jsoup-58,Jsoup,"LFP-1, retrained",2.5
+Jsoup-58,Jsoup,"LFP-1, 16 Dec",2.5
+Jsoup-58,Jsoup,"LFP-1-noname, 16 Dec",3.0
+Jsoup-58,Jsoup,Ochiai,2.5
+Jsoup-58,Jsoup,DStar,2.5
+Jsoup-6,Jsoup,LFP-R,1.0
+Jsoup-6,Jsoup,LFP-R-noname,1.0
+Jsoup-6,Jsoup,reach posterior,13.0
+Jsoup-6,Jsoup,"LFP-1, retrained",4.5
+Jsoup-6,Jsoup,"LFP-1, 16 Dec",4.5
+Jsoup-6,Jsoup,"LFP-1-noname, 16 Dec",6.0
+Jsoup-6,Jsoup,Ochiai,8.5
+Jsoup-6,Jsoup,DStar,8.5
+Jsoup-61,Jsoup,LFP-R,2.0
+Jsoup-61,Jsoup,LFP-R-noname,1.0
+Jsoup-61,Jsoup,reach posterior,1.0
+Jsoup-61,Jsoup,"LFP-1, retrained",3.5
+Jsoup-61,Jsoup,"LFP-1, 16 Dec",3.5
+Jsoup-61,Jsoup,"LFP-1-noname, 16 Dec",2.0
+Jsoup-61,Jsoup,Ochiai,3.5
+Jsoup-61,Jsoup,DStar,3.5
+Jsoup-62,Jsoup,LFP-R,29.0
+Jsoup-62,Jsoup,LFP-R-noname,31.0
+Jsoup-62,Jsoup,reach posterior,45.0
+Jsoup-62,Jsoup,"LFP-1, retrained",42.5
+Jsoup-62,Jsoup,"LFP-1, 16 Dec",35.5
+Jsoup-62,Jsoup,"LFP-1-noname, 16 Dec",40.0
+Jsoup-62,Jsoup,Ochiai,62.5
+Jsoup-62,Jsoup,DStar,62.5
+Jsoup-63,Jsoup,LFP-R,17.0
+Jsoup-63,Jsoup,LFP-R-noname,16.0
+Jsoup-63,Jsoup,reach posterior,41.0
+Jsoup-63,Jsoup,"LFP-1, retrained",21.5
+Jsoup-63,Jsoup,"LFP-1, 16 Dec",22.0
+Jsoup-63,Jsoup,"LFP-1-noname, 16 Dec",10.0
+Jsoup-63,Jsoup,Ochiai,26.5
+Jsoup-63,Jsoup,DStar,16.5
+Jsoup-64,Jsoup,LFP-R,40.0
+Jsoup-64,Jsoup,LFP-R-noname,65.0
+Jsoup-64,Jsoup,reach posterior,48.0
+Jsoup-64,Jsoup,"LFP-1, retrained",20.0
+Jsoup-64,Jsoup,"LFP-1, 16 Dec",19.0
+Jsoup-64,Jsoup,"LFP-1-noname, 16 Dec",44.0
+Jsoup-64,Jsoup,Ochiai,20.0
+Jsoup-64,Jsoup,DStar,20.0
+Jsoup-65,Jsoup,LFP-R,80.0
+Jsoup-65,Jsoup,LFP-R-noname,80.0
+Jsoup-65,Jsoup,reach posterior,31.0
+Jsoup-65,Jsoup,"LFP-1, retrained",107.0
+Jsoup-65,Jsoup,"LFP-1, 16 Dec",110.0
+Jsoup-65,Jsoup,"LFP-1-noname, 16 Dec",61.0
+Jsoup-65,Jsoup,Ochiai,196.0
+Jsoup-65,Jsoup,DStar,196.0
+Jsoup-66,Jsoup,LFP-R,16.0
+Jsoup-66,Jsoup,LFP-R-noname,54.0
+Jsoup-66,Jsoup,reach posterior,14.0
+Jsoup-66,Jsoup,"LFP-1, retrained",21.5
+Jsoup-66,Jsoup,"LFP-1, 16 Dec",13.5
+Jsoup-66,Jsoup,"LFP-1-noname, 16 Dec",59.0
+Jsoup-66,Jsoup,Ochiai,40.0
+Jsoup-66,Jsoup,DStar,40.0
+Jsoup-68,Jsoup,LFP-R,1.0
+Jsoup-68,Jsoup,LFP-R-noname,1.0
+Jsoup-68,Jsoup,reach posterior,3.0
+Jsoup-68,Jsoup,"LFP-1, retrained",1.0
+Jsoup-68,Jsoup,"LFP-1, 16 Dec",1.0
+Jsoup-68,Jsoup,"LFP-1-noname, 16 Dec",2.0
+Jsoup-68,Jsoup,Ochiai,1.0
+Jsoup-68,Jsoup,DStar,1.0
+Jsoup-70,Jsoup,LFP-R,16.0
+Jsoup-70,Jsoup,LFP-R-noname,132.0
+Jsoup-70,Jsoup,reach posterior,18.0
+Jsoup-70,Jsoup,"LFP-1, retrained",40.0
+Jsoup-70,Jsoup,"LFP-1, 16 Dec",37.0
+Jsoup-70,Jsoup,"LFP-1-noname, 16 Dec",170.0
+Jsoup-70,Jsoup,Ochiai,114.0
+Jsoup-70,Jsoup,DStar,114.0
+Jsoup-73,Jsoup,LFP-R,4.0
+Jsoup-73,Jsoup,LFP-R-noname,34.0
+Jsoup-73,Jsoup,reach posterior,4.0
+Jsoup-73,Jsoup,"LFP-1, retrained",3.5
+Jsoup-73,Jsoup,"LFP-1, 16 Dec",3.5
+Jsoup-73,Jsoup,"LFP-1-noname, 16 Dec",159.0
+Jsoup-73,Jsoup,Ochiai,17.0
+Jsoup-73,Jsoup,DStar,17.0
+Jsoup-74,Jsoup,LFP-R,220.0
+Jsoup-74,Jsoup,LFP-R-noname,193.0
+Jsoup-74,Jsoup,reach posterior,281.0
+Jsoup-74,Jsoup,"LFP-1, retrained",285.0
+Jsoup-74,Jsoup,"LFP-1, 16 Dec",368.0
+Jsoup-74,Jsoup,"LFP-1-noname, 16 Dec",305.0
+Jsoup-74,Jsoup,Ochiai,251.0
+Jsoup-74,Jsoup,DStar,251.0
+Jsoup-75,Jsoup,LFP-R,22.0
+Jsoup-75,Jsoup,LFP-R-noname,59.0
+Jsoup-75,Jsoup,reach posterior,86.0
+Jsoup-75,Jsoup,"LFP-1, retrained",87.0
+Jsoup-75,Jsoup,"LFP-1, 16 Dec",108.0
+Jsoup-75,Jsoup,"LFP-1-noname, 16 Dec",76.0
+Jsoup-75,Jsoup,Ochiai,72.0
+Jsoup-75,Jsoup,DStar,72.0
+Jsoup-77,Jsoup,LFP-R,5.0
+Jsoup-77,Jsoup,LFP-R-noname,5.0
+Jsoup-77,Jsoup,reach posterior,4.0
+Jsoup-77,Jsoup,"LFP-1, retrained",11.0
+Jsoup-77,Jsoup,"LFP-1, 16 Dec",11.0
+Jsoup-77,Jsoup,"LFP-1-noname, 16 Dec",4.0
+Jsoup-77,Jsoup,Ochiai,15.5
+Jsoup-77,Jsoup,DStar,15.5
+Jsoup-79,Jsoup,LFP-R,1.0
+Jsoup-79,Jsoup,LFP-R-noname,1.0
+Jsoup-79,Jsoup,reach posterior,1.0
+Jsoup-79,Jsoup,"LFP-1, retrained",1.0
+Jsoup-79,Jsoup,"LFP-1, 16 Dec",1.0
+Jsoup-79,Jsoup,"LFP-1-noname, 16 Dec",1.0
+Jsoup-79,Jsoup,Ochiai,1.0
+Jsoup-79,Jsoup,DStar,1.0
+Jsoup-8,Jsoup,LFP-R,21.0
+Jsoup-8,Jsoup,LFP-R-noname,13.0
+Jsoup-8,Jsoup,reach posterior,30.0
+Jsoup-8,Jsoup,"LFP-1, retrained",66.0
+Jsoup-8,Jsoup,"LFP-1, 16 Dec",66.0
+Jsoup-8,Jsoup,"LFP-1-noname, 16 Dec",47.0
+Jsoup-8,Jsoup,Ochiai,72.0
+Jsoup-8,Jsoup,DStar,72.0
+Jsoup-83,Jsoup,LFP-R,3.0
+Jsoup-83,Jsoup,LFP-R-noname,3.0
+Jsoup-83,Jsoup,reach posterior,3.0
+Jsoup-83,Jsoup,"LFP-1, retrained",3.0
+Jsoup-83,Jsoup,"LFP-1, 16 Dec",3.0
+Jsoup-83,Jsoup,"LFP-1-noname, 16 Dec",3.0
+Jsoup-83,Jsoup,Ochiai,3.0
+Jsoup-83,Jsoup,DStar,3.0
+Jsoup-84,Jsoup,LFP-R,1.0
+Jsoup-84,Jsoup,LFP-R-noname,72.0
+Jsoup-84,Jsoup,reach posterior,11.0
+Jsoup-84,Jsoup,"LFP-1, retrained",104.5
+Jsoup-84,Jsoup,"LFP-1, 16 Dec",90.5
+Jsoup-84,Jsoup,"LFP-1-noname, 16 Dec",238.0
+Jsoup-84,Jsoup,Ochiai,463.5
+Jsoup-84,Jsoup,DStar,463.5
+Jsoup-85,Jsoup,LFP-R,4.0
+Jsoup-85,Jsoup,LFP-R-noname,3.0
+Jsoup-85,Jsoup,reach posterior,4.0
+Jsoup-85,Jsoup,"LFP-1, retrained",6.0
+Jsoup-85,Jsoup,"LFP-1, 16 Dec",6.0
+Jsoup-85,Jsoup,"LFP-1-noname, 16 Dec",3.0
+Jsoup-85,Jsoup,Ochiai,6.0
+Jsoup-85,Jsoup,DStar,6.0
+Jsoup-86,Jsoup,LFP-R,29.0
+Jsoup-86,Jsoup,LFP-R-noname,4.0
+Jsoup-86,Jsoup,reach posterior,33.0
+Jsoup-86,Jsoup,"LFP-1, retrained",34.5
+Jsoup-86,Jsoup,"LFP-1, 16 Dec",35.5
+Jsoup-86,Jsoup,"LFP-1-noname, 16 Dec",13.0
+Jsoup-86,Jsoup,Ochiai,10.5
+Jsoup-86,Jsoup,DStar,10.5
+Jsoup-87,Jsoup,LFP-R,10.0
+Jsoup-87,Jsoup,LFP-R-noname,10.0
+Jsoup-87,Jsoup,reach posterior,22.0
+Jsoup-87,Jsoup,"LFP-1, retrained",14.0
+Jsoup-87,Jsoup,"LFP-1, 16 Dec",8.0
+Jsoup-87,Jsoup,"LFP-1-noname, 16 Dec",9.0
+Jsoup-87,Jsoup,Ochiai,13.0
+Jsoup-87,Jsoup,DStar,13.0
+Jsoup-88,Jsoup,LFP-R,1.0
+Jsoup-88,Jsoup,LFP-R-noname,6.0
+Jsoup-88,Jsoup,reach posterior,1.0
+Jsoup-88,Jsoup,"LFP-1, retrained",5.0
+Jsoup-88,Jsoup,"LFP-1, 16 Dec",4.0
+Jsoup-88,Jsoup,"LFP-1-noname, 16 Dec",6.0
+Jsoup-88,Jsoup,Ochiai,38.0
+Jsoup-88,Jsoup,DStar,38.0
+Jsoup-89,Jsoup,LFP-R,1.0
+Jsoup-89,Jsoup,LFP-R-noname,2.0
+Jsoup-89,Jsoup,reach posterior,2.0
+Jsoup-89,Jsoup,"LFP-1, retrained",7.0
+Jsoup-89,Jsoup,"LFP-1, 16 Dec",7.0
+Jsoup-89,Jsoup,"LFP-1-noname, 16 Dec",6.0
+Jsoup-89,Jsoup,Ochiai,9.0
+Jsoup-89,Jsoup,DStar,9.0
+Jsoup-9,Jsoup,LFP-R,293.0
+Jsoup-9,Jsoup,LFP-R-noname,314.0
+Jsoup-9,Jsoup,reach posterior,31.0
+Jsoup-9,Jsoup,"LFP-1, retrained",1097.5
+Jsoup-9,Jsoup,"LFP-1, 16 Dec",1097.5
+Jsoup-9,Jsoup,"LFP-1-noname, 16 Dec",23.0
+Jsoup-9,Jsoup,Ochiai,1102.5
+Jsoup-9,Jsoup,DStar,1102.5
+Jsoup-92,Jsoup,LFP-R,238.0
+Jsoup-92,Jsoup,LFP-R-noname,269.0
+Jsoup-92,Jsoup,reach posterior,221.0
+Jsoup-92,Jsoup,"LFP-1, retrained",256.0
+Jsoup-92,Jsoup,"LFP-1, 16 Dec",192.0
+Jsoup-92,Jsoup,"LFP-1-noname, 16 Dec",279.0
+Jsoup-92,Jsoup,Ochiai,239.5
+Jsoup-92,Jsoup,DStar,239.5

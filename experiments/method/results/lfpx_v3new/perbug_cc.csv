@@ -1,0 +1,2481 @@
+bug,project,method,tp,fp,fn,f1,n_cc
+Collections-12,Collections,LFP-R,0.0,10.0,0.0,0.0,0
+Collections-12,Collections,LFP-R-noname,0.0,1.0,0.0,0.0,0
+Collections-12,Collections,"location posterior, F1 decision",0.0,0.0,0.0,1.0,0
+Collections-12,Collections,"reach posterior, threshold",0.0,6.0,0.0,0.0,0
+Collections-12,Collections,"LFP-1, retrained",0.0,6.0,0.0,0.0,0
+Collections-12,Collections,"LFP-1, 16 Dec",0.0,4.0,0.0,0.0,0
+Collections-12,Collections,"LFP-1-noname, 16 Dec",0.0,10.0,0.0,0.0,0
+Collections-12,Collections,direct,0.0,1.0,0.0,0.0,0
+Collections-12,Collections,direct-noname,0.0,1.0,0.0,0.0,0
+Collections-12,Collections,FPCC,0.0,1.0,0.0,0.0,0
+Collections-12,Collections,all_pass,0.0,15.0,0.0,0.0,0
+Collections-12,Collections,tech1,0.0,10.0,0.0,0.0,0
+Collections-12,Collections,tech2,0.0,6.0,0.0,0.0,0
+Collections-12,Collections,cov_sim,0.0,14.0,0.0,0.0,0
+Collections-12,Collections,TriCoCo,0.0,1.0,0.0,0.0,0
+Collections-12,Collections,"TriCoCo, tuned",0.0,3.0,0.0,0.0,0
+Collections-13,Collections,LFP-R,1.0,14.0,0.0,0.125,1
+Collections-13,Collections,LFP-R-noname,1.0,14.0,0.0,0.125,1
+Collections-13,Collections,"location posterior, F1 decision",1.0,1.0,0.0,0.6666666666666666,1
+Collections-13,Collections,"reach posterior, threshold",1.0,14.0,0.0,0.125,1
+Collections-13,Collections,"LFP-1, retrained",1.0,5.0,0.0,0.2857142857142857,1
+Collections-13,Collections,"LFP-1, 16 Dec",1.0,4.0,0.0,0.3333333333333333,1
+Collections-13,Collections,"LFP-1-noname, 16 Dec",1.0,14.0,0.0,0.125,1
+Collections-13,Collections,direct,1.0,14.0,0.0,0.125,1
+Collections-13,Collections,direct-noname,1.0,14.0,0.0,0.125,1
+Collections-13,Collections,FPCC,1.0,3.0,0.0,0.4,1
+Collections-13,Collections,all_pass,1.0,15.0,0.0,0.11764705882352941,1
+Collections-13,Collections,tech1,1.0,5.0,0.0,0.2857142857142857,1
+Collections-13,Collections,tech2,1.0,3.0,0.0,0.4,1
+Collections-13,Collections,cov_sim,1.0,2.0,0.0,0.5,1
+Collections-13,Collections,TriCoCo,1.0,0.0,0.0,1.0,1
+Collections-13,Collections,"TriCoCo, tuned",1.0,1.0,0.0,0.6666666666666666,1
+Collections-14,Collections,LFP-R,101.0,0.0,0.0,1.0,101
+Collections-14,Collections,LFP-R-noname,8.0,0.0,93.0,0.14678899082568808,101
+Collections-14,Collections,"location posterior, F1 decision",8.0,0.0,93.0,0.14678899082568808,101
+Collections-14,Collections,"reach posterior, threshold",101.0,0.0,0.0,1.0,101
+Collections-14,Collections,"LFP-1, retrained",101.0,0.0,0.0,1.0,101
+Collections-14,Collections,"LFP-1, 16 Dec",101.0,0.0,0.0,1.0,101
+Collections-14,Collections,"LFP-1-noname, 16 Dec",8.0,0.0,93.0,0.14678899082568808,101
+Collections-14,Collections,direct,101.0,0.0,0.0,1.0,101
+Collections-14,Collections,direct-noname,96.0,0.0,5.0,0.9746192893401016,101
+Collections-14,Collections,FPCC,8.0,0.0,93.0,0.14678899082568808,101
+Collections-14,Collections,all_pass,101.0,45.0,0.0,0.8178137651821862,101
+Collections-14,Collections,tech1,101.0,0.0,0.0,1.0,101
+Collections-14,Collections,tech2,61.0,0.0,40.0,0.7530864197530864,101
+Collections-14,Collections,cov_sim,101.0,0.0,0.0,1.0,101
+Collections-14,Collections,TriCoCo,1.0,0.0,100.0,0.0196078431372549,101
+Collections-14,Collections,"TriCoCo, tuned",1.0,0.0,100.0,0.0196078431372549,101
+Collections-15,Collections,LFP-R,7.0,0.0,0.0,1.0,7
+Collections-15,Collections,LFP-R-noname,7.0,1.0,0.0,0.9333333333333333,7
+Collections-15,Collections,"location posterior, F1 decision",7.0,0.0,0.0,1.0,7
+Collections-15,Collections,"reach posterior, threshold",7.0,2.0,0.0,0.875,7
+Collections-15,Collections,"LFP-1, retrained",7.0,3.0,0.0,0.8235294117647058,7
+Collections-15,Collections,"LFP-1, 16 Dec",7.0,0.0,0.0,1.0,7
+Collections-15,Collections,"LFP-1-noname, 16 Dec",7.0,4.0,0.0,0.7777777777777778,7
+Collections-15,Collections,direct,7.0,43.0,0.0,0.24561403508771928,7
+Collections-15,Collections,direct-noname,7.0,4.0,0.0,0.7777777777777778,7
+Collections-15,Collections,FPCC,7.0,1.0,0.0,0.9333333333333333,7
+Collections-15,Collections,all_pass,7.0,61.0,0.0,0.18666666666666668,7
+Collections-15,Collections,tech1,7.0,48.0,0.0,0.22580645161290322,7
+Collections-15,Collections,tech2,7.0,26.0,0.0,0.35,7
+Collections-15,Collections,cov_sim,7.0,44.0,0.0,0.2413793103448276,7
+Collections-15,Collections,TriCoCo,3.0,0.0,4.0,0.6,7
+Collections-15,Collections,"TriCoCo, tuned",7.0,1.0,0.0,0.9333333333333333,7
+Collections-16,Collections,LFP-R,0.0,0.0,0.0,1.0,0
+Collections-16,Collections,LFP-R-noname,0.0,0.0,0.0,1.0,0
+Collections-16,Collections,"location posterior, F1 decision",0.0,0.0,0.0,1.0,0
+Collections-16,Collections,"reach posterior, threshold",0.0,29.0,0.0,0.0,0
+Collections-16,Collections,"LFP-1, retrained",0.0,30.0,0.0,0.0,0
+Collections-16,Collections,"LFP-1, 16 Dec",0.0,9.0,0.0,0.0,0
+Collections-16,Collections,"LFP-1-noname, 16 Dec",0.0,30.0,0.0,0.0,0
+Collections-16,Collections,direct,0.0,55.0,0.0,0.0,0
+Collections-16,Collections,direct-noname,0.0,30.0,0.0,0.0,0
+Collections-16,Collections,FPCC,0.0,9.0,0.0,0.0,0
+Collections-16,Collections,all_pass,0.0,69.0,0.0,0.0,0
+Collections-16,Collections,tech1,0.0,56.0,0.0,0.0,0
+Collections-16,Collections,tech2,0.0,34.0,0.0,0.0,0
+Collections-16,Collections,cov_sim,0.0,51.0,0.0,0.0,0
+Collections-16,Collections,TriCoCo,0.0,3.0,0.0,0.0,0
+Collections-16,Collections,"TriCoCo, tuned",0.0,9.0,0.0,0.0,0
+Collections-17,Collections,LFP-R,8.0,0.0,0.0,1.0,8
+Collections-17,Collections,LFP-R-noname,8.0,0.0,0.0,1.0,8
+Collections-17,Collections,"location posterior, F1 decision",8.0,0.0,0.0,1.0,8
+Collections-17,Collections,"reach posterior, threshold",8.0,0.0,0.0,1.0,8
+Collections-17,Collections,"LFP-1, retrained",8.0,0.0,0.0,1.0,8
+Collections-17,Collections,"LFP-1, 16 Dec",8.0,0.0,0.0,1.0,8
+Collections-17,Collections,"LFP-1-noname, 16 Dec",8.0,0.0,0.0,1.0,8
+Collections-17,Collections,direct,8.0,0.0,0.0,1.0,8
+Collections-17,Collections,direct-noname,8.0,0.0,0.0,1.0,8
+Collections-17,Collections,FPCC,8.0,0.0,0.0,1.0,8
+Collections-17,Collections,all_pass,8.0,188.0,0.0,0.0784313725490196,8
+Collections-17,Collections,tech1,8.0,2.0,0.0,0.8888888888888888,8
+Collections-17,Collections,tech2,6.0,0.0,2.0,0.8571428571428571,8
+Collections-17,Collections,cov_sim,8.0,0.0,0.0,1.0,8
+Collections-17,Collections,TriCoCo,8.0,0.0,0.0,1.0,8
+Collections-17,Collections,"TriCoCo, tuned",8.0,0.0,0.0,1.0,8
+Collections-19,Collections,LFP-R,8.0,0.0,0.0,1.0,8
+Collections-19,Collections,LFP-R-noname,8.0,0.0,0.0,1.0,8
+Collections-19,Collections,"location posterior, F1 decision",8.0,0.0,0.0,1.0,8
+Collections-19,Collections,"reach posterior, threshold",8.0,2.0,0.0,0.8888888888888888,8
+Collections-19,Collections,"LFP-1, retrained",8.0,2.0,0.0,0.8888888888888888,8
+Collections-19,Collections,"LFP-1, 16 Dec",8.0,0.0,0.0,1.0,8
+Collections-19,Collections,"LFP-1-noname, 16 Dec",8.0,10.0,0.0,0.6153846153846154,8
+Collections-19,Collections,direct,8.0,2.0,0.0,0.8888888888888888,8
+Collections-19,Collections,direct-noname,8.0,39.0,0.0,0.2909090909090909,8
+Collections-19,Collections,FPCC,8.0,8.0,0.0,0.6666666666666666,8
+Collections-19,Collections,all_pass,8.0,65.0,0.0,0.19753086419753085,8
+Collections-19,Collections,tech1,8.0,49.0,0.0,0.24615384615384617,8
+Collections-19,Collections,tech2,8.0,27.0,0.0,0.37209302325581395,8
+Collections-19,Collections,cov_sim,8.0,24.0,0.0,0.4,8
+Collections-19,Collections,TriCoCo,8.0,0.0,0.0,1.0,8
+Collections-19,Collections,"TriCoCo, tuned",8.0,0.0,0.0,1.0,8
+Collections-2,Collections,LFP-R,0.0,0.0,5.0,0.0,5
+Collections-2,Collections,LFP-R-noname,0.0,0.0,5.0,0.0,5
+Collections-2,Collections,"location posterior, F1 decision",0.0,0.0,5.0,0.0,5
+Collections-2,Collections,"reach posterior, threshold",5.0,0.0,0.0,1.0,5
+Collections-2,Collections,"LFP-1, retrained",5.0,0.0,0.0,1.0,5
+Collections-2,Collections,"LFP-1, 16 Dec",5.0,0.0,0.0,1.0,5
+Collections-2,Collections,"LFP-1-noname, 16 Dec",5.0,3.0,0.0,0.7692307692307693,5
+Collections-2,Collections,direct,5.0,0.0,0.0,1.0,5
+Collections-2,Collections,direct-noname,4.0,0.0,1.0,0.8888888888888888,5
+Collections-2,Collections,FPCC,5.0,0.0,0.0,1.0,5
+Collections-2,Collections,all_pass,5.0,4.0,0.0,0.7142857142857143,5
+Collections-2,Collections,tech1,5.0,0.0,0.0,1.0,5
+Collections-2,Collections,tech2,3.0,0.0,2.0,0.75,5
+Collections-2,Collections,cov_sim,5.0,3.0,0.0,0.7692307692307693,5
+Collections-2,Collections,TriCoCo,0.0,0.0,5.0,0.0,5
+Collections-2,Collections,"TriCoCo, tuned",0.0,0.0,5.0,0.0,5
+Collections-20,Collections,LFP-R,19.0,3.0,3.0,0.8636363636363636,22
+Collections-20,Collections,LFP-R-noname,19.0,3.0,3.0,0.8636363636363636,22
+Collections-20,Collections,"location posterior, F1 decision",19.0,3.0,3.0,0.8636363636363636,22
+Collections-20,Collections,"reach posterior, threshold",22.0,12.0,0.0,0.7857142857142857,22
+Collections-20,Collections,"LFP-1, retrained",22.0,12.0,0.0,0.7857142857142857,22
+Collections-20,Collections,"LFP-1, 16 Dec",22.0,3.0,0.0,0.9361702127659575,22
+Collections-20,Collections,"LFP-1-noname, 16 Dec",19.0,3.0,3.0,0.8636363636363636,22
+Collections-20,Collections,direct,22.0,83.0,0.0,0.3464566929133858,22
+Collections-20,Collections,direct-noname,22.0,44.0,0.0,0.5,22
+Collections-20,Collections,FPCC,13.0,3.0,9.0,0.6842105263157895,22
+Collections-20,Collections,all_pass,22.0,133.0,0.0,0.24858757062146894,22
+Collections-20,Collections,tech1,22.0,86.0,0.0,0.3384615384615385,22
+Collections-20,Collections,tech2,22.0,43.0,0.0,0.5057471264367817,22
+Collections-20,Collections,cov_sim,22.0,103.0,0.0,0.29931972789115646,22
+Collections-20,Collections,TriCoCo,19.0,1.0,3.0,0.9047619047619048,22
+Collections-20,Collections,"TriCoCo, tuned",19.0,3.0,3.0,0.8636363636363636,22
+Collections-21,Collections,LFP-R,1.0,0.0,0.0,1.0,1
+Collections-21,Collections,LFP-R-noname,1.0,0.0,0.0,1.0,1
+Collections-21,Collections,"location posterior, F1 decision",1.0,0.0,0.0,1.0,1
+Collections-21,Collections,"reach posterior, threshold",1.0,0.0,0.0,1.0,1
+Collections-21,Collections,"LFP-1, retrained",1.0,0.0,0.0,1.0,1
+Collections-21,Collections,"LFP-1, 16 Dec",1.0,0.0,0.0,1.0,1
+Collections-21,Collections,"LFP-1-noname, 16 Dec",1.0,19.0,0.0,0.09523809523809523,1
+Collections-21,Collections,direct,1.0,0.0,0.0,1.0,1
+Collections-21,Collections,direct-noname,1.0,21.0,0.0,0.08695652173913043,1
+Collections-21,Collections,FPCC,1.0,18.0,0.0,0.1,1
+Collections-21,Collections,all_pass,1.0,73.0,0.0,0.02666666666666667,1
+Collections-21,Collections,tech1,1.0,57.0,0.0,0.03389830508474576,1
+Collections-21,Collections,tech2,1.0,34.0,0.0,0.05555555555555555,1
+Collections-21,Collections,cov_sim,1.0,43.0,0.0,0.044444444444444446,1
+Collections-21,Collections,TriCoCo,1.0,0.0,0.0,1.0,1
+Collections-21,Collections,"TriCoCo, tuned",1.0,0.0,0.0,1.0,1
+Collections-22,Collections,LFP-R,2.0,1.0,1.0,0.6666666666666666,3
+Collections-22,Collections,LFP-R-noname,3.0,1.0,0.0,0.8571428571428571,3
+Collections-22,Collections,"location posterior, F1 decision",3.0,1.0,0.0,0.8571428571428571,3
+Collections-22,Collections,"reach posterior, threshold",3.0,1.0,0.0,0.8571428571428571,3
+Collections-22,Collections,"LFP-1, retrained",3.0,1.0,0.0,0.8571428571428571,3
+Collections-22,Collections,"LFP-1, 16 Dec",3.0,1.0,0.0,0.8571428571428571,3
+Collections-22,Collections,"LFP-1-noname, 16 Dec",3.0,1.0,0.0,0.8571428571428571,3
+Collections-22,Collections,direct,3.0,1.0,0.0,0.8571428571428571,3
+Collections-22,Collections,direct-noname,3.0,1.0,0.0,0.8571428571428571,3
+Collections-22,Collections,FPCC,3.0,1.0,0.0,0.8571428571428571,3
+Collections-22,Collections,all_pass,3.0,1062.0,0.0,0.0056179775280898875,3
+Collections-22,Collections,tech1,3.0,779.0,0.0,0.007643312101910828,3
+Collections-22,Collections,tech2,3.0,467.0,0.0,0.012684989429175475,3
+Collections-22,Collections,cov_sim,3.0,779.0,0.0,0.007643312101910828,3
+Collections-22,Collections,TriCoCo,3.0,1.0,0.0,0.8571428571428571,3
+Collections-22,Collections,"TriCoCo, tuned",3.0,1.0,0.0,0.8571428571428571,3
+Collections-23,Collections,LFP-R,379.0,0.0,0.0,1.0,379
+Collections-23,Collections,LFP-R-noname,1.0,0.0,378.0,0.005263157894736842,379
+Collections-23,Collections,"location posterior, F1 decision",1.0,0.0,378.0,0.005263157894736842,379
+Collections-23,Collections,"reach posterior, threshold",379.0,0.0,0.0,1.0,379
+Collections-23,Collections,"LFP-1, retrained",217.0,0.0,162.0,0.7281879194630873,379
+Collections-23,Collections,"LFP-1, 16 Dec",1.0,0.0,378.0,0.005263157894736842,379
+Collections-23,Collections,"LFP-1-noname, 16 Dec",1.0,0.0,378.0,0.005263157894736842,379
+Collections-23,Collections,direct,247.0,0.0,132.0,0.7891373801916933,379
+Collections-23,Collections,direct-noname,167.0,0.0,212.0,0.6117216117216118,379
+Collections-23,Collections,FPCC,154.0,0.0,225.0,0.5778611632270169,379
+Collections-23,Collections,all_pass,379.0,165.0,0.0,0.8212351029252438,379
+Collections-23,Collections,tech1,379.0,0.0,0.0,1.0,379
+Collections-23,Collections,tech2,228.0,0.0,151.0,0.7512355848434926,379
+Collections-23,Collections,cov_sim,379.0,0.0,0.0,1.0,379
+Collections-23,Collections,TriCoCo,1.0,0.0,378.0,0.005263157894736842,379
+Collections-23,Collections,"TriCoCo, tuned",1.0,0.0,378.0,0.005263157894736842,379
+Collections-25,Collections,LFP-R,0.0,0.0,0.0,1.0,0
+Collections-25,Collections,LFP-R-noname,0.0,2.0,0.0,0.0,0
+Collections-25,Collections,"location posterior, F1 decision",0.0,0.0,0.0,1.0,0
+Collections-25,Collections,"reach posterior, threshold",0.0,0.0,0.0,1.0,0
+Collections-25,Collections,"LFP-1, retrained",0.0,2.0,0.0,0.0,0
+Collections-25,Collections,"LFP-1, 16 Dec",0.0,2.0,0.0,0.0,0
+Collections-25,Collections,"LFP-1-noname, 16 Dec",0.0,2.0,0.0,0.0,0
+Collections-25,Collections,direct,0.0,2.0,0.0,0.0,0
+Collections-25,Collections,direct-noname,0.0,8.0,0.0,0.0,0
+Collections-25,Collections,FPCC,0.0,2.0,0.0,0.0,0
+Collections-25,Collections,all_pass,0.0,286.0,0.0,0.0,0
+Collections-25,Collections,tech1,0.0,60.0,0.0,0.0,0
+Collections-25,Collections,tech2,0.0,36.0,0.0,0.0,0
+Collections-25,Collections,cov_sim,0.0,56.0,0.0,0.0,0
+Collections-25,Collections,TriCoCo,0.0,2.0,0.0,0.0,0
+Collections-25,Collections,"TriCoCo, tuned",0.0,2.0,0.0,0.0,0
+Collections-26,Collections,LFP-R,2.0,125.0,0.0,0.031007751937984496,2
+Collections-26,Collections,LFP-R-noname,2.0,117.0,0.0,0.03305785123966942,2
+Collections-26,Collections,"location posterior, F1 decision",2.0,117.0,0.0,0.03305785123966942,2
+Collections-26,Collections,"reach posterior, threshold",2.0,128.0,0.0,0.030303030303030304,2
+Collections-26,Collections,"LFP-1, retrained",2.0,128.0,0.0,0.030303030303030304,2
+Collections-26,Collections,"LFP-1, 16 Dec",2.0,128.0,0.0,0.030303030303030304,2
+Collections-26,Collections,"LFP-1-noname, 16 Dec",2.0,128.0,0.0,0.030303030303030304,2
+Collections-26,Collections,direct,2.0,128.0,0.0,0.030303030303030304,2
+Collections-26,Collections,direct-noname,2.0,127.0,0.0,0.030534351145038167,2
+Collections-26,Collections,FPCC,2.0,127.0,0.0,0.030534351145038167,2
+Collections-26,Collections,all_pass,2.0,173.0,0.0,0.022598870056497175,2
+Collections-26,Collections,tech1,2.0,129.0,0.0,0.03007518796992481,2
+Collections-26,Collections,tech2,2.0,77.0,0.0,0.04938271604938271,2
+Collections-26,Collections,cov_sim,2.0,128.0,0.0,0.030303030303030304,2
+Collections-26,Collections,TriCoCo,0.0,0.0,2.0,0.0,2
+Collections-26,Collections,"TriCoCo, tuned",0.0,0.0,2.0,0.0,2
+Collections-3,Collections,LFP-R,0.0,0.0,0.0,1.0,0
+Collections-3,Collections,LFP-R-noname,0.0,0.0,0.0,1.0,0
+Collections-3,Collections,"location posterior, F1 decision",0.0,0.0,0.0,1.0,0
+Collections-3,Collections,"reach posterior, threshold",0.0,0.0,0.0,1.0,0
+Collections-3,Collections,"LFP-1, retrained",0.0,1.0,0.0,0.0,0
+Collections-3,Collections,"LFP-1, 16 Dec",0.0,0.0,0.0,1.0,0
+Collections-3,Collections,"LFP-1-noname, 16 Dec",0.0,1.0,0.0,0.0,0
+Collections-3,Collections,direct,0.0,1.0,0.0,0.0,0
+Collections-3,Collections,direct-noname,0.0,1.0,0.0,0.0,0
+Collections-3,Collections,FPCC,0.0,1.0,0.0,0.0,0
+Collections-3,Collections,all_pass,0.0,137.0,0.0,0.0,0
+Collections-3,Collections,tech1,0.0,72.0,0.0,0.0,0
+Collections-3,Collections,tech2,0.0,44.0,0.0,0.0,0
+Collections-3,Collections,cov_sim,0.0,72.0,0.0,0.0,0
+Collections-3,Collections,TriCoCo,0.0,1.0,0.0,0.0,0
+Collections-3,Collections,"TriCoCo, tuned",0.0,1.0,0.0,0.0,0
+Collections-4,Collections,LFP-R,20.0,0.0,0.0,1.0,20
+Collections-4,Collections,LFP-R-noname,20.0,0.0,0.0,1.0,20
+Collections-4,Collections,"location posterior, F1 decision",0.0,0.0,20.0,0.0,20
+Collections-4,Collections,"reach posterior, threshold",20.0,0.0,0.0,1.0,20
+Collections-4,Collections,"LFP-1, retrained",11.0,0.0,9.0,0.7096774193548387,20
+Collections-4,Collections,"LFP-1, 16 Dec",20.0,0.0,0.0,1.0,20
+Collections-4,Collections,"LFP-1-noname, 16 Dec",20.0,0.0,0.0,1.0,20
+Collections-4,Collections,direct,20.0,0.0,0.0,1.0,20
+Collections-4,Collections,direct-noname,20.0,0.0,0.0,1.0,20
+Collections-4,Collections,FPCC,20.0,0.0,0.0,1.0,20
+Collections-4,Collections,all_pass,20.0,0.0,0.0,1.0,20
+Collections-4,Collections,tech1,0.0,0.0,20.0,0.0,20
+Collections-4,Collections,tech2,0.0,0.0,20.0,0.0,20
+Collections-4,Collections,cov_sim,10.0,0.0,10.0,0.6666666666666666,20
+Collections-4,Collections,TriCoCo,0.0,0.0,20.0,0.0,20
+Collections-4,Collections,"TriCoCo, tuned",0.0,0.0,20.0,0.0,20
+Collections-5,Collections,LFP-R,39.0,0.0,0.0,1.0,39
+Collections-5,Collections,LFP-R-noname,39.0,4.0,0.0,0.9512195121951219,39
+Collections-5,Collections,"location posterior, F1 decision",39.0,0.0,0.0,1.0,39
+Collections-5,Collections,"reach posterior, threshold",39.0,9.0,0.0,0.896551724137931,39
+Collections-5,Collections,"LFP-1, retrained",39.0,9.0,0.0,0.896551724137931,39
+Collections-5,Collections,"LFP-1, 16 Dec",39.0,9.0,0.0,0.896551724137931,39
+Collections-5,Collections,"LFP-1-noname, 16 Dec",39.0,10.0,0.0,0.8863636363636364,39
+Collections-5,Collections,direct,39.0,13.0,0.0,0.8571428571428571,39
+Collections-5,Collections,direct-noname,39.0,10.0,0.0,0.8863636363636364,39
+Collections-5,Collections,FPCC,39.0,10.0,0.0,0.8863636363636364,39
+Collections-5,Collections,all_pass,39.0,28.0,0.0,0.7358490566037735,39
+Collections-5,Collections,tech1,39.0,15.0,0.0,0.8387096774193549,39
+Collections-5,Collections,tech2,33.0,0.0,6.0,0.9166666666666666,39
+Collections-5,Collections,cov_sim,39.0,9.0,0.0,0.896551724137931,39
+Collections-5,Collections,TriCoCo,28.0,5.0,11.0,0.7777777777777778,39
+Collections-5,Collections,"TriCoCo, tuned",28.0,5.0,11.0,0.7777777777777778,39
+Collections-6,Collections,LFP-R,0.0,0.0,0.0,1.0,0
+Collections-6,Collections,LFP-R-noname,0.0,0.0,0.0,1.0,0
+Collections-6,Collections,"location posterior, F1 decision",0.0,0.0,0.0,1.0,0
+Collections-6,Collections,"reach posterior, threshold",0.0,3.0,0.0,0.0,0
+Collections-6,Collections,"LFP-1, retrained",0.0,3.0,0.0,0.0,0
+Collections-6,Collections,"LFP-1, 16 Dec",0.0,0.0,0.0,1.0,0
+Collections-6,Collections,"LFP-1-noname, 16 Dec",0.0,6.0,0.0,0.0,0
+Collections-6,Collections,direct,0.0,47.0,0.0,0.0,0
+Collections-6,Collections,direct-noname,0.0,3.0,0.0,0.0,0
+Collections-6,Collections,FPCC,0.0,0.0,0.0,1.0,0
+Collections-6,Collections,all_pass,0.0,155.0,0.0,0.0,0
+Collections-6,Collections,tech1,0.0,109.0,0.0,0.0,0
+Collections-6,Collections,tech2,0.0,66.0,0.0,0.0,0
+Collections-6,Collections,cov_sim,0.0,109.0,0.0,0.0,0
+Collections-6,Collections,TriCoCo,0.0,0.0,0.0,1.0,0
+Collections-6,Collections,"TriCoCo, tuned",0.0,6.0,0.0,0.0,0
+Collections-7,Collections,LFP-R,9.0,0.0,1.0,0.9473684210526315,10
+Collections-7,Collections,LFP-R-noname,2.0,0.0,8.0,0.3333333333333333,10
+Collections-7,Collections,"location posterior, F1 decision",2.0,0.0,8.0,0.3333333333333333,10
+Collections-7,Collections,"reach posterior, threshold",9.0,0.0,1.0,0.9473684210526315,10
+Collections-7,Collections,"LFP-1, retrained",10.0,0.0,0.0,1.0,10
+Collections-7,Collections,"LFP-1, 16 Dec",9.0,1.0,1.0,0.9,10
+Collections-7,Collections,"LFP-1-noname, 16 Dec",10.0,1.0,0.0,0.9523809523809523,10
+Collections-7,Collections,direct,10.0,0.0,0.0,1.0,10
+Collections-7,Collections,direct-noname,2.0,0.0,8.0,0.3333333333333333,10
+Collections-7,Collections,FPCC,9.0,1.0,1.0,0.9,10
+Collections-7,Collections,all_pass,10.0,1.0,0.0,0.9523809523809523,10
+Collections-7,Collections,tech1,2.0,0.0,8.0,0.3333333333333333,10
+Collections-7,Collections,tech2,2.0,0.0,8.0,0.3333333333333333,10
+Collections-7,Collections,cov_sim,5.0,0.0,5.0,0.6666666666666666,10
+Collections-7,Collections,TriCoCo,2.0,0.0,8.0,0.3333333333333333,10
+Collections-7,Collections,"TriCoCo, tuned",2.0,0.0,8.0,0.3333333333333333,10
+Collections-8,Collections,LFP-R,8.0,18.0,0.0,0.47058823529411764,8
+Collections-8,Collections,LFP-R-noname,8.0,25.0,0.0,0.3902439024390244,8
+Collections-8,Collections,"location posterior, F1 decision",8.0,25.0,0.0,0.3902439024390244,8
+Collections-8,Collections,"reach posterior, threshold",8.0,53.0,0.0,0.2318840579710145,8
+Collections-8,Collections,"LFP-1, retrained",8.0,25.0,0.0,0.3902439024390244,8
+Collections-8,Collections,"LFP-1, 16 Dec",8.0,7.0,0.0,0.6956521739130435,8
+Collections-8,Collections,"LFP-1-noname, 16 Dec",8.0,23.0,0.0,0.41025641025641024,8
+Collections-8,Collections,direct,8.0,60.0,0.0,0.21052631578947367,8
+Collections-8,Collections,direct-noname,7.0,60.0,1.0,0.18666666666666668,8
+Collections-8,Collections,FPCC,8.0,7.0,0.0,0.6956521739130435,8
+Collections-8,Collections,all_pass,8.0,102.0,0.0,0.13559322033898305,8
+Collections-8,Collections,tech1,8.0,80.0,0.0,0.16666666666666666,8
+Collections-8,Collections,tech2,8.0,45.0,0.0,0.26229508196721313,8
+Collections-8,Collections,cov_sim,8.0,60.0,0.0,0.21052631578947367,8
+Collections-8,Collections,TriCoCo,8.0,0.0,0.0,1.0,8
+Collections-8,Collections,"TriCoCo, tuned",8.0,0.0,0.0,1.0,8
+Collections-9,Collections,LFP-R,0.0,9.0,0.0,0.0,0
+Collections-9,Collections,LFP-R-noname,0.0,9.0,0.0,0.0,0
+Collections-9,Collections,"location posterior, F1 decision",0.0,8.0,0.0,0.0,0
+Collections-9,Collections,"reach posterior, threshold",0.0,9.0,0.0,0.0,0
+Collections-9,Collections,"LFP-1, retrained",0.0,9.0,0.0,0.0,0
+Collections-9,Collections,"LFP-1, 16 Dec",0.0,8.0,0.0,0.0,0
+Collections-9,Collections,"LFP-1-noname, 16 Dec",0.0,12.0,0.0,0.0,0
+Collections-9,Collections,direct,0.0,6.0,0.0,0.0,0
+Collections-9,Collections,direct-noname,0.0,0.0,0.0,1.0,0
+Collections-9,Collections,FPCC,0.0,3.0,0.0,0.0,0
+Collections-9,Collections,all_pass,0.0,14.0,0.0,0.0,0
+Collections-9,Collections,tech1,0.0,9.0,0.0,0.0,0
+Collections-9,Collections,tech2,0.0,6.0,0.0,0.0,0
+Collections-9,Collections,cov_sim,0.0,13.0,0.0,0.0,0
+Collections-9,Collections,TriCoCo,0.0,0.0,0.0,1.0,0
+Collections-9,Collections,"TriCoCo, tuned",0.0,3.0,0.0,0.0,0
+JacksonDatabind-10,JacksonDatabind,LFP-R,8.0,0.0,1.0,0.9411764705882353,9
+JacksonDatabind-10,JacksonDatabind,LFP-R-noname,9.0,462.0,0.0,0.0375,9
+JacksonDatabind-10,JacksonDatabind,"location posterior, F1 decision",8.0,0.0,1.0,0.9411764705882353,9
+JacksonDatabind-10,JacksonDatabind,"reach posterior, threshold",9.0,388.0,0.0,0.04433497536945813,9
+JacksonDatabind-10,JacksonDatabind,"LFP-1, retrained",9.0,70.0,0.0,0.20454545454545456,9
+JacksonDatabind-10,JacksonDatabind,"LFP-1, 16 Dec",9.0,0.0,0.0,1.0,9
+JacksonDatabind-10,JacksonDatabind,"LFP-1-noname, 16 Dec",9.0,10.0,0.0,0.6428571428571429,9
+JacksonDatabind-10,JacksonDatabind,direct,9.0,497.0,0.0,0.03495145631067961,9
+JacksonDatabind-10,JacksonDatabind,direct-noname,9.0,424.0,0.0,0.04072398190045249,9
+JacksonDatabind-10,JacksonDatabind,FPCC,9.0,0.0,0.0,1.0,9
+JacksonDatabind-10,JacksonDatabind,all_pass,9.0,1325.0,0.0,0.01340282948622487,9
+JacksonDatabind-10,JacksonDatabind,tech1,9.0,1227.0,0.0,0.014457831325301205,9
+JacksonDatabind-10,JacksonDatabind,tech2,9.0,733.0,0.0,0.023968042609853527,9
+JacksonDatabind-10,JacksonDatabind,cov_sim,9.0,572.0,0.0,0.030508474576271188,9
+JacksonDatabind-10,JacksonDatabind,TriCoCo,9.0,34.0,0.0,0.34615384615384615,9
+JacksonDatabind-10,JacksonDatabind,"TriCoCo, tuned",9.0,71.0,0.0,0.20224719101123595,9
+JacksonDatabind-100,JacksonDatabind,LFP-R,3.0,1.0,0.0,0.8571428571428571,3
+JacksonDatabind-100,JacksonDatabind,LFP-R-noname,1.0,1.0,2.0,0.4,3
+JacksonDatabind-100,JacksonDatabind,"location posterior, F1 decision",1.0,1.0,2.0,0.4,3
+JacksonDatabind-100,JacksonDatabind,"reach posterior, threshold",3.0,2.0,0.0,0.75,3
+JacksonDatabind-100,JacksonDatabind,"LFP-1, retrained",3.0,1.0,0.0,0.8571428571428571,3
+JacksonDatabind-100,JacksonDatabind,"LFP-1, 16 Dec",3.0,1.0,0.0,0.8571428571428571,3
+JacksonDatabind-100,JacksonDatabind,"LFP-1-noname, 16 Dec",3.0,1.0,0.0,0.8571428571428571,3
+JacksonDatabind-100,JacksonDatabind,direct,1.0,33.0,2.0,0.05405405405405406,3
+JacksonDatabind-100,JacksonDatabind,direct-noname,1.0,1.0,2.0,0.4,3
+JacksonDatabind-100,JacksonDatabind,FPCC,1.0,1.0,2.0,0.4,3
+JacksonDatabind-100,JacksonDatabind,all_pass,3.0,2016.0,0.0,0.002967359050445104,3
+JacksonDatabind-100,JacksonDatabind,tech1,3.0,327.0,0.0,0.018018018018018018,3
+JacksonDatabind-100,JacksonDatabind,tech2,3.0,195.0,0.0,0.029850746268656716,3
+JacksonDatabind-100,JacksonDatabind,cov_sim,3.0,152.0,0.0,0.0379746835443038,3
+JacksonDatabind-100,JacksonDatabind,TriCoCo,3.0,0.0,0.0,1.0,3
+JacksonDatabind-100,JacksonDatabind,"TriCoCo, tuned",3.0,1.0,0.0,0.8571428571428571,3
+JacksonDatabind-101,JacksonDatabind,LFP-R,0.0,1.0,0.0,0.0,0
+JacksonDatabind-101,JacksonDatabind,LFP-R-noname,0.0,1.0,0.0,0.0,0
+JacksonDatabind-101,JacksonDatabind,"location posterior, F1 decision",0.0,1.0,0.0,0.0,0
+JacksonDatabind-101,JacksonDatabind,"reach posterior, threshold",0.0,35.0,0.0,0.0,0
+JacksonDatabind-101,JacksonDatabind,"LFP-1, retrained",0.0,129.0,0.0,0.0,0
+JacksonDatabind-101,JacksonDatabind,"LFP-1, 16 Dec",0.0,17.0,0.0,0.0,0
+JacksonDatabind-101,JacksonDatabind,"LFP-1-noname, 16 Dec",0.0,22.0,0.0,0.0,0
+JacksonDatabind-101,JacksonDatabind,direct,0.0,1276.0,0.0,0.0,0
+JacksonDatabind-101,JacksonDatabind,direct-noname,0.0,1046.0,0.0,0.0,0
+JacksonDatabind-101,JacksonDatabind,FPCC,0.0,4.0,0.0,0.0,0
+JacksonDatabind-101,JacksonDatabind,all_pass,0.0,2019.0,0.0,0.0,0
+JacksonDatabind-101,JacksonDatabind,tech1,0.0,1938.0,0.0,0.0,0
+JacksonDatabind-101,JacksonDatabind,tech2,0.0,1163.0,0.0,0.0,0
+JacksonDatabind-101,JacksonDatabind,cov_sim,0.0,875.0,0.0,0.0,0
+JacksonDatabind-101,JacksonDatabind,TriCoCo,0.0,27.0,0.0,0.0,0
+JacksonDatabind-101,JacksonDatabind,"TriCoCo, tuned",0.0,145.0,0.0,0.0,0
+JacksonDatabind-102,JacksonDatabind,LFP-R,1.0,0.0,26.0,0.07142857142857142,27
+JacksonDatabind-102,JacksonDatabind,LFP-R-noname,1.0,0.0,26.0,0.07142857142857142,27
+JacksonDatabind-102,JacksonDatabind,"location posterior, F1 decision",1.0,0.0,26.0,0.07142857142857142,27
+JacksonDatabind-102,JacksonDatabind,"reach posterior, threshold",27.0,594.0,0.0,0.08333333333333333,27
+JacksonDatabind-102,JacksonDatabind,"LFP-1, retrained",27.0,356.0,0.0,0.13170731707317074,27
+JacksonDatabind-102,JacksonDatabind,"LFP-1, 16 Dec",2.0,0.0,25.0,0.13793103448275862,27
+JacksonDatabind-102,JacksonDatabind,"LFP-1-noname, 16 Dec",2.0,0.0,25.0,0.13793103448275862,27
+JacksonDatabind-102,JacksonDatabind,direct,19.0,79.0,8.0,0.304,27
+JacksonDatabind-102,JacksonDatabind,direct-noname,27.0,250.0,0.0,0.17763157894736842,27
+JacksonDatabind-102,JacksonDatabind,FPCC,16.0,5.0,11.0,0.6666666666666666,27
+JacksonDatabind-102,JacksonDatabind,all_pass,27.0,1993.0,0.0,0.026380068392769906,27
+JacksonDatabind-102,JacksonDatabind,tech1,27.0,1905.0,0.0,0.027565084226646247,27
+JacksonDatabind-102,JacksonDatabind,tech2,27.0,1133.0,0.0,0.04549283909014322,27
+JacksonDatabind-102,JacksonDatabind,cov_sim,27.0,1461.0,0.0,0.03564356435643564,27
+JacksonDatabind-102,JacksonDatabind,TriCoCo,1.0,0.0,26.0,0.07142857142857142,27
+JacksonDatabind-102,JacksonDatabind,"TriCoCo, tuned",2.0,8.0,25.0,0.10810810810810811,27
+JacksonDatabind-103,JacksonDatabind,LFP-R,17.0,962.0,18.0,0.03353057199211045,35
+JacksonDatabind-103,JacksonDatabind,LFP-R-noname,5.0,564.0,30.0,0.016556291390728478,35
+JacksonDatabind-103,JacksonDatabind,"location posterior, F1 decision",12.0,516.0,23.0,0.04262877442273535,35
+JacksonDatabind-103,JacksonDatabind,"reach posterior, threshold",16.0,903.0,19.0,0.033542976939203356,35
+JacksonDatabind-103,JacksonDatabind,"LFP-1, retrained",2.0,362.0,33.0,0.010025062656641603,35
+JacksonDatabind-103,JacksonDatabind,"LFP-1, 16 Dec",2.0,25.0,33.0,0.06451612903225806,35
+JacksonDatabind-103,JacksonDatabind,"LFP-1-noname, 16 Dec",2.0,21.0,33.0,0.06896551724137931,35
+JacksonDatabind-103,JacksonDatabind,direct,5.0,247.0,30.0,0.03484320557491289,35
+JacksonDatabind-103,JacksonDatabind,direct-noname,2.0,57.0,33.0,0.0425531914893617,35
+JacksonDatabind-103,JacksonDatabind,FPCC,1.0,14.0,34.0,0.04,35
+JacksonDatabind-103,JacksonDatabind,all_pass,35.0,2052.0,0.0,0.03298774740810556,35
+JacksonDatabind-103,JacksonDatabind,tech1,35.0,1937.0,0.0,0.03487792725460887,35
+JacksonDatabind-103,JacksonDatabind,tech2,18.0,1166.0,17.0,0.029532403609515995,35
+JacksonDatabind-103,JacksonDatabind,cov_sim,19.0,1325.0,16.0,0.02755620014503263,35
+JacksonDatabind-103,JacksonDatabind,TriCoCo,1.0,22.0,34.0,0.034482758620689655,35
+JacksonDatabind-103,JacksonDatabind,"TriCoCo, tuned",2.0,27.0,33.0,0.0625,35
+JacksonDatabind-105,JacksonDatabind,LFP-R,765.0,5.0,33.0,0.9757653061224489,798
+JacksonDatabind-105,JacksonDatabind,LFP-R-noname,732.0,1.0,66.0,0.9562377531025473,798
+JacksonDatabind-105,JacksonDatabind,"location posterior, F1 decision",725.0,12.0,73.0,0.9446254071661238,798
+JacksonDatabind-105,JacksonDatabind,"reach posterior, threshold",766.0,12.0,32.0,0.9720812182741116,798
+JacksonDatabind-105,JacksonDatabind,"LFP-1, retrained",705.0,1.0,93.0,0.9375,798
+JacksonDatabind-105,JacksonDatabind,"LFP-1, 16 Dec",48.0,0.0,750.0,0.11347517730496454,798
+JacksonDatabind-105,JacksonDatabind,"LFP-1-noname, 16 Dec",77.0,2.0,721.0,0.17559863169897377,798
+JacksonDatabind-105,JacksonDatabind,direct,332.0,2.0,466.0,0.5865724381625441,798
+JacksonDatabind-105,JacksonDatabind,direct-noname,5.0,0.0,793.0,0.012453300124533,798
+JacksonDatabind-105,JacksonDatabind,FPCC,10.0,0.0,788.0,0.024752475247524754,798
+JacksonDatabind-105,JacksonDatabind,all_pass,798.0,528.0,0.0,0.751412429378531,798
+JacksonDatabind-105,JacksonDatabind,tech1,798.0,478.0,0.0,0.7695274831243973,798
+JacksonDatabind-105,JacksonDatabind,tech2,756.0,10.0,42.0,0.9667519181585678,798
+JacksonDatabind-105,JacksonDatabind,cov_sim,762.0,15.0,36.0,0.9676190476190476,798
+JacksonDatabind-105,JacksonDatabind,TriCoCo,3.0,0.0,795.0,0.00749063670411985,798
+JacksonDatabind-105,JacksonDatabind,"TriCoCo, tuned",39.0,14.0,759.0,0.09165687426556991,798
+JacksonDatabind-107,JacksonDatabind,LFP-R,0.0,260.0,0.0,0.0,0
+JacksonDatabind-107,JacksonDatabind,LFP-R-noname,0.0,0.0,0.0,1.0,0
+JacksonDatabind-107,JacksonDatabind,"location posterior, F1 decision",0.0,0.0,0.0,1.0,0
+JacksonDatabind-107,JacksonDatabind,"reach posterior, threshold",0.0,130.0,0.0,0.0,0
+JacksonDatabind-107,JacksonDatabind,"LFP-1, retrained",0.0,108.0,0.0,0.0,0
+JacksonDatabind-107,JacksonDatabind,"LFP-1, 16 Dec",0.0,1.0,0.0,0.0,0
+JacksonDatabind-107,JacksonDatabind,"LFP-1-noname, 16 Dec",0.0,1.0,0.0,0.0,0
+JacksonDatabind-107,JacksonDatabind,direct,0.0,122.0,0.0,0.0,0
+JacksonDatabind-107,JacksonDatabind,direct-noname,0.0,104.0,0.0,0.0,0
+JacksonDatabind-107,JacksonDatabind,FPCC,0.0,1.0,0.0,0.0,0
+JacksonDatabind-107,JacksonDatabind,all_pass,0.0,474.0,0.0,0.0,0
+JacksonDatabind-107,JacksonDatabind,tech1,0.0,468.0,0.0,0.0,0
+JacksonDatabind-107,JacksonDatabind,tech2,0.0,281.0,0.0,0.0,0
+JacksonDatabind-107,JacksonDatabind,cov_sim,0.0,237.0,0.0,0.0,0
+JacksonDatabind-107,JacksonDatabind,TriCoCo,0.0,1.0,0.0,0.0,0
+JacksonDatabind-107,JacksonDatabind,"TriCoCo, tuned",0.0,7.0,0.0,0.0,0
+JacksonDatabind-108,JacksonDatabind,LFP-R,1.0,25.0,0.0,0.07407407407407407,1
+JacksonDatabind-108,JacksonDatabind,LFP-R-noname,1.0,14.0,0.0,0.125,1
+JacksonDatabind-108,JacksonDatabind,"location posterior, F1 decision",1.0,29.0,0.0,0.06451612903225806,1
+JacksonDatabind-108,JacksonDatabind,"reach posterior, threshold",1.0,62.0,0.0,0.03125,1
+JacksonDatabind-108,JacksonDatabind,"LFP-1, retrained",1.0,32.0,0.0,0.058823529411764705,1
+JacksonDatabind-108,JacksonDatabind,"LFP-1, 16 Dec",1.0,13.0,0.0,0.13333333333333333,1
+JacksonDatabind-108,JacksonDatabind,"LFP-1-noname, 16 Dec",1.0,23.0,0.0,0.08,1
+JacksonDatabind-108,JacksonDatabind,direct,0.0,24.0,1.0,0.0,1
+JacksonDatabind-108,JacksonDatabind,direct-noname,1.0,7.0,0.0,0.2222222222222222,1
+JacksonDatabind-108,JacksonDatabind,FPCC,1.0,15.0,0.0,0.11764705882352941,1
+JacksonDatabind-108,JacksonDatabind,all_pass,1.0,2125.0,0.0,0.0009402914903620122,1
+JacksonDatabind-108,JacksonDatabind,tech1,1.0,1620.0,0.0,0.0012330456226880395,1
+JacksonDatabind-108,JacksonDatabind,tech2,1.0,972.0,0.0,0.002053388090349076,1
+JacksonDatabind-108,JacksonDatabind,cov_sim,1.0,1944.0,0.0,0.0010277492291880781,1
+JacksonDatabind-108,JacksonDatabind,TriCoCo,1.0,13.0,0.0,0.13333333333333333,1
+JacksonDatabind-108,JacksonDatabind,"TriCoCo, tuned",1.0,71.0,0.0,0.0273972602739726,1
+JacksonDatabind-11,JacksonDatabind,LFP-R,267.0,885.0,0.0,0.3763213530655391,267
+JacksonDatabind-11,JacksonDatabind,LFP-R-noname,267.0,871.0,0.0,0.3800711743772242,267
+JacksonDatabind-11,JacksonDatabind,"location posterior, F1 decision",0.0,0.0,267.0,0.0,267
+JacksonDatabind-11,JacksonDatabind,"reach posterior, threshold",267.0,920.0,0.0,0.3672627235213205,267
+JacksonDatabind-11,JacksonDatabind,"LFP-1, retrained",253.0,217.0,14.0,0.6865671641791045,267
+JacksonDatabind-11,JacksonDatabind,"LFP-1, 16 Dec",267.0,17.0,0.0,0.969147005444646,267
+JacksonDatabind-11,JacksonDatabind,"LFP-1-noname, 16 Dec",267.0,299.0,0.0,0.6410564225690276,267
+JacksonDatabind-11,JacksonDatabind,direct,141.0,445.0,126.0,0.3305978898007034,267
+JacksonDatabind-11,JacksonDatabind,direct-noname,157.0,216.0,110.0,0.490625,267
+JacksonDatabind-11,JacksonDatabind,FPCC,267.0,156.0,0.0,0.7739130434782608,267
+JacksonDatabind-11,JacksonDatabind,all_pass,267.0,1070.0,0.0,0.3329177057356609,267
+JacksonDatabind-11,JacksonDatabind,tech1,267.0,913.0,0.0,0.36903939184519696,267
+JacksonDatabind-11,JacksonDatabind,tech2,267.0,441.0,0.0,0.5476923076923077,267
+JacksonDatabind-11,JacksonDatabind,cov_sim,143.0,406.0,124.0,0.35049019607843135,267
+JacksonDatabind-11,JacksonDatabind,TriCoCo,17.0,0.0,250.0,0.11971830985915492,267
+JacksonDatabind-11,JacksonDatabind,"TriCoCo, tuned",17.0,0.0,250.0,0.11971830985915492,267
+JacksonDatabind-110,JacksonDatabind,LFP-R,4.0,117.0,0.0,0.064,4
+JacksonDatabind-110,JacksonDatabind,LFP-R-noname,4.0,35.0,0.0,0.18604651162790697,4
+JacksonDatabind-110,JacksonDatabind,"location posterior, F1 decision",2.0,3.0,2.0,0.4444444444444444,4
+JacksonDatabind-110,JacksonDatabind,"reach posterior, threshold",4.0,82.0,0.0,0.08888888888888889,4
+JacksonDatabind-110,JacksonDatabind,"LFP-1, retrained",4.0,41.0,0.0,0.16326530612244897,4
+JacksonDatabind-110,JacksonDatabind,"LFP-1, 16 Dec",2.0,8.0,2.0,0.2857142857142857,4
+JacksonDatabind-110,JacksonDatabind,"LFP-1-noname, 16 Dec",2.0,8.0,2.0,0.2857142857142857,4
+JacksonDatabind-110,JacksonDatabind,direct,3.0,101.0,1.0,0.05555555555555555,4
+JacksonDatabind-110,JacksonDatabind,direct-noname,3.0,26.0,1.0,0.18181818181818182,4
+JacksonDatabind-110,JacksonDatabind,FPCC,1.0,1.0,3.0,0.3333333333333333,4
+JacksonDatabind-110,JacksonDatabind,all_pass,4.0,214.0,0.0,0.036036036036036036,4
+JacksonDatabind-110,JacksonDatabind,tech1,4.0,213.0,0.0,0.03619909502262444,4
+JacksonDatabind-110,JacksonDatabind,tech2,4.0,127.0,0.0,0.05925925925925926,4
+JacksonDatabind-110,JacksonDatabind,cov_sim,4.0,115.0,0.0,0.06504065040650407,4
+JacksonDatabind-110,JacksonDatabind,TriCoCo,1.0,1.0,3.0,0.3333333333333333,4
+JacksonDatabind-110,JacksonDatabind,"TriCoCo, tuned",3.0,6.0,1.0,0.46153846153846156,4
+JacksonDatabind-111,JacksonDatabind,LFP-R,1.0,0.0,714.0,0.002793296089385475,715
+JacksonDatabind-111,JacksonDatabind,LFP-R-noname,8.0,1.0,707.0,0.022099447513812154,715
+JacksonDatabind-111,JacksonDatabind,"location posterior, F1 decision",1.0,0.0,714.0,0.002793296089385475,715
+JacksonDatabind-111,JacksonDatabind,"reach posterior, threshold",660.0,0.0,55.0,0.96,715
+JacksonDatabind-111,JacksonDatabind,"LFP-1, retrained",682.0,2.0,33.0,0.9749821300929236,715
+JacksonDatabind-111,JacksonDatabind,"LFP-1, 16 Dec",9.0,1.0,706.0,0.02482758620689655,715
+JacksonDatabind-111,JacksonDatabind,"LFP-1-noname, 16 Dec",7.0,1.0,708.0,0.019363762102351315,715
+JacksonDatabind-111,JacksonDatabind,direct,712.0,150.0,3.0,0.9029803424223208,715
+JacksonDatabind-111,JacksonDatabind,direct-noname,513.0,0.0,202.0,0.8355048859934854,715
+JacksonDatabind-111,JacksonDatabind,FPCC,9.0,1.0,706.0,0.02482758620689655,715
+JacksonDatabind-111,JacksonDatabind,all_pass,715.0,1320.0,0.0,0.52,715
+JacksonDatabind-111,JacksonDatabind,tech1,715.0,1228.0,0.0,0.5379984951091046,715
+JacksonDatabind-111,JacksonDatabind,tech2,715.0,451.0,0.0,0.7602339181286549,715
+JacksonDatabind-111,JacksonDatabind,cov_sim,712.0,170.0,3.0,0.89167188478397,715
+JacksonDatabind-111,JacksonDatabind,TriCoCo,8.0,1.0,707.0,0.022099447513812154,715
+JacksonDatabind-111,JacksonDatabind,"TriCoCo, tuned",9.0,1.0,706.0,0.02482758620689655,715
+JacksonDatabind-112,JacksonDatabind,LFP-R,35.0,999.0,0.0,0.06548175865294668,35
+JacksonDatabind-112,JacksonDatabind,LFP-R-noname,35.0,964.0,0.0,0.06769825918762089,35
+JacksonDatabind-112,JacksonDatabind,"location posterior, F1 decision",0.0,0.0,35.0,0.0,35
+JacksonDatabind-112,JacksonDatabind,"reach posterior, threshold",35.0,843.0,0.0,0.07667031763417305,35
+JacksonDatabind-112,JacksonDatabind,"LFP-1, retrained",33.0,394.0,2.0,0.14285714285714285,35
+JacksonDatabind-112,JacksonDatabind,"LFP-1, 16 Dec",1.0,2.0,34.0,0.05263157894736842,35
+JacksonDatabind-112,JacksonDatabind,"LFP-1-noname, 16 Dec",1.0,5.0,34.0,0.04878048780487805,35
+JacksonDatabind-112,JacksonDatabind,direct,31.0,609.0,4.0,0.09185185185185185,35
+JacksonDatabind-112,JacksonDatabind,direct-noname,28.0,801.0,7.0,0.06481481481481481,35
+JacksonDatabind-112,JacksonDatabind,FPCC,0.0,1.0,35.0,0.0,35
+JacksonDatabind-112,JacksonDatabind,all_pass,35.0,2001.0,0.0,0.03380009657170449,35
+JacksonDatabind-112,JacksonDatabind,tech1,35.0,1917.0,0.0,0.035228988424760944,35
+JacksonDatabind-112,JacksonDatabind,tech2,35.0,1137.0,0.0,0.0579950289975145,35
+JacksonDatabind-112,JacksonDatabind,cov_sim,32.0,868.0,3.0,0.06844919786096257,35
+JacksonDatabind-112,JacksonDatabind,TriCoCo,0.0,1.0,35.0,0.0,35
+JacksonDatabind-112,JacksonDatabind,"TriCoCo, tuned",2.0,24.0,33.0,0.06557377049180328,35
+JacksonDatabind-12,JacksonDatabind,LFP-R,215.0,290.0,0.0,0.5972222222222222,215
+JacksonDatabind-12,JacksonDatabind,LFP-R-noname,215.0,78.0,0.0,0.8464566929133859,215
+JacksonDatabind-12,JacksonDatabind,"location posterior, F1 decision",214.0,74.0,1.0,0.8508946322067594,215
+JacksonDatabind-12,JacksonDatabind,"reach posterior, threshold",215.0,307.0,0.0,0.5834464043419267,215
+JacksonDatabind-12,JacksonDatabind,"LFP-1, retrained",215.0,177.0,0.0,0.7084019769357496,215
+JacksonDatabind-12,JacksonDatabind,"LFP-1, 16 Dec",56.0,3.0,159.0,0.40875912408759124,215
+JacksonDatabind-12,JacksonDatabind,"LFP-1-noname, 16 Dec",181.0,35.0,34.0,0.839907192575406,215
+JacksonDatabind-12,JacksonDatabind,direct,215.0,341.0,0.0,0.5577172503242542,215
+JacksonDatabind-12,JacksonDatabind,direct-noname,214.0,339.0,1.0,0.5572916666666666,215
+JacksonDatabind-12,JacksonDatabind,FPCC,9.0,3.0,206.0,0.07929515418502203,215
+JacksonDatabind-12,JacksonDatabind,all_pass,215.0,1013.0,0.0,0.29799029799029797,215
+JacksonDatabind-12,JacksonDatabind,tech1,215.0,940.0,0.0,0.31386861313868614,215
+JacksonDatabind-12,JacksonDatabind,tech2,215.0,478.0,0.0,0.473568281938326,215
+JacksonDatabind-12,JacksonDatabind,cov_sim,215.0,349.0,0.0,0.55198973042362,215
+JacksonDatabind-12,JacksonDatabind,TriCoCo,2.0,0.0,213.0,0.018433179723502304,215
+JacksonDatabind-12,JacksonDatabind,"TriCoCo, tuned",4.0,0.0,211.0,0.0365296803652968,215
+JacksonDatabind-14,JacksonDatabind,LFP-R,2.0,749.0,0.0,0.005312084993359893,2
+JacksonDatabind-14,JacksonDatabind,LFP-R-noname,2.0,688.0,0.0,0.005780346820809248,2
+JacksonDatabind-14,JacksonDatabind,"location posterior, F1 decision",2.0,580.0,0.0,0.00684931506849315,2
+JacksonDatabind-14,JacksonDatabind,"reach posterior, threshold",0.0,301.0,2.0,0.0,2
+JacksonDatabind-14,JacksonDatabind,"LFP-1, retrained",0.0,19.0,2.0,0.0,2
+JacksonDatabind-14,JacksonDatabind,"LFP-1, 16 Dec",0.0,1.0,2.0,0.0,2
+JacksonDatabind-14,JacksonDatabind,"LFP-1-noname, 16 Dec",0.0,3.0,2.0,0.0,2
+JacksonDatabind-14,JacksonDatabind,direct,0.0,136.0,2.0,0.0,2
+JacksonDatabind-14,JacksonDatabind,direct-noname,0.0,2.0,2.0,0.0,2
+JacksonDatabind-14,JacksonDatabind,FPCC,0.0,0.0,2.0,0.0,2
+JacksonDatabind-14,JacksonDatabind,all_pass,2.0,1333.0,0.0,0.0029917726252804786,2
+JacksonDatabind-14,JacksonDatabind,tech1,2.0,1303.0,0.0,0.00306044376434583,2
+JacksonDatabind-14,JacksonDatabind,tech2,0.0,783.0,2.0,0.0,2
+JacksonDatabind-14,JacksonDatabind,cov_sim,0.0,777.0,2.0,0.0,2
+JacksonDatabind-14,JacksonDatabind,TriCoCo,0.0,0.0,2.0,0.0,2
+JacksonDatabind-14,JacksonDatabind,"TriCoCo, tuned",2.0,12.0,0.0,0.25,2
+JacksonDatabind-15,JacksonDatabind,LFP-R,10.0,611.0,0.0,0.03169572107765452,10
+JacksonDatabind-15,JacksonDatabind,LFP-R-noname,10.0,607.0,0.0,0.03189792663476874,10
+JacksonDatabind-15,JacksonDatabind,"location posterior, F1 decision",0.0,3.0,10.0,0.0,10
+JacksonDatabind-15,JacksonDatabind,"reach posterior, threshold",10.0,602.0,0.0,0.03215434083601286,10
+JacksonDatabind-15,JacksonDatabind,"LFP-1, retrained",10.0,545.0,0.0,0.035398230088495575,10
+JacksonDatabind-15,JacksonDatabind,"LFP-1, 16 Dec",9.0,3.0,1.0,0.8181818181818182,10
+JacksonDatabind-15,JacksonDatabind,"LFP-1-noname, 16 Dec",8.0,3.0,2.0,0.7619047619047619,10
+JacksonDatabind-15,JacksonDatabind,direct,10.0,598.0,0.0,0.032362459546925564,10
+JacksonDatabind-15,JacksonDatabind,direct-noname,9.0,299.0,1.0,0.05660377358490566,10
+JacksonDatabind-15,JacksonDatabind,FPCC,7.0,3.0,3.0,0.7,10
+JacksonDatabind-15,JacksonDatabind,all_pass,10.0,1337.0,0.0,0.014738393515106854,10
+JacksonDatabind-15,JacksonDatabind,tech1,10.0,1233.0,0.0,0.01596169193934557,10
+JacksonDatabind-15,JacksonDatabind,tech2,10.0,736.0,0.0,0.026455026455026454,10
+JacksonDatabind-15,JacksonDatabind,cov_sim,9.0,1108.0,1.0,0.015971606033717833,10
+JacksonDatabind-15,JacksonDatabind,TriCoCo,2.0,0.0,8.0,0.3333333333333333,10
+JacksonDatabind-15,JacksonDatabind,"TriCoCo, tuned",4.0,5.0,6.0,0.42105263157894735,10
+JacksonDatabind-16,JacksonDatabind,LFP-R,401.0,91.0,455.0,0.5949554896142433,856
+JacksonDatabind-16,JacksonDatabind,LFP-R-noname,353.0,74.0,503.0,0.5502727981293842,856
+JacksonDatabind-16,JacksonDatabind,"location posterior, F1 decision",381.0,76.0,475.0,0.5803503427265804,856
+JacksonDatabind-16,JacksonDatabind,"reach posterior, threshold",532.0,119.0,324.0,0.7060384870603849,856
+JacksonDatabind-16,JacksonDatabind,"LFP-1, retrained",354.0,74.0,502.0,0.5514018691588785,856
+JacksonDatabind-16,JacksonDatabind,"LFP-1, 16 Dec",164.0,36.0,692.0,0.3106060606060606,856
+JacksonDatabind-16,JacksonDatabind,"LFP-1-noname, 16 Dec",341.0,74.0,515.0,0.5365853658536586,856
+JacksonDatabind-16,JacksonDatabind,direct,688.0,183.0,168.0,0.7967573827446439,856
+JacksonDatabind-16,JacksonDatabind,direct-noname,365.0,73.0,491.0,0.5641421947449768,856
+JacksonDatabind-16,JacksonDatabind,FPCC,13.0,0.0,843.0,0.02991944764096663,856
+JacksonDatabind-16,JacksonDatabind,all_pass,856.0,497.0,0.0,0.7750113173381621,856
+JacksonDatabind-16,JacksonDatabind,tech1,856.0,414.0,0.0,0.8052681091251176,856
+JacksonDatabind-16,JacksonDatabind,tech2,591.0,171.0,265.0,0.73053152039555,856
+JacksonDatabind-16,JacksonDatabind,cov_sim,457.0,110.0,399.0,0.6423049894588897,856
+JacksonDatabind-16,JacksonDatabind,TriCoCo,9.0,0.0,847.0,0.020809248554913295,856
+JacksonDatabind-16,JacksonDatabind,"TriCoCo, tuned",14.0,0.0,842.0,0.03218390804597701,856
+JacksonDatabind-17,JacksonDatabind,LFP-R,23.0,910.0,0.0,0.04811715481171548,23
+JacksonDatabind-17,JacksonDatabind,LFP-R-noname,0.0,9.0,23.0,0.0,23
+JacksonDatabind-17,JacksonDatabind,"location posterior, F1 decision",0.0,0.0,23.0,0.0,23
+JacksonDatabind-17,JacksonDatabind,"reach posterior, threshold",23.0,805.0,0.0,0.05405405405405406,23
+JacksonDatabind-17,JacksonDatabind,"LFP-1, retrained",23.0,272.0,0.0,0.14465408805031446,23
+JacksonDatabind-17,JacksonDatabind,"LFP-1, 16 Dec",14.0,17.0,9.0,0.5185185185185185,23
+JacksonDatabind-17,JacksonDatabind,"LFP-1-noname, 16 Dec",15.0,34.0,8.0,0.4166666666666667,23
+JacksonDatabind-17,JacksonDatabind,direct,19.0,18.0,4.0,0.6333333333333333,23
+JacksonDatabind-17,JacksonDatabind,direct-noname,14.0,19.0,9.0,0.5,23
+JacksonDatabind-17,JacksonDatabind,FPCC,13.0,9.0,10.0,0.5777777777777777,23
+JacksonDatabind-17,JacksonDatabind,all_pass,23.0,1212.0,0.0,0.03656597774244833,23
+JacksonDatabind-17,JacksonDatabind,tech1,23.0,1134.0,0.0,0.03898305084745763,23
+JacksonDatabind-17,JacksonDatabind,tech2,21.0,674.0,2.0,0.0584958217270195,23
+JacksonDatabind-17,JacksonDatabind,cov_sim,23.0,1045.0,0.0,0.04216315307057745,23
+JacksonDatabind-17,JacksonDatabind,TriCoCo,18.0,19.0,5.0,0.6,23
+JacksonDatabind-17,JacksonDatabind,"TriCoCo, tuned",23.0,63.0,0.0,0.42201834862385323,23
+JacksonDatabind-18,JacksonDatabind,LFP-R,5.0,5.0,7.0,0.45454545454545453,12
+JacksonDatabind-18,JacksonDatabind,LFP-R-noname,5.0,5.0,7.0,0.45454545454545453,12
+JacksonDatabind-18,JacksonDatabind,"location posterior, F1 decision",9.0,5.0,3.0,0.6923076923076923,12
+JacksonDatabind-18,JacksonDatabind,"reach posterior, threshold",8.0,5.0,4.0,0.64,12
+JacksonDatabind-18,JacksonDatabind,"LFP-1, retrained",5.0,5.0,7.0,0.45454545454545453,12
+JacksonDatabind-18,JacksonDatabind,"LFP-1, 16 Dec",5.0,5.0,7.0,0.45454545454545453,12
+JacksonDatabind-18,JacksonDatabind,"LFP-1-noname, 16 Dec",5.0,5.0,7.0,0.45454545454545453,12
+JacksonDatabind-18,JacksonDatabind,direct,5.0,5.0,7.0,0.45454545454545453,12
+JacksonDatabind-18,JacksonDatabind,direct-noname,5.0,4.0,7.0,0.47619047619047616,12
+JacksonDatabind-18,JacksonDatabind,FPCC,5.0,5.0,7.0,0.45454545454545453,12
+JacksonDatabind-18,JacksonDatabind,all_pass,12.0,11.0,0.0,0.6857142857142857,12
+JacksonDatabind-18,JacksonDatabind,tech1,12.0,8.0,0.0,0.75,12
+JacksonDatabind-18,JacksonDatabind,tech2,7.0,5.0,5.0,0.5833333333333334,12
+JacksonDatabind-18,JacksonDatabind,cov_sim,5.0,5.0,7.0,0.45454545454545453,12
+JacksonDatabind-18,JacksonDatabind,TriCoCo,5.0,4.0,7.0,0.47619047619047616,12
+JacksonDatabind-18,JacksonDatabind,"TriCoCo, tuned",5.0,4.0,7.0,0.47619047619047616,12
+JacksonDatabind-22,JacksonDatabind,LFP-R,10.0,0.0,650.0,0.029850746268656716,660
+JacksonDatabind-22,JacksonDatabind,LFP-R-noname,27.0,0.0,633.0,0.07860262008733625,660
+JacksonDatabind-22,JacksonDatabind,"location posterior, F1 decision",10.0,0.0,650.0,0.029850746268656716,660
+JacksonDatabind-22,JacksonDatabind,"reach posterior, threshold",325.0,0.0,335.0,0.6598984771573604,660
+JacksonDatabind-22,JacksonDatabind,"LFP-1, retrained",44.0,2.0,616.0,0.12464589235127478,660
+JacksonDatabind-22,JacksonDatabind,"LFP-1, 16 Dec",10.0,0.0,650.0,0.029850746268656716,660
+JacksonDatabind-22,JacksonDatabind,"LFP-1-noname, 16 Dec",29.0,2.0,631.0,0.08393632416787265,660
+JacksonDatabind-22,JacksonDatabind,direct,559.0,1.0,101.0,0.9163934426229509,660
+JacksonDatabind-22,JacksonDatabind,direct-noname,645.0,3.0,15.0,0.9862385321100917,660
+JacksonDatabind-22,JacksonDatabind,FPCC,4.0,3.0,656.0,0.01199400299850075,660
+JacksonDatabind-22,JacksonDatabind,all_pass,660.0,771.0,0.0,0.6312769010043041,660
+JacksonDatabind-22,JacksonDatabind,tech1,660.0,685.0,0.0,0.6583541147132169,660
+JacksonDatabind-22,JacksonDatabind,tech2,660.0,147.0,0.0,0.8997955010224948,660
+JacksonDatabind-22,JacksonDatabind,cov_sim,652.0,175.0,8.0,0.8769334229993275,660
+JacksonDatabind-22,JacksonDatabind,TriCoCo,12.0,0.0,648.0,0.03571428571428571,660
+JacksonDatabind-22,JacksonDatabind,"TriCoCo, tuned",60.0,5.0,600.0,0.16551724137931034,660
+JacksonDatabind-24,JacksonDatabind,LFP-R,5.0,1.0,0.0,0.9090909090909091,5
+JacksonDatabind-24,JacksonDatabind,LFP-R-noname,0.0,0.0,5.0,0.0,5
+JacksonDatabind-24,JacksonDatabind,"location posterior, F1 decision",5.0,1.0,0.0,0.9090909090909091,5
+JacksonDatabind-24,JacksonDatabind,"reach posterior, threshold",5.0,8.0,0.0,0.5555555555555556,5
+JacksonDatabind-24,JacksonDatabind,"LFP-1, retrained",5.0,1.0,0.0,0.9090909090909091,5
+JacksonDatabind-24,JacksonDatabind,"LFP-1, 16 Dec",2.0,0.0,3.0,0.5714285714285714,5
+JacksonDatabind-24,JacksonDatabind,"LFP-1-noname, 16 Dec",3.0,2.0,2.0,0.6,5
+JacksonDatabind-24,JacksonDatabind,direct,5.0,1.0,0.0,0.9090909090909091,5
+JacksonDatabind-24,JacksonDatabind,direct-noname,5.0,2.0,0.0,0.8333333333333334,5
+JacksonDatabind-24,JacksonDatabind,FPCC,2.0,1.0,3.0,0.5,5
+JacksonDatabind-24,JacksonDatabind,all_pass,5.0,1438.0,0.0,0.006906077348066298,5
+JacksonDatabind-24,JacksonDatabind,tech1,5.0,1316.0,0.0,0.007541478129713424,5
+JacksonDatabind-24,JacksonDatabind,tech2,5.0,788.0,0.0,0.012531328320802004,5
+JacksonDatabind-24,JacksonDatabind,cov_sim,5.0,593.0,0.0,0.01658374792703151,5
+JacksonDatabind-24,JacksonDatabind,TriCoCo,3.0,1.0,2.0,0.6666666666666666,5
+JacksonDatabind-24,JacksonDatabind,"TriCoCo, tuned",5.0,28.0,0.0,0.2631578947368421,5
+JacksonDatabind-25,JacksonDatabind,LFP-R,109.0,480.0,12.0,0.30704225352112674,121
+JacksonDatabind-25,JacksonDatabind,LFP-R-noname,115.0,507.0,6.0,0.30955585464333785,121
+JacksonDatabind-25,JacksonDatabind,"location posterior, F1 decision",0.0,0.0,121.0,0.0,121
+JacksonDatabind-25,JacksonDatabind,"reach posterior, threshold",115.0,519.0,6.0,0.304635761589404,121
+JacksonDatabind-25,JacksonDatabind,"LFP-1, retrained",108.0,476.0,13.0,0.30638297872340425,121
+JacksonDatabind-25,JacksonDatabind,"LFP-1, 16 Dec",100.0,336.0,21.0,0.3590664272890485,121
+JacksonDatabind-25,JacksonDatabind,"LFP-1-noname, 16 Dec",100.0,333.0,21.0,0.36101083032490977,121
+JacksonDatabind-25,JacksonDatabind,direct,112.0,637.0,9.0,0.2574712643678161,121
+JacksonDatabind-25,JacksonDatabind,direct-noname,116.0,651.0,5.0,0.26126126126126126,121
+JacksonDatabind-25,JacksonDatabind,FPCC,20.0,65.0,101.0,0.1941747572815534,121
+JacksonDatabind-25,JacksonDatabind,all_pass,121.0,1323.0,0.0,0.1546325878594249,121
+JacksonDatabind-25,JacksonDatabind,tech1,121.0,1232.0,0.0,0.16417910447761194,121
+JacksonDatabind-25,JacksonDatabind,tech2,120.0,692.0,1.0,0.2572347266881029,121
+JacksonDatabind-25,JacksonDatabind,cov_sim,114.0,489.0,7.0,0.3149171270718232,121
+JacksonDatabind-25,JacksonDatabind,TriCoCo,0.0,0.0,121.0,0.0,121
+JacksonDatabind-25,JacksonDatabind,"TriCoCo, tuned",0.0,2.0,121.0,0.0,121
+JacksonDatabind-27,JacksonDatabind,LFP-R,1.0,0.0,1.0,0.6666666666666666,2
+JacksonDatabind-27,JacksonDatabind,LFP-R-noname,0.0,1.0,2.0,0.0,2
+JacksonDatabind-27,JacksonDatabind,"location posterior, F1 decision",1.0,0.0,1.0,0.6666666666666666,2
+JacksonDatabind-27,JacksonDatabind,"reach posterior, threshold",2.0,8.0,0.0,0.3333333333333333,2
+JacksonDatabind-27,JacksonDatabind,"LFP-1, retrained",2.0,17.0,0.0,0.19047619047619047,2
+JacksonDatabind-27,JacksonDatabind,"LFP-1, 16 Dec",1.0,6.0,1.0,0.2222222222222222,2
+JacksonDatabind-27,JacksonDatabind,"LFP-1-noname, 16 Dec",1.0,7.0,1.0,0.2,2
+JacksonDatabind-27,JacksonDatabind,direct,2.0,8.0,0.0,0.3333333333333333,2
+JacksonDatabind-27,JacksonDatabind,direct-noname,2.0,9.0,0.0,0.3076923076923077,2
+JacksonDatabind-27,JacksonDatabind,FPCC,1.0,0.0,1.0,0.6666666666666666,2
+JacksonDatabind-27,JacksonDatabind,all_pass,2.0,1444.0,0.0,0.0027624309392265192,2
+JacksonDatabind-27,JacksonDatabind,tech1,2.0,1373.0,0.0,0.002904865649963689,2
+JacksonDatabind-27,JacksonDatabind,tech2,2.0,823.0,0.0,0.0048367593712212815,2
+JacksonDatabind-27,JacksonDatabind,cov_sim,2.0,620.0,0.0,0.00641025641025641,2
+JacksonDatabind-27,JacksonDatabind,TriCoCo,2.0,3.0,0.0,0.5714285714285714,2
+JacksonDatabind-27,JacksonDatabind,"TriCoCo, tuned",2.0,15.0,0.0,0.21052631578947367,2
+JacksonDatabind-28,JacksonDatabind,LFP-R,3.0,50.0,0.0,0.10714285714285714,3
+JacksonDatabind-28,JacksonDatabind,LFP-R-noname,3.0,37.0,0.0,0.13953488372093023,3
+JacksonDatabind-28,JacksonDatabind,"location posterior, F1 decision",0.0,1.0,3.0,0.0,3
+JacksonDatabind-28,JacksonDatabind,"reach posterior, threshold",2.0,33.0,1.0,0.10526315789473684,3
+JacksonDatabind-28,JacksonDatabind,"LFP-1, retrained",2.0,34.0,1.0,0.10256410256410256,3
+JacksonDatabind-28,JacksonDatabind,"LFP-1, 16 Dec",1.0,2.0,2.0,0.3333333333333333,3
+JacksonDatabind-28,JacksonDatabind,"LFP-1-noname, 16 Dec",1.0,9.0,2.0,0.15384615384615385,3
+JacksonDatabind-28,JacksonDatabind,direct,3.0,41.0,0.0,0.1276595744680851,3
+JacksonDatabind-28,JacksonDatabind,direct-noname,3.0,44.0,0.0,0.12,3
+JacksonDatabind-28,JacksonDatabind,FPCC,1.0,1.0,2.0,0.4,3
+JacksonDatabind-28,JacksonDatabind,all_pass,3.0,160.0,0.0,0.03614457831325301,3
+JacksonDatabind-28,JacksonDatabind,tech1,3.0,159.0,0.0,0.03636363636363636,3
+JacksonDatabind-28,JacksonDatabind,tech2,3.0,95.0,0.0,0.0594059405940594,3
+JacksonDatabind-28,JacksonDatabind,cov_sim,3.0,65.0,0.0,0.08450704225352113,3
+JacksonDatabind-28,JacksonDatabind,TriCoCo,1.0,1.0,2.0,0.4,3
+JacksonDatabind-28,JacksonDatabind,"TriCoCo, tuned",3.0,5.0,0.0,0.5454545454545454,3
+JacksonDatabind-3,JacksonDatabind,LFP-R,0.0,3.0,1.0,0.0,1
+JacksonDatabind-3,JacksonDatabind,LFP-R-noname,0.0,3.0,1.0,0.0,1
+JacksonDatabind-3,JacksonDatabind,"location posterior, F1 decision",0.0,0.0,1.0,0.0,1
+JacksonDatabind-3,JacksonDatabind,"reach posterior, threshold",0.0,3.0,1.0,0.0,1
+JacksonDatabind-3,JacksonDatabind,"LFP-1, retrained",1.0,51.0,0.0,0.03773584905660377,1
+JacksonDatabind-3,JacksonDatabind,"LFP-1, 16 Dec",1.0,4.0,0.0,0.3333333333333333,1
+JacksonDatabind-3,JacksonDatabind,"LFP-1-noname, 16 Dec",1.0,6.0,0.0,0.25,1
+JacksonDatabind-3,JacksonDatabind,direct,1.0,61.0,0.0,0.031746031746031744,1
+JacksonDatabind-3,JacksonDatabind,direct-noname,1.0,59.0,0.0,0.03278688524590164,1
+JacksonDatabind-3,JacksonDatabind,FPCC,1.0,4.0,0.0,0.3333333333333333,1
+JacksonDatabind-3,JacksonDatabind,all_pass,1.0,1209.0,0.0,0.0016515276630883566,1
+JacksonDatabind-3,JacksonDatabind,tech1,1.0,1126.0,0.0,0.0017730496453900709,1
+JacksonDatabind-3,JacksonDatabind,tech2,1.0,676.0,0.0,0.0029498525073746312,1
+JacksonDatabind-3,JacksonDatabind,cov_sim,1.0,725.0,0.0,0.002751031636863824,1
+JacksonDatabind-3,JacksonDatabind,TriCoCo,1.0,25.0,0.0,0.07407407407407407,1
+JacksonDatabind-3,JacksonDatabind,"TriCoCo, tuned",1.0,39.0,0.0,0.04878048780487805,1
+JacksonDatabind-31,JacksonDatabind,LFP-R,19.0,0.0,71.0,0.3486238532110092,90
+JacksonDatabind-31,JacksonDatabind,LFP-R-noname,19.0,0.0,71.0,0.3486238532110092,90
+JacksonDatabind-31,JacksonDatabind,"location posterior, F1 decision",19.0,0.0,71.0,0.3486238532110092,90
+JacksonDatabind-31,JacksonDatabind,"reach posterior, threshold",19.0,0.0,71.0,0.3486238532110092,90
+JacksonDatabind-31,JacksonDatabind,"LFP-1, retrained",89.0,0.0,1.0,0.994413407821229,90
+JacksonDatabind-31,JacksonDatabind,"LFP-1, 16 Dec",72.0,0.0,18.0,0.8888888888888888,90
+JacksonDatabind-31,JacksonDatabind,"LFP-1-noname, 16 Dec",80.0,0.0,10.0,0.9411764705882353,90
+JacksonDatabind-31,JacksonDatabind,direct,19.0,0.0,71.0,0.3486238532110092,90
+JacksonDatabind-31,JacksonDatabind,direct-noname,30.0,0.0,60.0,0.5,90
+JacksonDatabind-31,JacksonDatabind,FPCC,51.0,0.0,39.0,0.723404255319149,90
+JacksonDatabind-31,JacksonDatabind,all_pass,90.0,1370.0,0.0,0.11612903225806452,90
+JacksonDatabind-31,JacksonDatabind,tech1,90.0,21.0,0.0,0.8955223880597015,90
+JacksonDatabind-31,JacksonDatabind,tech2,67.0,0.0,23.0,0.8535031847133758,90
+JacksonDatabind-31,JacksonDatabind,cov_sim,84.0,1250.0,6.0,0.11797752808988764,90
+JacksonDatabind-31,JacksonDatabind,TriCoCo,84.0,0.0,6.0,0.9655172413793104,90
+JacksonDatabind-31,JacksonDatabind,"TriCoCo, tuned",89.0,0.0,1.0,0.994413407821229,90
+JacksonDatabind-33,JacksonDatabind,LFP-R,547.0,95.0,123.0,0.8338414634146342,670
+JacksonDatabind-33,JacksonDatabind,LFP-R-noname,3.0,2.0,667.0,0.008888888888888889,670
+JacksonDatabind-33,JacksonDatabind,"location posterior, F1 decision",2.0,1.0,668.0,0.005943536404160475,670
+JacksonDatabind-33,JacksonDatabind,"reach posterior, threshold",547.0,98.0,123.0,0.8319391634980988,670
+JacksonDatabind-33,JacksonDatabind,"LFP-1, retrained",547.0,59.0,123.0,0.8573667711598746,670
+JacksonDatabind-33,JacksonDatabind,"LFP-1, 16 Dec",418.0,49.0,252.0,0.7352682497801232,670
+JacksonDatabind-33,JacksonDatabind,"LFP-1-noname, 16 Dec",404.0,49.0,266.0,0.7195013357079252,670
+JacksonDatabind-33,JacksonDatabind,direct,547.0,79.0,123.0,0.8441358024691358,670
+JacksonDatabind-33,JacksonDatabind,direct-noname,544.0,110.0,126.0,0.8217522658610272,670
+JacksonDatabind-33,JacksonDatabind,FPCC,5.0,4.0,665.0,0.014727540500736377,670
+JacksonDatabind-33,JacksonDatabind,all_pass,670.0,794.0,0.0,0.6279287722586692,670
+JacksonDatabind-33,JacksonDatabind,tech1,670.0,663.0,0.0,0.6689965052421368,670
+JacksonDatabind-33,JacksonDatabind,tech2,594.0,206.0,76.0,0.8081632653061225,670
+JacksonDatabind-33,JacksonDatabind,cov_sim,547.0,58.0,123.0,0.8580392156862745,670
+JacksonDatabind-33,JacksonDatabind,TriCoCo,1.0,2.0,669.0,0.0029717682020802376,670
+JacksonDatabind-33,JacksonDatabind,"TriCoCo, tuned",4.0,4.0,666.0,0.011799410029498525,670
+JacksonDatabind-34,JacksonDatabind,LFP-R,0.0,781.0,0.0,0.0,0
+JacksonDatabind-34,JacksonDatabind,LFP-R-noname,0.0,680.0,0.0,0.0,0
+JacksonDatabind-34,JacksonDatabind,"location posterior, F1 decision",0.0,0.0,0.0,1.0,0
+JacksonDatabind-34,JacksonDatabind,"reach posterior, threshold",0.0,859.0,0.0,0.0,0
+JacksonDatabind-34,JacksonDatabind,"LFP-1, retrained",0.0,575.0,0.0,0.0,0
+JacksonDatabind-34,JacksonDatabind,"LFP-1, 16 Dec",0.0,28.0,0.0,0.0,0
+JacksonDatabind-34,JacksonDatabind,"LFP-1-noname, 16 Dec",0.0,90.0,0.0,0.0,0
+JacksonDatabind-34,JacksonDatabind,direct,0.0,709.0,0.0,0.0,0
+JacksonDatabind-34,JacksonDatabind,direct-noname,0.0,39.0,0.0,0.0,0
+JacksonDatabind-34,JacksonDatabind,FPCC,0.0,34.0,0.0,0.0,0
+JacksonDatabind-34,JacksonDatabind,all_pass,0.0,1498.0,0.0,0.0,0
+JacksonDatabind-34,JacksonDatabind,tech1,0.0,1396.0,0.0,0.0,0
+JacksonDatabind-34,JacksonDatabind,tech2,0.0,838.0,0.0,0.0,0
+JacksonDatabind-34,JacksonDatabind,cov_sim,0.0,649.0,0.0,0.0,0
+JacksonDatabind-34,JacksonDatabind,TriCoCo,0.0,0.0,0.0,1.0,0
+JacksonDatabind-34,JacksonDatabind,"TriCoCo, tuned",0.0,4.0,0.0,0.0,0
+JacksonDatabind-35,JacksonDatabind,LFP-R,8.0,151.0,2.0,0.09467455621301775,10
+JacksonDatabind-35,JacksonDatabind,LFP-R-noname,8.0,123.0,2.0,0.11347517730496454,10
+JacksonDatabind-35,JacksonDatabind,"location posterior, F1 decision",0.0,0.0,10.0,0.0,10
+JacksonDatabind-35,JacksonDatabind,"reach posterior, threshold",6.0,108.0,4.0,0.0967741935483871,10
+JacksonDatabind-35,JacksonDatabind,"LFP-1, retrained",2.0,28.0,8.0,0.1,10
+JacksonDatabind-35,JacksonDatabind,"LFP-1, 16 Dec",0.0,2.0,10.0,0.0,10
+JacksonDatabind-35,JacksonDatabind,"LFP-1-noname, 16 Dec",0.0,2.0,10.0,0.0,10
+JacksonDatabind-35,JacksonDatabind,direct,7.0,118.0,3.0,0.1037037037037037,10
+JacksonDatabind-35,JacksonDatabind,direct-noname,4.0,73.0,6.0,0.09195402298850575,10
+JacksonDatabind-35,JacksonDatabind,FPCC,0.0,1.0,10.0,0.0,10
+JacksonDatabind-35,JacksonDatabind,all_pass,10.0,266.0,0.0,0.06993006993006994,10
+JacksonDatabind-35,JacksonDatabind,tech1,10.0,262.0,0.0,0.07092198581560284,10
+JacksonDatabind-35,JacksonDatabind,tech2,7.0,157.0,3.0,0.08045977011494253,10
+JacksonDatabind-35,JacksonDatabind,cov_sim,6.0,103.0,4.0,0.10084033613445378,10
+JacksonDatabind-35,JacksonDatabind,TriCoCo,0.0,2.0,10.0,0.0,10
+JacksonDatabind-35,JacksonDatabind,"TriCoCo, tuned",1.0,8.0,9.0,0.10526315789473684,10
+JacksonDatabind-37,JacksonDatabind,LFP-R,12.0,658.0,0.0,0.03519061583577713,12
+JacksonDatabind-37,JacksonDatabind,LFP-R-noname,12.0,579.0,0.0,0.03980099502487562,12
+JacksonDatabind-37,JacksonDatabind,"location posterior, F1 decision",12.0,457.0,0.0,0.0498960498960499,12
+JacksonDatabind-37,JacksonDatabind,"reach posterior, threshold",12.0,618.0,0.0,0.037383177570093455,12
+JacksonDatabind-37,JacksonDatabind,"LFP-1, retrained",12.0,180.0,0.0,0.11764705882352941,12
+JacksonDatabind-37,JacksonDatabind,"LFP-1, 16 Dec",4.0,6.0,8.0,0.36363636363636365,12
+JacksonDatabind-37,JacksonDatabind,"LFP-1-noname, 16 Dec",4.0,5.0,8.0,0.38095238095238093,12
+JacksonDatabind-37,JacksonDatabind,direct,10.0,656.0,2.0,0.029498525073746312,12
+JacksonDatabind-37,JacksonDatabind,direct-noname,2.0,115.0,10.0,0.031007751937984496,12
+JacksonDatabind-37,JacksonDatabind,FPCC,2.0,3.0,10.0,0.23529411764705882,12
+JacksonDatabind-37,JacksonDatabind,all_pass,12.0,1495.0,0.0,0.015799868334430547,12
+JacksonDatabind-37,JacksonDatabind,tech1,12.0,1423.0,0.0,0.0165860400829302,12
+JacksonDatabind-37,JacksonDatabind,tech2,12.0,849.0,0.0,0.027491408934707903,12
+JacksonDatabind-37,JacksonDatabind,cov_sim,12.0,647.0,0.0,0.03576751117734724,12
+JacksonDatabind-37,JacksonDatabind,TriCoCo,1.0,4.0,11.0,0.11764705882352941,12
+JacksonDatabind-37,JacksonDatabind,"TriCoCo, tuned",12.0,38.0,0.0,0.3870967741935484,12
+JacksonDatabind-38,JacksonDatabind,LFP-R,1.0,842.0,0.0,0.002369668246445498,1
+JacksonDatabind-38,JacksonDatabind,LFP-R-noname,1.0,721.0,0.0,0.0027662517289073307,1
+JacksonDatabind-38,JacksonDatabind,"location posterior, F1 decision",1.0,772.0,0.0,0.002583979328165375,1
+JacksonDatabind-38,JacksonDatabind,"reach posterior, threshold",1.0,864.0,0.0,0.0023094688221709007,1
+JacksonDatabind-38,JacksonDatabind,"LFP-1, retrained",1.0,692.0,0.0,0.002881844380403458,1
+JacksonDatabind-38,JacksonDatabind,"LFP-1, 16 Dec",1.0,270.0,0.0,0.007352941176470588,1
+JacksonDatabind-38,JacksonDatabind,"LFP-1-noname, 16 Dec",1.0,694.0,0.0,0.0028735632183908046,1
+JacksonDatabind-38,JacksonDatabind,direct,1.0,258.0,0.0,0.007692307692307693,1
+JacksonDatabind-38,JacksonDatabind,direct-noname,1.0,27.0,0.0,0.06896551724137931,1
+JacksonDatabind-38,JacksonDatabind,FPCC,1.0,687.0,0.0,0.002902757619738752,1
+JacksonDatabind-38,JacksonDatabind,all_pass,1.0,1508.0,0.0,0.0013245033112582781,1
+JacksonDatabind-38,JacksonDatabind,tech1,1.0,1415.0,0.0,0.0014114326040931546,1
+JacksonDatabind-38,JacksonDatabind,tech2,1.0,849.0,0.0,0.0023501762632197414,1
+JacksonDatabind-38,JacksonDatabind,cov_sim,1.0,700.0,0.0,0.002849002849002849,1
+JacksonDatabind-38,JacksonDatabind,TriCoCo,1.0,0.0,0.0,1.0,1
+JacksonDatabind-38,JacksonDatabind,"TriCoCo, tuned",1.0,0.0,0.0,1.0,1
+JacksonDatabind-41,JacksonDatabind,LFP-R,0.0,0.0,0.0,1.0,0
+JacksonDatabind-41,JacksonDatabind,LFP-R-noname,0.0,1378.0,0.0,0.0,0
+JacksonDatabind-41,JacksonDatabind,"location posterior, F1 decision",0.0,0.0,0.0,1.0,0
+JacksonDatabind-41,JacksonDatabind,"reach posterior, threshold",0.0,1141.0,0.0,0.0,0
+JacksonDatabind-41,JacksonDatabind,"LFP-1, retrained",0.0,1142.0,0.0,0.0,0
+JacksonDatabind-41,JacksonDatabind,"LFP-1, 16 Dec",0.0,649.0,0.0,0.0,0
+JacksonDatabind-41,JacksonDatabind,"LFP-1-noname, 16 Dec",0.0,798.0,0.0,0.0,0
+JacksonDatabind-41,JacksonDatabind,direct,0.0,1155.0,0.0,0.0,0
+JacksonDatabind-41,JacksonDatabind,direct-noname,0.0,694.0,0.0,0.0,0
+JacksonDatabind-41,JacksonDatabind,FPCC,0.0,686.0,0.0,0.0,0
+JacksonDatabind-41,JacksonDatabind,all_pass,0.0,1516.0,0.0,0.0,0
+JacksonDatabind-41,JacksonDatabind,tech1,0.0,1188.0,0.0,0.0,0
+JacksonDatabind-41,JacksonDatabind,tech2,0.0,713.0,0.0,0.0,0
+JacksonDatabind-41,JacksonDatabind,cov_sim,0.0,1435.0,0.0,0.0,0
+JacksonDatabind-41,JacksonDatabind,TriCoCo,0.0,565.0,0.0,0.0,0
+JacksonDatabind-41,JacksonDatabind,"TriCoCo, tuned",0.0,613.0,0.0,0.0,0
+JacksonDatabind-43,JacksonDatabind,LFP-R,29.0,468.0,0.0,0.11026615969581749,29
+JacksonDatabind-43,JacksonDatabind,LFP-R-noname,29.0,455.0,0.0,0.11306042884990253,29
+JacksonDatabind-43,JacksonDatabind,"location posterior, F1 decision",29.0,16.0,0.0,0.7837837837837838,29
+JacksonDatabind-43,JacksonDatabind,"reach posterior, threshold",29.0,452.0,0.0,0.11372549019607843,29
+JacksonDatabind-43,JacksonDatabind,"LFP-1, retrained",29.0,200.0,0.0,0.2248062015503876,29
+JacksonDatabind-43,JacksonDatabind,"LFP-1, 16 Dec",29.0,5.0,0.0,0.9206349206349206,29
+JacksonDatabind-43,JacksonDatabind,"LFP-1-noname, 16 Dec",29.0,18.0,0.0,0.7631578947368421,29
+JacksonDatabind-43,JacksonDatabind,direct,29.0,97.0,0.0,0.3741935483870968,29
+JacksonDatabind-43,JacksonDatabind,direct-noname,26.0,19.0,3.0,0.7027027027027027,29
+JacksonDatabind-43,JacksonDatabind,FPCC,9.0,1.0,20.0,0.46153846153846156,29
+JacksonDatabind-43,JacksonDatabind,all_pass,29.0,924.0,0.0,0.059063136456211814,29
+JacksonDatabind-43,JacksonDatabind,tech1,29.0,885.0,0.0,0.061505832449628844,29
+JacksonDatabind-43,JacksonDatabind,tech2,29.0,520.0,0.0,0.10034602076124567,29
+JacksonDatabind-43,JacksonDatabind,cov_sim,29.0,540.0,0.0,0.09698996655518395,29
+JacksonDatabind-43,JacksonDatabind,TriCoCo,26.0,3.0,3.0,0.896551724137931,29
+JacksonDatabind-43,JacksonDatabind,"TriCoCo, tuned",29.0,10.0,0.0,0.8529411764705882,29
+JacksonDatabind-45,JacksonDatabind,LFP-R,1.0,611.0,0.0,0.0032626427406199023,1
+JacksonDatabind-45,JacksonDatabind,LFP-R-noname,1.0,537.0,0.0,0.0037105751391465678,1
+JacksonDatabind-45,JacksonDatabind,"location posterior, F1 decision",1.0,16.0,0.0,0.1111111111111111,1
+JacksonDatabind-45,JacksonDatabind,"reach posterior, threshold",1.0,522.0,0.0,0.003816793893129771,1
+JacksonDatabind-45,JacksonDatabind,"LFP-1, retrained",1.0,339.0,0.0,0.005865102639296188,1
+JacksonDatabind-45,JacksonDatabind,"LFP-1, 16 Dec",1.0,11.0,0.0,0.15384615384615385,1
+JacksonDatabind-45,JacksonDatabind,"LFP-1-noname, 16 Dec",1.0,87.0,0.0,0.02247191011235955,1
+JacksonDatabind-45,JacksonDatabind,direct,1.0,382.0,0.0,0.005208333333333333,1
+JacksonDatabind-45,JacksonDatabind,direct-noname,1.0,69.0,0.0,0.028169014084507043,1
+JacksonDatabind-45,JacksonDatabind,FPCC,1.0,6.0,0.0,0.25,1
+JacksonDatabind-45,JacksonDatabind,all_pass,1.0,1521.0,0.0,0.0013131976362442547,1
+JacksonDatabind-45,JacksonDatabind,tech1,1.0,1439.0,0.0,0.0013879250520471894,1
+JacksonDatabind-45,JacksonDatabind,tech2,1.0,863.0,0.0,0.0023121387283236996,1
+JacksonDatabind-45,JacksonDatabind,cov_sim,1.0,639.0,0.0,0.0031201248049922,1
+JacksonDatabind-45,JacksonDatabind,TriCoCo,1.0,0.0,0.0,1.0,1
+JacksonDatabind-45,JacksonDatabind,"TriCoCo, tuned",1.0,4.0,0.0,0.3333333333333333,1
+JacksonDatabind-46,JacksonDatabind,LFP-R,0.0,0.0,0.0,1.0,0
+JacksonDatabind-46,JacksonDatabind,LFP-R-noname,0.0,210.0,0.0,0.0,0
+JacksonDatabind-46,JacksonDatabind,"location posterior, F1 decision",0.0,0.0,0.0,1.0,0
+JacksonDatabind-46,JacksonDatabind,"reach posterior, threshold",0.0,0.0,0.0,1.0,0
+JacksonDatabind-46,JacksonDatabind,"LFP-1, retrained",0.0,0.0,0.0,1.0,0
+JacksonDatabind-46,JacksonDatabind,"LFP-1, 16 Dec",0.0,0.0,0.0,1.0,0
+JacksonDatabind-46,JacksonDatabind,"LFP-1-noname, 16 Dec",0.0,121.0,0.0,0.0,0
+JacksonDatabind-46,JacksonDatabind,direct,0.0,18.0,0.0,0.0,0
+JacksonDatabind-46,JacksonDatabind,direct-noname,0.0,115.0,0.0,0.0,0
+JacksonDatabind-46,JacksonDatabind,FPCC,0.0,113.0,0.0,0.0,0
+JacksonDatabind-46,JacksonDatabind,all_pass,0.0,1471.0,0.0,0.0,0
+JacksonDatabind-46,JacksonDatabind,tech1,0.0,1218.0,0.0,0.0,0
+JacksonDatabind-46,JacksonDatabind,tech2,0.0,731.0,0.0,0.0,0
+JacksonDatabind-46,JacksonDatabind,cov_sim,0.0,335.0,0.0,0.0,0
+JacksonDatabind-46,JacksonDatabind,TriCoCo,0.0,137.0,0.0,0.0,0
+JacksonDatabind-46,JacksonDatabind,"TriCoCo, tuned",0.0,267.0,0.0,0.0,0
+JacksonDatabind-52,JacksonDatabind,LFP-R,4.0,0.0,12.0,0.4,16
+JacksonDatabind-52,JacksonDatabind,LFP-R-noname,4.0,0.0,12.0,0.4,16
+JacksonDatabind-52,JacksonDatabind,"location posterior, F1 decision",4.0,0.0,12.0,0.4,16
+JacksonDatabind-52,JacksonDatabind,"reach posterior, threshold",16.0,0.0,0.0,1.0,16
+JacksonDatabind-52,JacksonDatabind,"LFP-1, retrained",16.0,1.0,0.0,0.9696969696969697,16
+JacksonDatabind-52,JacksonDatabind,"LFP-1, 16 Dec",2.0,0.0,14.0,0.2222222222222222,16
+JacksonDatabind-52,JacksonDatabind,"LFP-1-noname, 16 Dec",2.0,0.0,14.0,0.2222222222222222,16
+JacksonDatabind-52,JacksonDatabind,direct,16.0,1.0,0.0,0.9696969696969697,16
+JacksonDatabind-52,JacksonDatabind,direct-noname,16.0,24.0,0.0,0.5714285714285714,16
+JacksonDatabind-52,JacksonDatabind,FPCC,11.0,0.0,5.0,0.8148148148148148,16
+JacksonDatabind-52,JacksonDatabind,all_pass,16.0,1534.0,0.0,0.020434227330779056,16
+JacksonDatabind-52,JacksonDatabind,tech1,16.0,1474.0,0.0,0.021248339973439574,16
+JacksonDatabind-52,JacksonDatabind,tech2,16.0,878.0,0.0,0.035164835164835165,16
+JacksonDatabind-52,JacksonDatabind,cov_sim,16.0,667.0,0.0,0.045779685264663805,16
+JacksonDatabind-52,JacksonDatabind,TriCoCo,8.0,0.0,8.0,0.6666666666666666,16
+JacksonDatabind-52,JacksonDatabind,"TriCoCo, tuned",16.0,6.0,0.0,0.8421052631578947,16
+JacksonDatabind-53,JacksonDatabind,LFP-R,741.0,0.0,723.0,0.672108843537415,1464
+JacksonDatabind-53,JacksonDatabind,LFP-R-noname,664.0,0.0,800.0,0.6240601503759399,1464
+JacksonDatabind-53,JacksonDatabind,"location posterior, F1 decision",670.0,0.0,794.0,0.6279287722586692,1464
+JacksonDatabind-53,JacksonDatabind,"reach posterior, threshold",742.0,0.0,722.0,0.6727107887579329,1464
+JacksonDatabind-53,JacksonDatabind,"LFP-1, retrained",342.0,0.0,1122.0,0.3787375415282392,1464
+JacksonDatabind-53,JacksonDatabind,"LFP-1, 16 Dec",3.0,0.0,1461.0,0.00408997955010225,1464
+JacksonDatabind-53,JacksonDatabind,"LFP-1-noname, 16 Dec",5.0,0.0,1459.0,0.0068073519400953025,1464
+JacksonDatabind-53,JacksonDatabind,direct,300.0,0.0,1164.0,0.3401360544217687,1464
+JacksonDatabind-53,JacksonDatabind,direct-noname,158.0,0.0,1306.0,0.19482120838471023,1464
+JacksonDatabind-53,JacksonDatabind,FPCC,3.0,0.0,1461.0,0.00408997955010225,1464
+JacksonDatabind-53,JacksonDatabind,all_pass,1464.0,80.0,0.0,0.973404255319149,1464
+JacksonDatabind-53,JacksonDatabind,tech1,1449.0,13.0,15.0,0.9904306220095693,1464
+JacksonDatabind-53,JacksonDatabind,tech2,878.0,0.0,586.0,0.7497865072587532,1464
+JacksonDatabind-53,JacksonDatabind,cov_sim,683.0,0.0,781.0,0.6362366092221705,1464
+JacksonDatabind-53,JacksonDatabind,TriCoCo,0.0,0.0,1464.0,0.0,1464
+JacksonDatabind-53,JacksonDatabind,"TriCoCo, tuned",4.0,0.0,1460.0,0.005449591280653951,1464
+JacksonDatabind-54,JacksonDatabind,LFP-R,482.0,76.0,0.0,0.926923076923077,482
+JacksonDatabind-54,JacksonDatabind,LFP-R-noname,482.0,20.0,0.0,0.9796747967479674,482
+JacksonDatabind-54,JacksonDatabind,"location posterior, F1 decision",7.0,1.0,475.0,0.02857142857142857,482
+JacksonDatabind-54,JacksonDatabind,"reach posterior, threshold",482.0,29.0,0.0,0.9707955689828801,482
+JacksonDatabind-54,JacksonDatabind,"LFP-1, retrained",249.0,9.0,233.0,0.672972972972973,482
+JacksonDatabind-54,JacksonDatabind,"LFP-1, 16 Dec",11.0,0.0,471.0,0.04462474645030426,482
+JacksonDatabind-54,JacksonDatabind,"LFP-1-noname, 16 Dec",13.0,1.0,469.0,0.05241935483870968,482
+JacksonDatabind-54,JacksonDatabind,direct,482.0,154.0,0.0,0.8622540250447227,482
+JacksonDatabind-54,JacksonDatabind,direct-noname,450.0,8.0,32.0,0.9574468085106383,482
+JacksonDatabind-54,JacksonDatabind,FPCC,6.0,0.0,476.0,0.02459016393442623,482
+JacksonDatabind-54,JacksonDatabind,all_pass,482.0,473.0,0.0,0.6708420320111343,482
+JacksonDatabind-54,JacksonDatabind,tech1,482.0,450.0,0.0,0.6817538896746818,482
+JacksonDatabind-54,JacksonDatabind,tech2,482.0,78.0,0.0,0.9251439539347409,482
+JacksonDatabind-54,JacksonDatabind,cov_sim,482.0,90.0,0.0,0.9146110056925996,482
+JacksonDatabind-54,JacksonDatabind,TriCoCo,9.0,0.0,473.0,0.03665987780040733,482
+JacksonDatabind-54,JacksonDatabind,"TriCoCo, tuned",17.0,2.0,465.0,0.06786427145708583,482
+JacksonDatabind-55,JacksonDatabind,LFP-R,12.0,101.0,0.0,0.192,12
+JacksonDatabind-55,JacksonDatabind,LFP-R-noname,12.0,89.0,0.0,0.21238938053097345,12
+JacksonDatabind-55,JacksonDatabind,"location posterior, F1 decision",12.0,79.0,0.0,0.23300970873786409,12
+JacksonDatabind-55,JacksonDatabind,"reach posterior, threshold",12.0,212.0,0.0,0.1016949152542373,12
+JacksonDatabind-55,JacksonDatabind,"LFP-1, retrained",12.0,115.0,0.0,0.17266187050359713,12
+JacksonDatabind-55,JacksonDatabind,"LFP-1, 16 Dec",12.0,36.0,0.0,0.4,12
+JacksonDatabind-55,JacksonDatabind,"LFP-1-noname, 16 Dec",12.0,40.0,0.0,0.375,12
+JacksonDatabind-55,JacksonDatabind,direct,12.0,247.0,0.0,0.08856088560885608,12
+JacksonDatabind-55,JacksonDatabind,direct-noname,12.0,71.0,0.0,0.25263157894736843,12
+JacksonDatabind-55,JacksonDatabind,FPCC,12.0,3.0,0.0,0.8888888888888888,12
+JacksonDatabind-55,JacksonDatabind,all_pass,12.0,345.0,0.0,0.06504065040650407,12
+JacksonDatabind-55,JacksonDatabind,tech1,12.0,335.0,0.0,0.06685236768802229,12
+JacksonDatabind-55,JacksonDatabind,tech2,12.0,197.0,0.0,0.1085972850678733,12
+JacksonDatabind-55,JacksonDatabind,cov_sim,12.0,255.0,0.0,0.08602150537634409,12
+JacksonDatabind-55,JacksonDatabind,TriCoCo,7.0,0.0,5.0,0.7368421052631579,12
+JacksonDatabind-55,JacksonDatabind,"TriCoCo, tuned",7.0,0.0,5.0,0.7368421052631579,12
+JacksonDatabind-56,JacksonDatabind,LFP-R,2.0,836.0,0.0,0.004761904761904762,2
+JacksonDatabind-56,JacksonDatabind,LFP-R-noname,2.0,38.0,0.0,0.09523809523809523,2
+JacksonDatabind-56,JacksonDatabind,"location posterior, F1 decision",2.0,804.0,0.0,0.0049504950495049506,2
+JacksonDatabind-56,JacksonDatabind,"reach posterior, threshold",2.0,807.0,0.0,0.004932182490752158,2
+JacksonDatabind-56,JacksonDatabind,"LFP-1, retrained",2.0,610.0,0.0,0.006514657980456026,2
+JacksonDatabind-56,JacksonDatabind,"LFP-1, 16 Dec",2.0,23.0,0.0,0.14814814814814814,2
+JacksonDatabind-56,JacksonDatabind,"LFP-1-noname, 16 Dec",2.0,23.0,0.0,0.14814814814814814,2
+JacksonDatabind-56,JacksonDatabind,direct,2.0,851.0,0.0,0.004678362573099415,2
+JacksonDatabind-56,JacksonDatabind,direct-noname,2.0,308.0,0.0,0.01282051282051282,2
+JacksonDatabind-56,JacksonDatabind,FPCC,2.0,19.0,0.0,0.17391304347826086,2
+JacksonDatabind-56,JacksonDatabind,all_pass,2.0,1144.0,0.0,0.003484320557491289,2
+JacksonDatabind-56,JacksonDatabind,tech1,2.0,1094.0,0.0,0.0036429872495446266,2
+JacksonDatabind-56,JacksonDatabind,tech2,2.0,656.0,0.0,0.006060606060606061,2
+JacksonDatabind-56,JacksonDatabind,cov_sim,2.0,847.0,0.0,0.004700352526439483,2
+JacksonDatabind-56,JacksonDatabind,TriCoCo,1.0,21.0,1.0,0.08333333333333333,2
+JacksonDatabind-56,JacksonDatabind,"TriCoCo, tuned",2.0,51.0,0.0,0.07272727272727272,2
+JacksonDatabind-57,JacksonDatabind,LFP-R,0.0,0.0,0.0,1.0,0
+JacksonDatabind-57,JacksonDatabind,LFP-R-noname,0.0,0.0,0.0,1.0,0
+JacksonDatabind-57,JacksonDatabind,"location posterior, F1 decision",0.0,0.0,0.0,1.0,0
+JacksonDatabind-57,JacksonDatabind,"reach posterior, threshold",0.0,108.0,0.0,0.0,0
+JacksonDatabind-57,JacksonDatabind,"LFP-1, retrained",0.0,483.0,0.0,0.0,0
+JacksonDatabind-57,JacksonDatabind,"LFP-1, 16 Dec",0.0,9.0,0.0,0.0,0
+JacksonDatabind-57,JacksonDatabind,"LFP-1-noname, 16 Dec",0.0,11.0,0.0,0.0,0
+JacksonDatabind-57,JacksonDatabind,direct,0.0,75.0,0.0,0.0,0
+JacksonDatabind-57,JacksonDatabind,direct-noname,0.0,8.0,0.0,0.0,0
+JacksonDatabind-57,JacksonDatabind,FPCC,0.0,9.0,0.0,0.0,0
+JacksonDatabind-57,JacksonDatabind,all_pass,0.0,1539.0,0.0,0.0,0
+JacksonDatabind-57,JacksonDatabind,tech1,0.0,1425.0,0.0,0.0,0
+JacksonDatabind-57,JacksonDatabind,tech2,0.0,855.0,0.0,0.0,0
+JacksonDatabind-57,JacksonDatabind,cov_sim,0.0,640.0,0.0,0.0,0
+JacksonDatabind-57,JacksonDatabind,TriCoCo,0.0,12.0,0.0,0.0,0
+JacksonDatabind-57,JacksonDatabind,"TriCoCo, tuned",0.0,16.0,0.0,0.0,0
+JacksonDatabind-6,JacksonDatabind,LFP-R,6.0,0.0,2.0,0.8571428571428571,8
+JacksonDatabind-6,JacksonDatabind,LFP-R-noname,8.0,8.0,0.0,0.6666666666666666,8
+JacksonDatabind-6,JacksonDatabind,"location posterior, F1 decision",6.0,0.0,2.0,0.8571428571428571,8
+JacksonDatabind-6,JacksonDatabind,"reach posterior, threshold",8.0,3.0,0.0,0.8421052631578947,8
+JacksonDatabind-6,JacksonDatabind,"LFP-1, retrained",8.0,9.0,0.0,0.64,8
+JacksonDatabind-6,JacksonDatabind,"LFP-1, 16 Dec",8.0,3.0,0.0,0.8421052631578947,8
+JacksonDatabind-6,JacksonDatabind,"LFP-1-noname, 16 Dec",8.0,11.0,0.0,0.5925925925925926,8
+JacksonDatabind-6,JacksonDatabind,direct,8.0,9.0,0.0,0.64,8
+JacksonDatabind-6,JacksonDatabind,direct-noname,8.0,9.0,0.0,0.64,8
+JacksonDatabind-6,JacksonDatabind,FPCC,8.0,6.0,0.0,0.7272727272727273,8
+JacksonDatabind-6,JacksonDatabind,all_pass,8.0,1211.0,0.0,0.013039934800325998,8
+JacksonDatabind-6,JacksonDatabind,tech1,8.0,1132.0,0.0,0.013937282229965157,8
+JacksonDatabind-6,JacksonDatabind,tech2,8.0,676.0,0.0,0.023121387283236993,8
+JacksonDatabind-6,JacksonDatabind,cov_sim,8.0,1041.0,0.0,0.015137180700094607,8
+JacksonDatabind-6,JacksonDatabind,TriCoCo,8.0,7.0,0.0,0.6956521739130435,8
+JacksonDatabind-6,JacksonDatabind,"TriCoCo, tuned",8.0,26.0,0.0,0.38095238095238093,8
+JacksonDatabind-60,JacksonDatabind,LFP-R,0.0,677.0,0.0,0.0,0
+JacksonDatabind-60,JacksonDatabind,LFP-R-noname,0.0,626.0,0.0,0.0,0
+JacksonDatabind-60,JacksonDatabind,"location posterior, F1 decision",0.0,0.0,0.0,1.0,0
+JacksonDatabind-60,JacksonDatabind,"reach posterior, threshold",0.0,615.0,0.0,0.0,0
+JacksonDatabind-60,JacksonDatabind,"LFP-1, retrained",0.0,192.0,0.0,0.0,0
+JacksonDatabind-60,JacksonDatabind,"LFP-1, 16 Dec",0.0,3.0,0.0,0.0,0
+JacksonDatabind-60,JacksonDatabind,"LFP-1-noname, 16 Dec",0.0,3.0,0.0,0.0,0
+JacksonDatabind-60,JacksonDatabind,direct,0.0,849.0,0.0,0.0,0
+JacksonDatabind-60,JacksonDatabind,direct-noname,0.0,903.0,0.0,0.0,0
+JacksonDatabind-60,JacksonDatabind,FPCC,0.0,16.0,0.0,0.0,0
+JacksonDatabind-60,JacksonDatabind,all_pass,0.0,1580.0,0.0,0.0,0
+JacksonDatabind-60,JacksonDatabind,tech1,0.0,1498.0,0.0,0.0,0
+JacksonDatabind-60,JacksonDatabind,tech2,0.0,899.0,0.0,0.0,0
+JacksonDatabind-60,JacksonDatabind,cov_sim,0.0,1051.0,0.0,0.0,0
+JacksonDatabind-60,JacksonDatabind,TriCoCo,0.0,3.0,0.0,0.0,0
+JacksonDatabind-60,JacksonDatabind,"TriCoCo, tuned",0.0,5.0,0.0,0.0,0
+JacksonDatabind-63,JacksonDatabind,LFP-R,16.0,6.0,14.0,0.6153846153846154,30
+JacksonDatabind-63,JacksonDatabind,LFP-R-noname,30.0,559.0,0.0,0.09693053311793215,30
+JacksonDatabind-63,JacksonDatabind,"location posterior, F1 decision",19.0,7.0,11.0,0.6785714285714286,30
+JacksonDatabind-63,JacksonDatabind,"reach posterior, threshold",30.0,26.0,0.0,0.6976744186046512,30
+JacksonDatabind-63,JacksonDatabind,"LFP-1, retrained",30.0,276.0,0.0,0.17857142857142858,30
+JacksonDatabind-63,JacksonDatabind,"LFP-1, 16 Dec",30.0,6.0,0.0,0.9090909090909091,30
+JacksonDatabind-63,JacksonDatabind,"LFP-1-noname, 16 Dec",30.0,6.0,0.0,0.9090909090909091,30
+JacksonDatabind-63,JacksonDatabind,direct,28.0,29.0,2.0,0.6436781609195402,30
+JacksonDatabind-63,JacksonDatabind,direct-noname,27.0,194.0,3.0,0.2151394422310757,30
+JacksonDatabind-63,JacksonDatabind,FPCC,24.0,14.0,6.0,0.7058823529411765,30
+JacksonDatabind-63,JacksonDatabind,all_pass,30.0,1559.0,0.0,0.03705991352686844,30
+JacksonDatabind-63,JacksonDatabind,tech1,30.0,1493.0,0.0,0.038634900193174504,30
+JacksonDatabind-63,JacksonDatabind,tech2,28.0,886.0,2.0,0.059322033898305086,30
+JacksonDatabind-63,JacksonDatabind,cov_sim,28.0,960.0,2.0,0.0550098231827112,30
+JacksonDatabind-63,JacksonDatabind,TriCoCo,19.0,2.0,11.0,0.7450980392156863,30
+JacksonDatabind-63,JacksonDatabind,"TriCoCo, tuned",27.0,7.0,3.0,0.84375,30
+JacksonDatabind-64,JacksonDatabind,LFP-R,9.0,622.0,0.0,0.028125,9
+JacksonDatabind-64,JacksonDatabind,LFP-R-noname,9.0,577.0,0.0,0.030252100840336135,9
+JacksonDatabind-64,JacksonDatabind,"location posterior, F1 decision",9.0,604.0,0.0,0.028938906752411574,9
+JacksonDatabind-64,JacksonDatabind,"reach posterior, threshold",9.0,616.0,0.0,0.028391167192429023,9
+JacksonDatabind-64,JacksonDatabind,"LFP-1, retrained",9.0,412.0,0.0,0.04186046511627907,9
+JacksonDatabind-64,JacksonDatabind,"LFP-1, 16 Dec",4.0,0.0,5.0,0.6153846153846154,9
+JacksonDatabind-64,JacksonDatabind,"LFP-1-noname, 16 Dec",9.0,42.0,0.0,0.3,9
+JacksonDatabind-64,JacksonDatabind,direct,9.0,625.0,0.0,0.027993779160186624,9
+JacksonDatabind-64,JacksonDatabind,direct-noname,6.0,438.0,3.0,0.026490066225165563,9
+JacksonDatabind-64,JacksonDatabind,FPCC,0.0,0.0,9.0,0.0,9
+JacksonDatabind-64,JacksonDatabind,all_pass,9.0,962.0,0.0,0.018367346938775512,9
+JacksonDatabind-64,JacksonDatabind,tech1,9.0,938.0,0.0,0.01882845188284519,9
+JacksonDatabind-64,JacksonDatabind,tech2,9.0,560.0,0.0,0.031141868512110725,9
+JacksonDatabind-64,JacksonDatabind,cov_sim,9.0,609.0,0.0,0.028708133971291867,9
+JacksonDatabind-64,JacksonDatabind,TriCoCo,0.0,0.0,9.0,0.0,9
+JacksonDatabind-64,JacksonDatabind,"TriCoCo, tuned",6.0,24.0,3.0,0.3076923076923077,9
+JacksonDatabind-66,JacksonDatabind,LFP-R,0.0,0.0,1.0,0.0,1
+JacksonDatabind-66,JacksonDatabind,LFP-R-noname,1.0,711.0,0.0,0.002805049088359046,1
+JacksonDatabind-66,JacksonDatabind,"location posterior, F1 decision",0.0,0.0,1.0,0.0,1
+JacksonDatabind-66,JacksonDatabind,"reach posterior, threshold",1.0,3.0,0.0,0.4,1
+JacksonDatabind-66,JacksonDatabind,"LFP-1, retrained",1.0,4.0,0.0,0.3333333333333333,1
+JacksonDatabind-66,JacksonDatabind,"LFP-1, 16 Dec",1.0,0.0,0.0,1.0,1
+JacksonDatabind-66,JacksonDatabind,"LFP-1-noname, 16 Dec",1.0,4.0,0.0,0.3333333333333333,1
+JacksonDatabind-66,JacksonDatabind,direct,1.0,15.0,0.0,0.11764705882352941,1
+JacksonDatabind-66,JacksonDatabind,direct-noname,1.0,13.0,0.0,0.13333333333333333,1
+JacksonDatabind-66,JacksonDatabind,FPCC,1.0,0.0,0.0,1.0,1
+JacksonDatabind-66,JacksonDatabind,all_pass,1.0,1605.0,0.0,0.0012445550715619166,1
+JacksonDatabind-66,JacksonDatabind,tech1,1.0,1569.0,0.0,0.001273074474856779,1
+JacksonDatabind-66,JacksonDatabind,tech2,1.0,941.0,0.0,0.0021208907741251328,1
+JacksonDatabind-66,JacksonDatabind,cov_sim,0.0,732.0,1.0,0.0,1
+JacksonDatabind-66,JacksonDatabind,TriCoCo,0.0,0.0,1.0,0.0,1
+JacksonDatabind-66,JacksonDatabind,"TriCoCo, tuned",1.0,15.0,0.0,0.11764705882352941,1
+JacksonDatabind-67,JacksonDatabind,LFP-R,14.0,1.0,10.0,0.717948717948718,24
+JacksonDatabind-67,JacksonDatabind,LFP-R-noname,15.0,0.0,9.0,0.7692307692307693,24
+JacksonDatabind-67,JacksonDatabind,"location posterior, F1 decision",1.0,0.0,23.0,0.08,24
+JacksonDatabind-67,JacksonDatabind,"reach posterior, threshold",19.0,44.0,5.0,0.4367816091954023,24
+JacksonDatabind-67,JacksonDatabind,"LFP-1, retrained",17.0,17.0,7.0,0.5862068965517241,24
+JacksonDatabind-67,JacksonDatabind,"LFP-1, 16 Dec",9.0,0.0,15.0,0.5454545454545454,24
+JacksonDatabind-67,JacksonDatabind,"LFP-1-noname, 16 Dec",12.0,0.0,12.0,0.6666666666666666,24
+JacksonDatabind-67,JacksonDatabind,direct,23.0,35.0,1.0,0.5609756097560976,24
+JacksonDatabind-67,JacksonDatabind,direct-noname,23.0,253.0,1.0,0.15333333333333332,24
+JacksonDatabind-67,JacksonDatabind,FPCC,1.0,1.0,23.0,0.07692307692307693,24
+JacksonDatabind-67,JacksonDatabind,all_pass,24.0,1583.0,0.0,0.029429797670141016,24
+JacksonDatabind-67,JacksonDatabind,tech1,24.0,1537.0,0.0,0.03028391167192429,24
+JacksonDatabind-67,JacksonDatabind,tech2,24.0,913.0,0.0,0.04994797086368366,24
+JacksonDatabind-67,JacksonDatabind,cov_sim,24.0,1159.0,0.0,0.03976801988400994,24
+JacksonDatabind-67,JacksonDatabind,TriCoCo,4.0,0.0,20.0,0.2857142857142857,24
+JacksonDatabind-67,JacksonDatabind,"TriCoCo, tuned",16.0,18.0,8.0,0.5517241379310345,24
+JacksonDatabind-68,JacksonDatabind,LFP-R,104.0,677.0,5.0,0.23370786516853934,109
+JacksonDatabind-68,JacksonDatabind,LFP-R-noname,104.0,652.0,5.0,0.24046242774566473,109
+JacksonDatabind-68,JacksonDatabind,"location posterior, F1 decision",105.0,655.0,4.0,0.24165707710011508,109
+JacksonDatabind-68,JacksonDatabind,"reach posterior, threshold",104.0,724.0,5.0,0.22198505869797225,109
+JacksonDatabind-68,JacksonDatabind,"LFP-1, retrained",102.0,488.0,7.0,0.2918454935622318,109
+JacksonDatabind-68,JacksonDatabind,"LFP-1, 16 Dec",24.0,90.0,85.0,0.21524663677130046,109
+JacksonDatabind-68,JacksonDatabind,"LFP-1-noname, 16 Dec",33.0,142.0,76.0,0.2323943661971831,109
+JacksonDatabind-68,JacksonDatabind,direct,103.0,490.0,6.0,0.2934472934472934,109
+JacksonDatabind-68,JacksonDatabind,direct-noname,88.0,426.0,21.0,0.2825040128410915,109
+JacksonDatabind-68,JacksonDatabind,FPCC,5.0,8.0,104.0,0.08196721311475409,109
+JacksonDatabind-68,JacksonDatabind,all_pass,109.0,1499.0,0.0,0.1269656377402446,109
+JacksonDatabind-68,JacksonDatabind,tech1,109.0,1427.0,0.0,0.1325227963525836,109
+JacksonDatabind-68,JacksonDatabind,tech2,104.0,818.0,5.0,0.2017458777885548,109
+JacksonDatabind-68,JacksonDatabind,cov_sim,104.0,737.0,5.0,0.21894736842105264,109
+JacksonDatabind-68,JacksonDatabind,TriCoCo,1.0,2.0,108.0,0.017857142857142856,109
+JacksonDatabind-68,JacksonDatabind,"TriCoCo, tuned",1.0,4.0,108.0,0.017543859649122806,109
+JacksonDatabind-69,JacksonDatabind,LFP-R,413.0,232.0,64.0,0.7361853832442068,477
+JacksonDatabind-69,JacksonDatabind,LFP-R-noname,325.0,222.0,152.0,0.634765625,477
+JacksonDatabind-69,JacksonDatabind,"location posterior, F1 decision",0.0,0.0,477.0,0.0,477
+JacksonDatabind-69,JacksonDatabind,"reach posterior, threshold",413.0,230.0,64.0,0.7375,477
+JacksonDatabind-69,JacksonDatabind,"LFP-1, retrained",299.0,121.0,178.0,0.6666666666666666,477
+JacksonDatabind-69,JacksonDatabind,"LFP-1, 16 Dec",71.0,0.0,406.0,0.2591240875912409,477
+JacksonDatabind-69,JacksonDatabind,"LFP-1-noname, 16 Dec",79.0,0.0,398.0,0.2841726618705036,477
+JacksonDatabind-69,JacksonDatabind,direct,371.0,231.0,106.0,0.6876737720111215,477
+JacksonDatabind-69,JacksonDatabind,direct-noname,314.0,221.0,163.0,0.6205533596837944,477
+JacksonDatabind-69,JacksonDatabind,FPCC,7.0,0.0,470.0,0.028925619834710745,477
+JacksonDatabind-69,JacksonDatabind,all_pass,477.0,683.0,0.0,0.5827733659132559,477
+JacksonDatabind-69,JacksonDatabind,tech1,477.0,656.0,0.0,0.5925465838509317,477
+JacksonDatabind-69,JacksonDatabind,tech2,412.0,268.0,65.0,0.7121866897147796,477
+JacksonDatabind-69,JacksonDatabind,cov_sim,413.0,279.0,64.0,0.7065868263473054,477
+JacksonDatabind-69,JacksonDatabind,TriCoCo,4.0,0.0,473.0,0.016632016632016633,477
+JacksonDatabind-69,JacksonDatabind,"TriCoCo, tuned",48.0,3.0,429.0,0.18181818181818182,477
+JacksonDatabind-70,JacksonDatabind,LFP-R,35.0,561.0,0.0,0.1109350237717908,35
+JacksonDatabind-70,JacksonDatabind,LFP-R-noname,35.0,566.0,0.0,0.11006289308176101,35
+JacksonDatabind-70,JacksonDatabind,"location posterior, F1 decision",0.0,0.0,35.0,0.0,35
+JacksonDatabind-70,JacksonDatabind,"reach posterior, threshold",35.0,538.0,0.0,0.11513157894736842,35
+JacksonDatabind-70,JacksonDatabind,"LFP-1, retrained",35.0,503.0,0.0,0.12216404886561955,35
+JacksonDatabind-70,JacksonDatabind,"LFP-1, 16 Dec",13.0,3.0,22.0,0.5098039215686274,35
+JacksonDatabind-70,JacksonDatabind,"LFP-1-noname, 16 Dec",35.0,1.0,0.0,0.9859154929577465,35
+JacksonDatabind-70,JacksonDatabind,direct,35.0,668.0,0.0,0.0948509485094851,35
+JacksonDatabind-70,JacksonDatabind,direct-noname,35.0,497.0,0.0,0.12345679012345678,35
+JacksonDatabind-70,JacksonDatabind,FPCC,5.0,2.0,30.0,0.23809523809523808,35
+JacksonDatabind-70,JacksonDatabind,all_pass,35.0,1026.0,0.0,0.06386861313868614,35
+JacksonDatabind-70,JacksonDatabind,tech1,35.0,994.0,0.0,0.06578947368421052,35
+JacksonDatabind-70,JacksonDatabind,tech2,35.0,583.0,0.0,0.10719754977029096,35
+JacksonDatabind-70,JacksonDatabind,cov_sim,35.0,600.0,0.0,0.1044776119402985,35
+JacksonDatabind-70,JacksonDatabind,TriCoCo,5.0,0.0,30.0,0.25,35
+JacksonDatabind-70,JacksonDatabind,"TriCoCo, tuned",13.0,5.0,22.0,0.49056603773584906,35
+JacksonDatabind-71,JacksonDatabind,LFP-R,177.0,93.0,0.0,0.7919463087248322,177
+JacksonDatabind-71,JacksonDatabind,LFP-R-noname,0.0,0.0,177.0,0.0,177
+JacksonDatabind-71,JacksonDatabind,"location posterior, F1 decision",0.0,0.0,177.0,0.0,177
+JacksonDatabind-71,JacksonDatabind,"reach posterior, threshold",177.0,102.0,0.0,0.7763157894736842,177
+JacksonDatabind-71,JacksonDatabind,"LFP-1, retrained",177.0,168.0,0.0,0.6781609195402298,177
+JacksonDatabind-71,JacksonDatabind,"LFP-1, 16 Dec",174.0,88.0,3.0,0.7927107061503417,177
+JacksonDatabind-71,JacksonDatabind,"LFP-1-noname, 16 Dec",173.0,2.0,4.0,0.9829545454545454,177
+JacksonDatabind-71,JacksonDatabind,direct,175.0,13.0,2.0,0.958904109589041,177
+JacksonDatabind-71,JacksonDatabind,direct-noname,165.0,321.0,12.0,0.497737556561086,177
+JacksonDatabind-71,JacksonDatabind,FPCC,19.0,0.0,158.0,0.19387755102040816,177
+JacksonDatabind-71,JacksonDatabind,all_pass,177.0,1383.0,0.0,0.20379965457685664,177
+JacksonDatabind-71,JacksonDatabind,tech1,177.0,1290.0,0.0,0.21532846715328466,177
+JacksonDatabind-71,JacksonDatabind,tech2,177.0,704.0,0.0,0.33459357277882795,177
+JacksonDatabind-71,JacksonDatabind,cov_sim,177.0,588.0,0.0,0.37579617834394907,177
+JacksonDatabind-71,JacksonDatabind,TriCoCo,13.0,0.0,164.0,0.1368421052631579,177
+JacksonDatabind-71,JacksonDatabind,"TriCoCo, tuned",25.0,0.0,152.0,0.24752475247524752,177
+JacksonDatabind-73,JacksonDatabind,LFP-R,883.0,15.0,174.0,0.9033248081841432,1057
+JacksonDatabind-73,JacksonDatabind,LFP-R-noname,12.0,0.0,1045.0,0.02245088868101029,1057
+JacksonDatabind-73,JacksonDatabind,"location posterior, F1 decision",17.0,0.0,1040.0,0.03165735567970205,1057
+JacksonDatabind-73,JacksonDatabind,"reach posterior, threshold",886.0,15.0,171.0,0.9050051072522982,1057
+JacksonDatabind-73,JacksonDatabind,"LFP-1, retrained",842.0,0.0,215.0,0.8867825171142707,1057
+JacksonDatabind-73,JacksonDatabind,"LFP-1, 16 Dec",125.0,0.0,932.0,0.21150592216582065,1057
+JacksonDatabind-73,JacksonDatabind,"LFP-1-noname, 16 Dec",19.0,0.0,1038.0,0.03531598513011153,1057
+JacksonDatabind-73,JacksonDatabind,direct,561.0,7.0,496.0,0.6904615384615385,1057
+JacksonDatabind-73,JacksonDatabind,direct-noname,417.0,0.0,640.0,0.5658073270013568,1057
+JacksonDatabind-73,JacksonDatabind,FPCC,14.0,0.0,1043.0,0.026143790849673203,1057
+JacksonDatabind-73,JacksonDatabind,all_pass,1057.0,555.0,0.0,0.7920569501686024,1057
+JacksonDatabind-73,JacksonDatabind,tech1,1057.0,495.0,0.0,0.810272134917593,1057
+JacksonDatabind-73,JacksonDatabind,tech2,908.0,24.0,149.0,0.9130216189039718,1057
+JacksonDatabind-73,JacksonDatabind,cov_sim,982.0,80.0,75.0,0.926852288815479,1057
+JacksonDatabind-73,JacksonDatabind,TriCoCo,14.0,0.0,1043.0,0.026143790849673203,1057
+JacksonDatabind-73,JacksonDatabind,"TriCoCo, tuned",16.0,0.0,1041.0,0.02982292637465051,1057
+JacksonDatabind-75,JacksonDatabind,LFP-R,36.0,0.0,2.0,0.972972972972973,38
+JacksonDatabind-75,JacksonDatabind,LFP-R-noname,36.0,0.0,2.0,0.972972972972973,38
+JacksonDatabind-75,JacksonDatabind,"location posterior, F1 decision",35.0,0.0,3.0,0.958904109589041,38
+JacksonDatabind-75,JacksonDatabind,"reach posterior, threshold",38.0,305.0,0.0,0.1994750656167979,38
+JacksonDatabind-75,JacksonDatabind,"LFP-1, retrained",38.0,503.0,0.0,0.13126079447322972,38
+JacksonDatabind-75,JacksonDatabind,"LFP-1, 16 Dec",36.0,0.0,2.0,0.972972972972973,38
+JacksonDatabind-75,JacksonDatabind,"LFP-1-noname, 16 Dec",37.0,0.0,1.0,0.9866666666666667,38
+JacksonDatabind-75,JacksonDatabind,direct,38.0,330.0,0.0,0.18719211822660098,38
+JacksonDatabind-75,JacksonDatabind,direct-noname,38.0,483.0,0.0,0.13595706618962433,38
+JacksonDatabind-75,JacksonDatabind,FPCC,18.0,0.0,20.0,0.6428571428571429,38
+JacksonDatabind-75,JacksonDatabind,all_pass,38.0,1599.0,0.0,0.04537313432835821,38
+JacksonDatabind-75,JacksonDatabind,tech1,38.0,1509.0,0.0,0.04794952681388013,38
+JacksonDatabind-75,JacksonDatabind,tech2,38.0,891.0,0.0,0.07859358841778696,38
+JacksonDatabind-75,JacksonDatabind,cov_sim,38.0,640.0,0.0,0.10614525139664804,38
+JacksonDatabind-75,JacksonDatabind,TriCoCo,37.0,0.0,1.0,0.9866666666666667,38
+JacksonDatabind-75,JacksonDatabind,"TriCoCo, tuned",38.0,0.0,0.0,1.0,38
+JacksonDatabind-76,JacksonDatabind,LFP-R,2.0,1.0,0.0,0.8,2
+JacksonDatabind-76,JacksonDatabind,LFP-R-noname,2.0,1.0,0.0,0.8,2
+JacksonDatabind-76,JacksonDatabind,"location posterior, F1 decision",0.0,0.0,2.0,0.0,2
+JacksonDatabind-76,JacksonDatabind,"reach posterior, threshold",2.0,0.0,0.0,1.0,2
+JacksonDatabind-76,JacksonDatabind,"LFP-1, retrained",2.0,1.0,0.0,0.8,2
+JacksonDatabind-76,JacksonDatabind,"LFP-1, 16 Dec",2.0,0.0,0.0,1.0,2
+JacksonDatabind-76,JacksonDatabind,"LFP-1-noname, 16 Dec",2.0,0.0,0.0,1.0,2
+JacksonDatabind-76,JacksonDatabind,direct,2.0,517.0,0.0,0.007677543186180422,2
+JacksonDatabind-76,JacksonDatabind,direct-noname,2.0,11.0,0.0,0.26666666666666666,2
+JacksonDatabind-76,JacksonDatabind,FPCC,2.0,0.0,0.0,1.0,2
+JacksonDatabind-76,JacksonDatabind,all_pass,2.0,1078.0,0.0,0.0036968576709796672,2
+JacksonDatabind-76,JacksonDatabind,tech1,2.0,1033.0,0.0,0.003857280617164899,2
+JacksonDatabind-76,JacksonDatabind,tech2,2.0,619.0,0.0,0.006420545746388443,2
+JacksonDatabind-76,JacksonDatabind,cov_sim,2.0,655.0,0.0,0.006069802731411229,2
+JacksonDatabind-76,JacksonDatabind,TriCoCo,2.0,0.0,0.0,1.0,2
+JacksonDatabind-76,JacksonDatabind,"TriCoCo, tuned",2.0,31.0,0.0,0.11428571428571428,2
+JacksonDatabind-79,JacksonDatabind,LFP-R,25.0,606.0,21.0,0.07385524372230429,46
+JacksonDatabind-79,JacksonDatabind,LFP-R-noname,25.0,473.0,21.0,0.09191176470588236,46
+JacksonDatabind-79,JacksonDatabind,"location posterior, F1 decision",23.0,0.0,23.0,0.6666666666666666,46
+JacksonDatabind-79,JacksonDatabind,"reach posterior, threshold",25.0,621.0,21.0,0.07225433526011561,46
+JacksonDatabind-79,JacksonDatabind,"LFP-1, retrained",24.0,462.0,22.0,0.09022556390977443,46
+JacksonDatabind-79,JacksonDatabind,"LFP-1, 16 Dec",24.0,0.0,22.0,0.6857142857142857,46
+JacksonDatabind-79,JacksonDatabind,"LFP-1-noname, 16 Dec",24.0,0.0,22.0,0.6857142857142857,46
+JacksonDatabind-79,JacksonDatabind,direct,44.0,634.0,2.0,0.12154696132596685,46
+JacksonDatabind-79,JacksonDatabind,direct-noname,25.0,67.0,21.0,0.36231884057971014,46
+JacksonDatabind-79,JacksonDatabind,FPCC,17.0,0.0,29.0,0.5396825396825397,46
+JacksonDatabind-79,JacksonDatabind,all_pass,46.0,1518.0,0.0,0.05714285714285714,46
+JacksonDatabind-79,JacksonDatabind,tech1,46.0,1414.0,0.0,0.06108897742363878,46
+JacksonDatabind-79,JacksonDatabind,tech2,45.0,831.0,1.0,0.09761388286334056,46
+JacksonDatabind-79,JacksonDatabind,cov_sim,25.0,623.0,21.0,0.07204610951008646,46
+JacksonDatabind-79,JacksonDatabind,TriCoCo,24.0,0.0,22.0,0.6857142857142857,46
+JacksonDatabind-79,JacksonDatabind,"TriCoCo, tuned",24.0,0.0,22.0,0.6857142857142857,46
+JacksonDatabind-8,JacksonDatabind,LFP-R,3.0,741.0,0.0,0.008032128514056224,3
+JacksonDatabind-8,JacksonDatabind,LFP-R-noname,3.0,751.0,0.0,0.007926023778071334,3
+JacksonDatabind-8,JacksonDatabind,"location posterior, F1 decision",1.0,5.0,2.0,0.2222222222222222,3
+JacksonDatabind-8,JacksonDatabind,"reach posterior, threshold",3.0,697.0,0.0,0.008534850640113799,3
+JacksonDatabind-8,JacksonDatabind,"LFP-1, retrained",3.0,539.0,0.0,0.011009174311926606,3
+JacksonDatabind-8,JacksonDatabind,"LFP-1, 16 Dec",1.0,34.0,2.0,0.05263157894736842,3
+JacksonDatabind-8,JacksonDatabind,"LFP-1-noname, 16 Dec",3.0,123.0,0.0,0.046511627906976744,3
+JacksonDatabind-8,JacksonDatabind,direct,3.0,725.0,0.0,0.008207934336525308,3
+JacksonDatabind-8,JacksonDatabind,direct-noname,3.0,430.0,0.0,0.013761467889908258,3
+JacksonDatabind-8,JacksonDatabind,FPCC,1.0,11.0,2.0,0.13333333333333333,3
+JacksonDatabind-8,JacksonDatabind,all_pass,3.0,978.0,0.0,0.006097560975609756,3
+JacksonDatabind-8,JacksonDatabind,tech1,3.0,924.0,0.0,0.0064516129032258064,3
+JacksonDatabind-8,JacksonDatabind,tech2,3.0,554.0,0.0,0.010714285714285714,3
+JacksonDatabind-8,JacksonDatabind,cov_sim,3.0,773.0,0.0,0.007702182284980745,3
+JacksonDatabind-8,JacksonDatabind,TriCoCo,1.0,0.0,2.0,0.5,3
+JacksonDatabind-8,JacksonDatabind,"TriCoCo, tuned",3.0,7.0,0.0,0.46153846153846156,3
+JacksonDatabind-81,JacksonDatabind,LFP-R,795.0,459.0,351.0,0.6625,1146
+JacksonDatabind-81,JacksonDatabind,LFP-R-noname,323.0,433.0,823.0,0.33964248159831756,1146
+JacksonDatabind-81,JacksonDatabind,"location posterior, F1 decision",781.0,434.0,365.0,0.6615840745446845,1146
+JacksonDatabind-81,JacksonDatabind,"reach posterior, threshold",803.0,468.0,343.0,0.6644600744724866,1146
+JacksonDatabind-81,JacksonDatabind,"LFP-1, retrained",295.0,357.0,851.0,0.3281423804226919,1146
+JacksonDatabind-81,JacksonDatabind,"LFP-1, 16 Dec",16.0,30.0,1130.0,0.026845637583892617,1146
+JacksonDatabind-81,JacksonDatabind,"LFP-1-noname, 16 Dec",3.0,23.0,1143.0,0.005119453924914676,1146
+JacksonDatabind-81,JacksonDatabind,direct,294.0,362.0,852.0,0.3263041065482797,1146
+JacksonDatabind-81,JacksonDatabind,direct-noname,291.0,370.0,855.0,0.32208079690094077,1146
+JacksonDatabind-81,JacksonDatabind,FPCC,9.0,30.0,1137.0,0.015189873417721518,1146
+JacksonDatabind-81,JacksonDatabind,all_pass,1146.0,728.0,0.0,0.7589403973509934,1146
+JacksonDatabind-81,JacksonDatabind,tech1,1146.0,629.0,0.0,0.7846627867168778,1146
+JacksonDatabind-81,JacksonDatabind,tech2,633.0,432.0,513.0,0.5725915875169606,1146
+JacksonDatabind-81,JacksonDatabind,cov_sim,841.0,436.0,305.0,0.6941807676434173,1146
+JacksonDatabind-81,JacksonDatabind,TriCoCo,0.0,1.0,1146.0,0.0,1146
+JacksonDatabind-81,JacksonDatabind,"TriCoCo, tuned",0.0,4.0,1146.0,0.0,1146
+JacksonDatabind-82,JacksonDatabind,LFP-R,13.0,849.0,2.0,0.029646522234891677,15
+JacksonDatabind-82,JacksonDatabind,LFP-R-noname,15.0,880.0,0.0,0.03296703296703297,15
+JacksonDatabind-82,JacksonDatabind,"location posterior, F1 decision",13.0,468.0,2.0,0.05241935483870968,15
+JacksonDatabind-82,JacksonDatabind,"reach posterior, threshold",13.0,855.0,2.0,0.02944507361268403,15
+JacksonDatabind-82,JacksonDatabind,"LFP-1, retrained",15.0,838.0,0.0,0.03456221198156682,15
+JacksonDatabind-82,JacksonDatabind,"LFP-1, 16 Dec",8.0,239.0,7.0,0.061068702290076333,15
+JacksonDatabind-82,JacksonDatabind,"LFP-1-noname, 16 Dec",15.0,262.0,0.0,0.10273972602739725,15
+JacksonDatabind-82,JacksonDatabind,direct,13.0,976.0,2.0,0.025896414342629483,15
+JacksonDatabind-82,JacksonDatabind,direct-noname,15.0,539.0,0.0,0.05272407732864675,15
+JacksonDatabind-82,JacksonDatabind,FPCC,6.0,18.0,9.0,0.3076923076923077,15
+JacksonDatabind-82,JacksonDatabind,all_pass,15.0,1644.0,0.0,0.017921146953405017,15
+JacksonDatabind-82,JacksonDatabind,tech1,15.0,1578.0,0.0,0.018656716417910446,15
+JacksonDatabind-82,JacksonDatabind,tech2,15.0,941.0,0.0,0.030895983522142123,15
+JacksonDatabind-82,JacksonDatabind,cov_sim,15.0,1027.0,0.0,0.02838221381267739,15
+JacksonDatabind-82,JacksonDatabind,TriCoCo,2.0,0.0,13.0,0.23529411764705882,15
+JacksonDatabind-82,JacksonDatabind,"TriCoCo, tuned",14.0,50.0,1.0,0.35443037974683544,15
+JacksonDatabind-83,JacksonDatabind,LFP-R,0.0,0.0,32.0,0.0,32
+JacksonDatabind-83,JacksonDatabind,LFP-R-noname,30.0,879.0,2.0,0.06376195536663125,32
+JacksonDatabind-83,JacksonDatabind,"location posterior, F1 decision",0.0,0.0,32.0,0.0,32
+JacksonDatabind-83,JacksonDatabind,"reach posterior, threshold",1.0,4.0,31.0,0.05405405405405406,32
+JacksonDatabind-83,JacksonDatabind,"LFP-1, retrained",1.0,41.0,31.0,0.02702702702702703,32
+JacksonDatabind-83,JacksonDatabind,"LFP-1, 16 Dec",0.0,2.0,32.0,0.0,32
+JacksonDatabind-83,JacksonDatabind,"LFP-1-noname, 16 Dec",2.0,2.0,30.0,0.1111111111111111,32
+JacksonDatabind-83,JacksonDatabind,direct,2.0,3.0,30.0,0.10810810810810811,32
+JacksonDatabind-83,JacksonDatabind,direct-noname,21.0,6.0,11.0,0.711864406779661,32
+JacksonDatabind-83,JacksonDatabind,FPCC,0.0,2.0,32.0,0.0,32
+JacksonDatabind-83,JacksonDatabind,all_pass,32.0,1238.0,0.0,0.04915514592933948,32
+JacksonDatabind-83,JacksonDatabind,tech1,32.0,1197.0,0.0,0.05075337034099921,32
+JacksonDatabind-83,JacksonDatabind,tech2,11.0,727.0,21.0,0.02857142857142857,32
+JacksonDatabind-83,JacksonDatabind,cov_sim,12.0,881.0,20.0,0.025945945945945945,32
+JacksonDatabind-83,JacksonDatabind,TriCoCo,0.0,0.0,32.0,0.0,32
+JacksonDatabind-83,JacksonDatabind,"TriCoCo, tuned",6.0,32.0,26.0,0.17142857142857143,32
+JacksonDatabind-85,JacksonDatabind,LFP-R,8.0,667.0,0.0,0.02342606149341142,8
+JacksonDatabind-85,JacksonDatabind,LFP-R-noname,8.0,618.0,0.0,0.025236593059936908,8
+JacksonDatabind-85,JacksonDatabind,"location posterior, F1 decision",4.0,0.0,4.0,0.6666666666666666,8
+JacksonDatabind-85,JacksonDatabind,"reach posterior, threshold",8.0,561.0,0.0,0.02772963604852686,8
+JacksonDatabind-85,JacksonDatabind,"LFP-1, retrained",8.0,372.0,0.0,0.041237113402061855,8
+JacksonDatabind-85,JacksonDatabind,"LFP-1, 16 Dec",8.0,0.0,0.0,1.0,8
+JacksonDatabind-85,JacksonDatabind,"LFP-1-noname, 16 Dec",8.0,143.0,0.0,0.10062893081761007,8
+JacksonDatabind-85,JacksonDatabind,direct,8.0,248.0,0.0,0.06060606060606061,8
+JacksonDatabind-85,JacksonDatabind,direct-noname,8.0,183.0,0.0,0.08040201005025126,8
+JacksonDatabind-85,JacksonDatabind,FPCC,3.0,0.0,5.0,0.5454545454545454,8
+JacksonDatabind-85,JacksonDatabind,all_pass,8.0,1653.0,0.0,0.009586578789694428,8
+JacksonDatabind-85,JacksonDatabind,tech1,8.0,1589.0,0.0,0.009968847352024923,8
+JacksonDatabind-85,JacksonDatabind,tech2,8.0,951.0,0.0,0.016546018614270942,8
+JacksonDatabind-85,JacksonDatabind,cov_sim,8.0,712.0,0.0,0.02197802197802198,8
+JacksonDatabind-85,JacksonDatabind,TriCoCo,2.0,4.0,6.0,0.2857142857142857,8
+JacksonDatabind-85,JacksonDatabind,"TriCoCo, tuned",3.0,6.0,5.0,0.35294117647058826,8
+JacksonDatabind-87,JacksonDatabind,LFP-R,2.0,10.0,0.0,0.2857142857142857,2
+JacksonDatabind-87,JacksonDatabind,LFP-R-noname,2.0,17.0,0.0,0.19047619047619047,2
+JacksonDatabind-87,JacksonDatabind,"location posterior, F1 decision",2.0,10.0,0.0,0.2857142857142857,2
+JacksonDatabind-87,JacksonDatabind,"reach posterior, threshold",2.0,12.0,0.0,0.25,2
+JacksonDatabind-87,JacksonDatabind,"LFP-1, retrained",2.0,16.0,0.0,0.2,2
+JacksonDatabind-87,JacksonDatabind,"LFP-1, 16 Dec",2.0,9.0,0.0,0.3076923076923077,2
+JacksonDatabind-87,JacksonDatabind,"LFP-1-noname, 16 Dec",2.0,17.0,0.0,0.19047619047619047,2
+JacksonDatabind-87,JacksonDatabind,direct,2.0,21.0,0.0,0.16,2
+JacksonDatabind-87,JacksonDatabind,direct-noname,2.0,12.0,0.0,0.25,2
+JacksonDatabind-87,JacksonDatabind,FPCC,2.0,0.0,0.0,1.0,2
+JacksonDatabind-87,JacksonDatabind,all_pass,2.0,1670.0,0.0,0.0023894862604540022,2
+JacksonDatabind-87,JacksonDatabind,tech1,2.0,1557.0,0.0,0.0025624599615631004,2
+JacksonDatabind-87,JacksonDatabind,tech2,2.0,934.0,0.0,0.0042643923240938165,2
+JacksonDatabind-87,JacksonDatabind,cov_sim,2.0,1036.0,0.0,0.0038461538461538464,2
+JacksonDatabind-87,JacksonDatabind,TriCoCo,1.0,4.0,1.0,0.2857142857142857,2
+JacksonDatabind-87,JacksonDatabind,"TriCoCo, tuned",2.0,105.0,0.0,0.03669724770642202,2
+JacksonDatabind-9,JacksonDatabind,LFP-R,39.0,39.0,2.0,0.6554621848739496,41
+JacksonDatabind-9,JacksonDatabind,LFP-R-noname,39.0,50.0,2.0,0.6,41
+JacksonDatabind-9,JacksonDatabind,"location posterior, F1 decision",34.0,13.0,7.0,0.7727272727272727,41
+JacksonDatabind-9,JacksonDatabind,"reach posterior, threshold",41.0,113.0,0.0,0.4205128205128205,41
+JacksonDatabind-9,JacksonDatabind,"LFP-1, retrained",41.0,99.0,0.0,0.4530386740331492,41
+JacksonDatabind-9,JacksonDatabind,"LFP-1, 16 Dec",35.0,23.0,6.0,0.7070707070707071,41
+JacksonDatabind-9,JacksonDatabind,"LFP-1-noname, 16 Dec",41.0,53.0,0.0,0.6074074074074074,41
+JacksonDatabind-9,JacksonDatabind,direct,41.0,173.0,0.0,0.3215686274509804,41
+JacksonDatabind-9,JacksonDatabind,direct-noname,40.0,30.0,1.0,0.7207207207207207,41
+JacksonDatabind-9,JacksonDatabind,FPCC,35.0,20.0,6.0,0.7291666666666666,41
+JacksonDatabind-9,JacksonDatabind,all_pass,41.0,274.0,0.0,0.2303370786516854,41
+JacksonDatabind-9,JacksonDatabind,tech1,41.0,234.0,0.0,0.25949367088607594,41
+JacksonDatabind-9,JacksonDatabind,tech2,41.0,124.0,0.0,0.39805825242718446,41
+JacksonDatabind-9,JacksonDatabind,cov_sim,41.0,218.0,0.0,0.2733333333333333,41
+JacksonDatabind-9,JacksonDatabind,TriCoCo,32.0,5.0,9.0,0.8205128205128205,41
+JacksonDatabind-9,JacksonDatabind,"TriCoCo, tuned",33.0,5.0,8.0,0.8354430379746836,41
+JacksonDatabind-90,JacksonDatabind,LFP-R,66.0,815.0,0.0,0.13938753959873285,66
+JacksonDatabind-90,JacksonDatabind,LFP-R-noname,3.0,1.0,63.0,0.08571428571428572,66
+JacksonDatabind-90,JacksonDatabind,"location posterior, F1 decision",1.0,8.0,65.0,0.02666666666666667,66
+JacksonDatabind-90,JacksonDatabind,"reach posterior, threshold",66.0,712.0,0.0,0.15639810426540285,66
+JacksonDatabind-90,JacksonDatabind,"LFP-1, retrained",66.0,531.0,0.0,0.19909502262443438,66
+JacksonDatabind-90,JacksonDatabind,"LFP-1, 16 Dec",20.0,13.0,46.0,0.40404040404040403,66
+JacksonDatabind-90,JacksonDatabind,"LFP-1-noname, 16 Dec",3.0,0.0,63.0,0.08695652173913043,66
+JacksonDatabind-90,JacksonDatabind,direct,65.0,745.0,1.0,0.14840182648401826,66
+JacksonDatabind-90,JacksonDatabind,direct-noname,25.0,197.0,41.0,0.1736111111111111,66
+JacksonDatabind-90,JacksonDatabind,FPCC,4.0,9.0,62.0,0.10126582278481013,66
+JacksonDatabind-90,JacksonDatabind,all_pass,66.0,1620.0,0.0,0.07534246575342465,66
+JacksonDatabind-90,JacksonDatabind,tech1,66.0,1573.0,0.0,0.07741935483870968,66
+JacksonDatabind-90,JacksonDatabind,tech2,66.0,918.0,0.0,0.12571428571428572,66
+JacksonDatabind-90,JacksonDatabind,cov_sim,66.0,1155.0,0.0,0.10256410256410256,66
+JacksonDatabind-90,JacksonDatabind,TriCoCo,1.0,0.0,65.0,0.029850746268656716,66
+JacksonDatabind-90,JacksonDatabind,"TriCoCo, tuned",10.0,7.0,56.0,0.24096385542168675,66
+JacksonDatabind-91,JacksonDatabind,LFP-R,229.0,0.0,227.0,0.6686131386861314,456
+JacksonDatabind-91,JacksonDatabind,LFP-R-noname,335.0,19.0,121.0,0.8271604938271605,456
+JacksonDatabind-91,JacksonDatabind,"location posterior, F1 decision",172.0,5.0,284.0,0.5434439178515008,456
+JacksonDatabind-91,JacksonDatabind,"reach posterior, threshold",347.0,234.0,109.0,0.6692381870781099,456
+JacksonDatabind-91,JacksonDatabind,"LFP-1, retrained",334.0,14.0,122.0,0.8308457711442786,456
+JacksonDatabind-91,JacksonDatabind,"LFP-1, 16 Dec",157.0,0.0,299.0,0.5122349102773246,456
+JacksonDatabind-91,JacksonDatabind,"LFP-1-noname, 16 Dec",187.0,0.0,269.0,0.5816485225505443,456
+JacksonDatabind-91,JacksonDatabind,direct,327.0,282.0,129.0,0.6140845070422535,456
+JacksonDatabind-91,JacksonDatabind,direct-noname,229.0,271.0,227.0,0.4790794979079498,456
+JacksonDatabind-91,JacksonDatabind,FPCC,17.0,0.0,439.0,0.07188160676532769,456
+JacksonDatabind-91,JacksonDatabind,all_pass,456.0,1231.0,0.0,0.4255716285580961,456
+JacksonDatabind-91,JacksonDatabind,tech1,456.0,1185.0,0.0,0.43490701001430615,456
+JacksonDatabind-91,JacksonDatabind,tech2,421.0,564.0,35.0,0.5843164469118668,456
+JacksonDatabind-91,JacksonDatabind,cov_sim,372.0,393.0,84.0,0.6093366093366094,456
+JacksonDatabind-91,JacksonDatabind,TriCoCo,51.0,0.0,405.0,0.20118343195266272,456
+JacksonDatabind-91,JacksonDatabind,"TriCoCo, tuned",163.0,0.0,293.0,0.5266558966074314,456
+JacksonDatabind-93,JacksonDatabind,LFP-R,622.0,104.0,1.0,0.9221645663454411,623
+JacksonDatabind-93,JacksonDatabind,LFP-R-noname,623.0,84.0,0.0,0.9368421052631579,623
+JacksonDatabind-93,JacksonDatabind,"location posterior, F1 decision",0.0,0.0,623.0,0.0,623
+JacksonDatabind-93,JacksonDatabind,"reach posterior, threshold",622.0,94.0,1.0,0.9290515309932785,623
+JacksonDatabind-93,JacksonDatabind,"LFP-1, retrained",403.0,78.0,220.0,0.730072463768116,623
+JacksonDatabind-93,JacksonDatabind,"LFP-1, 16 Dec",77.0,8.0,546.0,0.2175141242937853,623
+JacksonDatabind-93,JacksonDatabind,"LFP-1-noname, 16 Dec",50.0,0.0,573.0,0.1485884101040119,623
+JacksonDatabind-93,JacksonDatabind,direct,623.0,185.0,0.0,0.8707197763801537,623
+JacksonDatabind-93,JacksonDatabind,direct-noname,546.0,10.0,77.0,0.926208651399491,623
+JacksonDatabind-93,JacksonDatabind,FPCC,16.0,0.0,607.0,0.050078247261345854,623
+JacksonDatabind-93,JacksonDatabind,all_pass,623.0,468.0,0.0,0.7269544924154026,623
+JacksonDatabind-93,JacksonDatabind,tech1,623.0,442.0,0.0,0.7381516587677726,623
+JacksonDatabind-93,JacksonDatabind,tech2,590.0,49.0,33.0,0.9350237717908082,623
+JacksonDatabind-93,JacksonDatabind,cov_sim,612.0,57.0,11.0,0.9473684210526315,623
+JacksonDatabind-93,JacksonDatabind,TriCoCo,7.0,0.0,616.0,0.022222222222222223,623
+JacksonDatabind-93,JacksonDatabind,"TriCoCo, tuned",11.0,12.0,612.0,0.034055727554179564,623
+JacksonDatabind-95,JacksonDatabind,LFP-R,184.0,441.0,56.0,0.4254335260115607,240
+JacksonDatabind-95,JacksonDatabind,LFP-R-noname,184.0,440.0,56.0,0.42592592592592593,240
+JacksonDatabind-95,JacksonDatabind,"location posterior, F1 decision",183.0,397.0,57.0,0.44634146341463415,240
+JacksonDatabind-95,JacksonDatabind,"reach posterior, threshold",188.0,470.0,52.0,0.41870824053452116,240
+JacksonDatabind-95,JacksonDatabind,"LFP-1, retrained",97.0,136.0,143.0,0.41014799154334036,240
+JacksonDatabind-95,JacksonDatabind,"LFP-1, 16 Dec",3.0,0.0,237.0,0.024691358024691357,240
+JacksonDatabind-95,JacksonDatabind,"LFP-1-noname, 16 Dec",4.0,0.0,236.0,0.03278688524590164,240
+JacksonDatabind-95,JacksonDatabind,direct,178.0,372.0,62.0,0.4506329113924051,240
+JacksonDatabind-95,JacksonDatabind,direct-noname,177.0,398.0,63.0,0.4343558282208589,240
+JacksonDatabind-95,JacksonDatabind,FPCC,4.0,0.0,236.0,0.03278688524590164,240
+JacksonDatabind-95,JacksonDatabind,all_pass,240.0,1508.0,0.0,0.2414486921529175,240
+JacksonDatabind-95,JacksonDatabind,tech1,240.0,1286.0,0.0,0.2718006795016987,240
+JacksonDatabind-95,JacksonDatabind,tech2,221.0,695.0,19.0,0.38235294117647056,240
+JacksonDatabind-95,JacksonDatabind,cov_sim,185.0,439.0,55.0,0.42824074074074076,240
+JacksonDatabind-95,JacksonDatabind,TriCoCo,4.0,0.0,236.0,0.03278688524590164,240
+JacksonDatabind-95,JacksonDatabind,"TriCoCo, tuned",6.0,2.0,234.0,0.04838709677419355,240
+JacksonDatabind-96,JacksonDatabind,LFP-R,5.0,887.0,0.0,0.011148272017837236,5
+JacksonDatabind-96,JacksonDatabind,LFP-R-noname,5.0,819.0,0.0,0.012062726176115802,5
+JacksonDatabind-96,JacksonDatabind,"location posterior, F1 decision",0.0,0.0,5.0,0.0,5
+JacksonDatabind-96,JacksonDatabind,"reach posterior, threshold",5.0,806.0,0.0,0.012254901960784314,5
+JacksonDatabind-96,JacksonDatabind,"LFP-1, retrained",5.0,677.0,0.0,0.01455604075691412,5
+JacksonDatabind-96,JacksonDatabind,"LFP-1, 16 Dec",1.0,7.0,4.0,0.15384615384615385,5
+JacksonDatabind-96,JacksonDatabind,"LFP-1-noname, 16 Dec",4.0,107.0,1.0,0.06896551724137931,5
+JacksonDatabind-96,JacksonDatabind,direct,5.0,823.0,0.0,0.012004801920768308,5
+JacksonDatabind-96,JacksonDatabind,direct-noname,5.0,782.0,0.0,0.012626262626262626,5
+JacksonDatabind-96,JacksonDatabind,FPCC,1.0,6.0,4.0,0.16666666666666666,5
+JacksonDatabind-96,JacksonDatabind,all_pass,5.0,2010.0,0.0,0.0049504950495049506,5
+JacksonDatabind-96,JacksonDatabind,tech1,5.0,1917.0,0.0,0.005189413596263622,5
+JacksonDatabind-96,JacksonDatabind,tech2,5.0,1149.0,0.0,0.008628127696289905,5
+JacksonDatabind-96,JacksonDatabind,cov_sim,5.0,898.0,0.0,0.011013215859030838,5
+JacksonDatabind-96,JacksonDatabind,TriCoCo,0.0,2.0,5.0,0.0,5
+JacksonDatabind-96,JacksonDatabind,"TriCoCo, tuned",5.0,107.0,0.0,0.08547008547008547,5
+JacksonDatabind-97,JacksonDatabind,LFP-R,3.0,6.0,0.0,0.5,3
+JacksonDatabind-97,JacksonDatabind,LFP-R-noname,3.0,820.0,0.0,0.007263922518159807,3
+JacksonDatabind-97,JacksonDatabind,"location posterior, F1 decision",3.0,6.0,0.0,0.5,3
+JacksonDatabind-97,JacksonDatabind,"reach posterior, threshold",3.0,2.0,0.0,0.75,3
+JacksonDatabind-97,JacksonDatabind,"LFP-1, retrained",3.0,5.0,0.0,0.5454545454545454,3
+JacksonDatabind-97,JacksonDatabind,"LFP-1, 16 Dec",3.0,3.0,0.0,0.6666666666666666,3
+JacksonDatabind-97,JacksonDatabind,"LFP-1-noname, 16 Dec",3.0,3.0,0.0,0.6666666666666666,3
+JacksonDatabind-97,JacksonDatabind,direct,3.0,2.0,0.0,0.75,3
+JacksonDatabind-97,JacksonDatabind,direct-noname,1.0,4.0,2.0,0.25,3
+JacksonDatabind-97,JacksonDatabind,FPCC,0.0,1.0,3.0,0.0,3
+JacksonDatabind-97,JacksonDatabind,all_pass,3.0,2013.0,0.0,0.0029717682020802376,3
+JacksonDatabind-97,JacksonDatabind,tech1,3.0,1959.0,0.0,0.0030534351145038168,3
+JacksonDatabind-97,JacksonDatabind,tech2,3.0,1175.0,0.0,0.005080440304826418,3
+JacksonDatabind-97,JacksonDatabind,cov_sim,3.0,895.0,0.0,0.006659267480577136,3
+JacksonDatabind-97,JacksonDatabind,TriCoCo,0.0,1.0,3.0,0.0,3
+JacksonDatabind-97,JacksonDatabind,"TriCoCo, tuned",3.0,19.0,0.0,0.24,3
+JacksonDatabind-98,JacksonDatabind,LFP-R,1.0,35.0,0.0,0.05405405405405406,1
+JacksonDatabind-98,JacksonDatabind,LFP-R-noname,1.0,36.0,0.0,0.05263157894736842,1
+JacksonDatabind-98,JacksonDatabind,"location posterior, F1 decision",1.0,34.0,0.0,0.05555555555555555,1
+JacksonDatabind-98,JacksonDatabind,"reach posterior, threshold",1.0,33.0,0.0,0.05714285714285714,1
+JacksonDatabind-98,JacksonDatabind,"LFP-1, retrained",1.0,16.0,0.0,0.1111111111111111,1
+JacksonDatabind-98,JacksonDatabind,"LFP-1, 16 Dec",0.0,1.0,1.0,0.0,1
+JacksonDatabind-98,JacksonDatabind,"LFP-1-noname, 16 Dec",0.0,3.0,1.0,0.0,1
+JacksonDatabind-98,JacksonDatabind,direct,1.0,14.0,0.0,0.125,1
+JacksonDatabind-98,JacksonDatabind,direct-noname,1.0,21.0,0.0,0.08695652173913043,1
+JacksonDatabind-98,JacksonDatabind,FPCC,0.0,1.0,1.0,0.0,1
+JacksonDatabind-98,JacksonDatabind,all_pass,1.0,50.0,0.0,0.038461538461538464,1
+JacksonDatabind-98,JacksonDatabind,tech1,1.0,50.0,0.0,0.038461538461538464,1
+JacksonDatabind-98,JacksonDatabind,tech2,1.0,30.0,0.0,0.0625,1
+JacksonDatabind-98,JacksonDatabind,cov_sim,1.0,33.0,0.0,0.05714285714285714,1
+JacksonDatabind-98,JacksonDatabind,TriCoCo,0.0,0.0,1.0,0.0,1
+JacksonDatabind-98,JacksonDatabind,"TriCoCo, tuned",1.0,10.0,0.0,0.16666666666666666,1
+JacksonXml-1,JacksonXml,LFP-R,0.0,69.0,0.0,0.0,0
+JacksonXml-1,JacksonXml,LFP-R-noname,0.0,63.0,0.0,0.0,0
+JacksonXml-1,JacksonXml,"location posterior, F1 decision",0.0,63.0,0.0,0.0,0
+JacksonXml-1,JacksonXml,"reach posterior, threshold",0.0,72.0,0.0,0.0,0
+JacksonXml-1,JacksonXml,"LFP-1, retrained",0.0,69.0,0.0,0.0,0
+JacksonXml-1,JacksonXml,"LFP-1, 16 Dec",0.0,46.0,0.0,0.0,0
+JacksonXml-1,JacksonXml,"LFP-1-noname, 16 Dec",0.0,62.0,0.0,0.0,0
+JacksonXml-1,JacksonXml,direct,0.0,72.0,0.0,0.0,0
+JacksonXml-1,JacksonXml,direct-noname,0.0,71.0,0.0,0.0,0
+JacksonXml-1,JacksonXml,FPCC,0.0,16.0,0.0,0.0,0
+JacksonXml-1,JacksonXml,all_pass,0.0,131.0,0.0,0.0,0
+JacksonXml-1,JacksonXml,tech1,0.0,117.0,0.0,0.0,0
+JacksonXml-1,JacksonXml,tech2,0.0,71.0,0.0,0.0,0
+JacksonXml-1,JacksonXml,cov_sim,0.0,70.0,0.0,0.0,0
+JacksonXml-1,JacksonXml,TriCoCo,0.0,4.0,0.0,0.0,0
+JacksonXml-1,JacksonXml,"TriCoCo, tuned",0.0,4.0,0.0,0.0,0
+JacksonXml-2,JacksonXml,LFP-R,70.0,0.0,11.0,0.9271523178807947,81
+JacksonXml-2,JacksonXml,LFP-R-noname,67.0,0.0,14.0,0.9054054054054054,81
+JacksonXml-2,JacksonXml,"location posterior, F1 decision",3.0,0.0,78.0,0.07142857142857142,81
+JacksonXml-2,JacksonXml,"reach posterior, threshold",75.0,0.0,6.0,0.9615384615384616,81
+JacksonXml-2,JacksonXml,"LFP-1, retrained",65.0,0.0,16.0,0.8904109589041096,81
+JacksonXml-2,JacksonXml,"LFP-1, 16 Dec",9.0,0.0,72.0,0.2,81
+JacksonXml-2,JacksonXml,"LFP-1-noname, 16 Dec",43.0,0.0,38.0,0.6935483870967742,81
+JacksonXml-2,JacksonXml,direct,70.0,0.0,11.0,0.9271523178807947,81
+JacksonXml-2,JacksonXml,direct-noname,67.0,0.0,14.0,0.9054054054054054,81
+JacksonXml-2,JacksonXml,FPCC,9.0,0.0,72.0,0.2,81
+JacksonXml-2,JacksonXml,all_pass,81.0,26.0,0.0,0.8617021276595744,81
+JacksonXml-2,JacksonXml,tech1,81.0,23.0,0.0,0.8756756756756757,81
+JacksonXml-2,JacksonXml,tech2,63.0,0.0,18.0,0.875,81
+JacksonXml-2,JacksonXml,cov_sim,75.0,0.0,6.0,0.9615384615384616,81
+JacksonXml-2,JacksonXml,TriCoCo,9.0,0.0,72.0,0.2,81
+JacksonXml-2,JacksonXml,"TriCoCo, tuned",9.0,0.0,72.0,0.2,81
+JacksonXml-3,JacksonXml,LFP-R,0.0,0.0,0.0,1.0,0
+JacksonXml-3,JacksonXml,LFP-R-noname,0.0,76.0,0.0,0.0,0
+JacksonXml-3,JacksonXml,"location posterior, F1 decision",0.0,0.0,0.0,1.0,0
+JacksonXml-3,JacksonXml,"reach posterior, threshold",0.0,4.0,0.0,0.0,0
+JacksonXml-3,JacksonXml,"LFP-1, retrained",0.0,27.0,0.0,0.0,0
+JacksonXml-3,JacksonXml,"LFP-1, 16 Dec",0.0,4.0,0.0,0.0,0
+JacksonXml-3,JacksonXml,"LFP-1-noname, 16 Dec",0.0,67.0,0.0,0.0,0
+JacksonXml-3,JacksonXml,direct,0.0,70.0,0.0,0.0,0
+JacksonXml-3,JacksonXml,direct-noname,0.0,65.0,0.0,0.0,0
+JacksonXml-3,JacksonXml,FPCC,0.0,24.0,0.0,0.0,0
+JacksonXml-3,JacksonXml,all_pass,0.0,135.0,0.0,0.0,0
+JacksonXml-3,JacksonXml,tech1,0.0,130.0,0.0,0.0,0
+JacksonXml-3,JacksonXml,tech2,0.0,78.0,0.0,0.0,0
+JacksonXml-3,JacksonXml,cov_sim,0.0,81.0,0.0,0.0,0
+JacksonXml-3,JacksonXml,TriCoCo,0.0,1.0,0.0,0.0,0
+JacksonXml-3,JacksonXml,"TriCoCo, tuned",0.0,20.0,0.0,0.0,0
+JacksonXml-4,JacksonXml,LFP-R,0.0,72.0,0.0,0.0,0
+JacksonXml-4,JacksonXml,LFP-R-noname,0.0,72.0,0.0,0.0,0
+JacksonXml-4,JacksonXml,"location posterior, F1 decision",0.0,0.0,0.0,1.0,0
+JacksonXml-4,JacksonXml,"reach posterior, threshold",0.0,72.0,0.0,0.0,0
+JacksonXml-4,JacksonXml,"LFP-1, retrained",0.0,70.0,0.0,0.0,0
+JacksonXml-4,JacksonXml,"LFP-1, 16 Dec",0.0,67.0,0.0,0.0,0
+JacksonXml-4,JacksonXml,"LFP-1-noname, 16 Dec",0.0,68.0,0.0,0.0,0
+JacksonXml-4,JacksonXml,direct,0.0,72.0,0.0,0.0,0
+JacksonXml-4,JacksonXml,direct-noname,0.0,69.0,0.0,0.0,0
+JacksonXml-4,JacksonXml,FPCC,0.0,42.0,0.0,0.0,0
+JacksonXml-4,JacksonXml,all_pass,0.0,137.0,0.0,0.0,0
+JacksonXml-4,JacksonXml,tech1,0.0,130.0,0.0,0.0,0
+JacksonXml-4,JacksonXml,tech2,0.0,78.0,0.0,0.0,0
+JacksonXml-4,JacksonXml,cov_sim,0.0,68.0,0.0,0.0,0
+JacksonXml-4,JacksonXml,TriCoCo,0.0,1.0,0.0,0.0,0
+JacksonXml-4,JacksonXml,"TriCoCo, tuned",0.0,3.0,0.0,0.0,0
+JacksonXml-5,JacksonXml,LFP-R,1.0,0.0,1.0,0.6666666666666666,2
+JacksonXml-5,JacksonXml,LFP-R-noname,0.0,73.0,2.0,0.0,2
+JacksonXml-5,JacksonXml,"location posterior, F1 decision",1.0,0.0,1.0,0.6666666666666666,2
+JacksonXml-5,JacksonXml,"reach posterior, threshold",1.0,48.0,1.0,0.0392156862745098,2
+JacksonXml-5,JacksonXml,"LFP-1, retrained",1.0,70.0,1.0,0.0273972602739726,2
+JacksonXml-5,JacksonXml,"LFP-1, 16 Dec",1.0,8.0,1.0,0.18181818181818182,2
+JacksonXml-5,JacksonXml,"LFP-1-noname, 16 Dec",1.0,73.0,1.0,0.02631578947368421,2
+JacksonXml-5,JacksonXml,direct,1.0,75.0,1.0,0.02564102564102564,2
+JacksonXml-5,JacksonXml,direct-noname,1.0,73.0,1.0,0.02631578947368421,2
+JacksonXml-5,JacksonXml,FPCC,1.0,23.0,1.0,0.07692307692307693,2
+JacksonXml-5,JacksonXml,all_pass,2.0,160.0,0.0,0.024390243902439025,2
+JacksonXml-5,JacksonXml,tech1,2.0,159.0,0.0,0.024539877300613498,2
+JacksonXml-5,JacksonXml,tech2,1.0,96.0,1.0,0.020202020202020204,2
+JacksonXml-5,JacksonXml,cov_sim,0.0,75.0,2.0,0.0,2
+JacksonXml-5,JacksonXml,TriCoCo,0.0,0.0,2.0,0.0,2
+JacksonXml-5,JacksonXml,"TriCoCo, tuned",2.0,0.0,0.0,1.0,2
+Jsoup-1,Jsoup,LFP-R,1.0,122.0,0.0,0.016129032258064516,1
+Jsoup-1,Jsoup,LFP-R-noname,1.0,106.0,0.0,0.018518518518518517,1
+Jsoup-1,Jsoup,"location posterior, F1 decision",1.0,119.0,0.0,0.01652892561983471,1
+Jsoup-1,Jsoup,"reach posterior, threshold",1.0,122.0,0.0,0.016129032258064516,1
+Jsoup-1,Jsoup,"LFP-1, retrained",1.0,122.0,0.0,0.016129032258064516,1
+Jsoup-1,Jsoup,"LFP-1, 16 Dec",1.0,108.0,0.0,0.01818181818181818,1
+Jsoup-1,Jsoup,"LFP-1-noname, 16 Dec",1.0,57.0,0.0,0.03389830508474576,1
+Jsoup-1,Jsoup,direct,1.0,122.0,0.0,0.016129032258064516,1
+Jsoup-1,Jsoup,direct-noname,1.0,106.0,0.0,0.018518518518518517,1
+Jsoup-1,Jsoup,FPCC,1.0,29.0,0.0,0.06451612903225806,1
+Jsoup-1,Jsoup,all_pass,1.0,127.0,0.0,0.015503875968992248,1
+Jsoup-1,Jsoup,tech1,1.0,124.0,0.0,0.015873015873015872,1
+Jsoup-1,Jsoup,tech2,1.0,74.0,0.0,0.02631578947368421,1
+Jsoup-1,Jsoup,cov_sim,1.0,123.0,0.0,0.016,1
+Jsoup-1,Jsoup,TriCoCo,1.0,0.0,0.0,1.0,1
+Jsoup-1,Jsoup,"TriCoCo, tuned",1.0,0.0,0.0,1.0,1
+Jsoup-12,Jsoup,LFP-R,3.0,21.0,25.0,0.11538461538461539,28
+Jsoup-12,Jsoup,LFP-R-noname,14.0,25.0,14.0,0.417910447761194,28
+Jsoup-12,Jsoup,"location posterior, F1 decision",0.0,0.0,28.0,0.0,28
+Jsoup-12,Jsoup,"reach posterior, threshold",5.0,25.0,23.0,0.1724137931034483,28
+Jsoup-12,Jsoup,"LFP-1, retrained",22.0,25.0,6.0,0.5866666666666667,28
+Jsoup-12,Jsoup,"LFP-1, 16 Dec",9.0,4.0,19.0,0.43902439024390244,28
+Jsoup-12,Jsoup,"LFP-1-noname, 16 Dec",10.0,14.0,18.0,0.38461538461538464,28
+Jsoup-12,Jsoup,direct,28.0,36.0,0.0,0.6086956521739131,28
+Jsoup-12,Jsoup,direct-noname,27.0,27.0,1.0,0.6585365853658537,28
+Jsoup-12,Jsoup,FPCC,2.0,11.0,26.0,0.0975609756097561,28
+Jsoup-12,Jsoup,all_pass,28.0,145.0,0.0,0.27860696517412936,28
+Jsoup-12,Jsoup,tech1,28.0,134.0,0.0,0.29473684210526313,28
+Jsoup-12,Jsoup,tech2,28.0,70.0,0.0,0.4444444444444444,28
+Jsoup-12,Jsoup,cov_sim,28.0,141.0,0.0,0.28426395939086296,28
+Jsoup-12,Jsoup,TriCoCo,1.0,0.0,27.0,0.06896551724137931,28
+Jsoup-12,Jsoup,"TriCoCo, tuned",10.0,8.0,18.0,0.43478260869565216,28
+Jsoup-15,Jsoup,LFP-R,1.0,219.0,0.0,0.00904977375565611,1
+Jsoup-15,Jsoup,LFP-R-noname,1.0,211.0,0.0,0.009389671361502348,1
+Jsoup-15,Jsoup,"location posterior, F1 decision",0.0,0.0,1.0,0.0,1
+Jsoup-15,Jsoup,"reach posterior, threshold",1.0,155.0,0.0,0.012738853503184714,1
+Jsoup-15,Jsoup,"LFP-1, retrained",0.0,7.0,1.0,0.0,1
+Jsoup-15,Jsoup,"LFP-1, 16 Dec",0.0,4.0,1.0,0.0,1
+Jsoup-15,Jsoup,"LFP-1-noname, 16 Dec",0.0,22.0,1.0,0.0,1
+Jsoup-15,Jsoup,direct,0.0,75.0,1.0,0.0,1
+Jsoup-15,Jsoup,direct-noname,0.0,20.0,1.0,0.0,1
+Jsoup-15,Jsoup,FPCC,0.0,7.0,1.0,0.0,1
+Jsoup-15,Jsoup,all_pass,1.0,230.0,0.0,0.008620689655172414,1
+Jsoup-15,Jsoup,tech1,1.0,230.0,0.0,0.008620689655172414,1
+Jsoup-15,Jsoup,tech2,1.0,138.0,0.0,0.014285714285714285,1
+Jsoup-15,Jsoup,cov_sim,1.0,171.0,0.0,0.011560693641618497,1
+Jsoup-15,Jsoup,TriCoCo,0.0,7.0,1.0,0.0,1
+Jsoup-15,Jsoup,"TriCoCo, tuned",0.0,20.0,1.0,0.0,1
+Jsoup-16,Jsoup,LFP-R,3.0,0.0,0.0,1.0,3
+Jsoup-16,Jsoup,LFP-R-noname,3.0,9.0,0.0,0.4,3
+Jsoup-16,Jsoup,"location posterior, F1 decision",3.0,0.0,0.0,1.0,3
+Jsoup-16,Jsoup,"reach posterior, threshold",3.0,8.0,0.0,0.42857142857142855,3
+Jsoup-16,Jsoup,"LFP-1, retrained",3.0,8.0,0.0,0.42857142857142855,3
+Jsoup-16,Jsoup,"LFP-1, 16 Dec",3.0,9.0,0.0,0.4,3
+Jsoup-16,Jsoup,"LFP-1-noname, 16 Dec",3.0,25.0,0.0,0.1935483870967742,3
+Jsoup-16,Jsoup,direct,3.0,32.0,0.0,0.15789473684210525,3
+Jsoup-16,Jsoup,direct-noname,3.0,9.0,0.0,0.4,3
+Jsoup-16,Jsoup,FPCC,3.0,15.0,0.0,0.2857142857142857,3
+Jsoup-16,Jsoup,all_pass,3.0,234.0,0.0,0.025,3
+Jsoup-16,Jsoup,tech1,3.0,148.0,0.0,0.03896103896103896,3
+Jsoup-16,Jsoup,tech2,3.0,88.0,0.0,0.06382978723404255,3
+Jsoup-16,Jsoup,cov_sim,3.0,110.0,0.0,0.05172413793103448,3
+Jsoup-16,Jsoup,TriCoCo,3.0,9.0,0.0,0.4,3
+Jsoup-16,Jsoup,"TriCoCo, tuned",3.0,9.0,0.0,0.4,3
+Jsoup-17,Jsoup,LFP-R,230.0,1.0,2.0,0.9935205183585313,232
+Jsoup-17,Jsoup,LFP-R-noname,231.0,2.0,1.0,0.9935483870967742,232
+Jsoup-17,Jsoup,"location posterior, F1 decision",225.0,2.0,7.0,0.9803921568627451,232
+Jsoup-17,Jsoup,"reach posterior, threshold",232.0,2.0,0.0,0.9957081545064378,232
+Jsoup-17,Jsoup,"LFP-1, retrained",232.0,2.0,0.0,0.9957081545064378,232
+Jsoup-17,Jsoup,"LFP-1, 16 Dec",218.0,2.0,14.0,0.9646017699115044,232
+Jsoup-17,Jsoup,"LFP-1-noname, 16 Dec",227.0,2.0,5.0,0.9848156182212582,232
+Jsoup-17,Jsoup,direct,226.0,0.0,6.0,0.9868995633187773,232
+Jsoup-17,Jsoup,direct-noname,209.0,2.0,23.0,0.9435665914221218,232
+Jsoup-17,Jsoup,FPCC,101.0,2.0,131.0,0.6029850746268657,232
+Jsoup-17,Jsoup,all_pass,232.0,4.0,0.0,0.9914529914529915,232
+Jsoup-17,Jsoup,tech1,218.0,2.0,14.0,0.9646017699115044,232
+Jsoup-17,Jsoup,tech2,130.0,2.0,102.0,0.7142857142857143,232
+Jsoup-17,Jsoup,cov_sim,232.0,2.0,0.0,0.9957081545064378,232
+Jsoup-17,Jsoup,TriCoCo,0.0,0.0,232.0,0.0,232
+Jsoup-17,Jsoup,"TriCoCo, tuned",1.0,0.0,231.0,0.008583690987124463,232
+Jsoup-18,Jsoup,LFP-R,0.0,0.0,0.0,1.0,0
+Jsoup-18,Jsoup,LFP-R-noname,0.0,115.0,0.0,0.0,0
+Jsoup-18,Jsoup,"location posterior, F1 decision",0.0,0.0,0.0,1.0,0
+Jsoup-18,Jsoup,"reach posterior, threshold",0.0,2.0,0.0,0.0,0
+Jsoup-18,Jsoup,"LFP-1, retrained",0.0,2.0,0.0,0.0,0
+Jsoup-18,Jsoup,"LFP-1, 16 Dec",0.0,2.0,0.0,0.0,0
+Jsoup-18,Jsoup,"LFP-1-noname, 16 Dec",0.0,234.0,0.0,0.0,0
+Jsoup-18,Jsoup,direct,0.0,237.0,0.0,0.0,0
+Jsoup-18,Jsoup,direct-noname,0.0,123.0,0.0,0.0,0
+Jsoup-18,Jsoup,FPCC,0.0,238.0,0.0,0.0,0
+Jsoup-18,Jsoup,all_pass,0.0,240.0,0.0,0.0,0
+Jsoup-18,Jsoup,tech1,0.0,0.0,0.0,1.0,0
+Jsoup-18,Jsoup,tech2,0.0,0.0,0.0,1.0,0
+Jsoup-18,Jsoup,cov_sim,0.0,113.0,0.0,0.0,0
+Jsoup-18,Jsoup,TriCoCo,0.0,0.0,0.0,1.0,0
+Jsoup-18,Jsoup,"TriCoCo, tuned",0.0,0.0,0.0,1.0,0
+Jsoup-21,Jsoup,LFP-R,58.0,93.0,0.0,0.5550239234449761,58
+Jsoup-21,Jsoup,LFP-R-noname,58.0,93.0,0.0,0.5550239234449761,58
+Jsoup-21,Jsoup,"location posterior, F1 decision",13.0,0.0,45.0,0.36619718309859156,58
+Jsoup-21,Jsoup,"reach posterior, threshold",58.0,114.0,0.0,0.5043478260869565,58
+Jsoup-21,Jsoup,"LFP-1, retrained",58.0,109.0,0.0,0.5155555555555555,58
+Jsoup-21,Jsoup,"LFP-1, 16 Dec",50.0,0.0,8.0,0.9259259259259259,58
+Jsoup-21,Jsoup,"LFP-1-noname, 16 Dec",57.0,1.0,1.0,0.9827586206896551,58
+Jsoup-21,Jsoup,direct,56.0,87.0,2.0,0.5572139303482587,58
+Jsoup-21,Jsoup,direct-noname,48.0,1.0,10.0,0.897196261682243,58
+Jsoup-21,Jsoup,FPCC,21.0,0.0,37.0,0.5316455696202531,58
+Jsoup-21,Jsoup,all_pass,58.0,185.0,0.0,0.3853820598006645,58
+Jsoup-21,Jsoup,tech1,58.0,181.0,0.0,0.39057239057239057,58
+Jsoup-21,Jsoup,tech2,58.0,86.0,0.0,0.5742574257425742,58
+Jsoup-21,Jsoup,cov_sim,57.0,117.0,1.0,0.49137931034482757,58
+Jsoup-21,Jsoup,TriCoCo,21.0,0.0,37.0,0.5316455696202531,58
+Jsoup-21,Jsoup,"TriCoCo, tuned",22.0,0.0,36.0,0.55,58
+Jsoup-22,Jsoup,LFP-R,0.0,253.0,0.0,0.0,0
+Jsoup-22,Jsoup,LFP-R-noname,0.0,260.0,0.0,0.0,0
+Jsoup-22,Jsoup,"location posterior, F1 decision",0.0,0.0,0.0,1.0,0
+Jsoup-22,Jsoup,"reach posterior, threshold",0.0,253.0,0.0,0.0,0
+Jsoup-22,Jsoup,"LFP-1, retrained",0.0,258.0,0.0,0.0,0
+Jsoup-22,Jsoup,"LFP-1, 16 Dec",0.0,261.0,0.0,0.0,0
+Jsoup-22,Jsoup,"LFP-1-noname, 16 Dec",0.0,264.0,0.0,0.0,0
+Jsoup-22,Jsoup,direct,0.0,256.0,0.0,0.0,0
+Jsoup-22,Jsoup,direct-noname,0.0,214.0,0.0,0.0,0
+Jsoup-22,Jsoup,FPCC,0.0,265.0,0.0,0.0,0
+Jsoup-22,Jsoup,all_pass,0.0,286.0,0.0,0.0,0
+Jsoup-22,Jsoup,tech1,0.0,0.0,0.0,1.0,0
+Jsoup-22,Jsoup,tech2,0.0,0.0,0.0,1.0,0
+Jsoup-22,Jsoup,cov_sim,0.0,262.0,0.0,0.0,0
+Jsoup-22,Jsoup,TriCoCo,0.0,0.0,0.0,1.0,0
+Jsoup-22,Jsoup,"TriCoCo, tuned",0.0,0.0,0.0,1.0,0
+Jsoup-23,Jsoup,LFP-R,18.0,118.0,1.0,0.23225806451612904,19
+Jsoup-23,Jsoup,LFP-R-noname,18.0,118.0,1.0,0.23225806451612904,19
+Jsoup-23,Jsoup,"location posterior, F1 decision",18.0,118.0,1.0,0.23225806451612904,19
+Jsoup-23,Jsoup,"reach posterior, threshold",18.0,118.0,1.0,0.23225806451612904,19
+Jsoup-23,Jsoup,"LFP-1, retrained",18.0,118.0,1.0,0.23225806451612904,19
+Jsoup-23,Jsoup,"LFP-1, 16 Dec",18.0,118.0,1.0,0.23225806451612904,19
+Jsoup-23,Jsoup,"LFP-1-noname, 16 Dec",18.0,115.0,1.0,0.23684210526315788,19
+Jsoup-23,Jsoup,direct,18.0,244.0,1.0,0.12811387900355872,19
+Jsoup-23,Jsoup,direct-noname,18.0,176.0,1.0,0.16901408450704225,19
+Jsoup-23,Jsoup,FPCC,7.0,2.0,12.0,0.5,19
+Jsoup-23,Jsoup,all_pass,19.0,259.0,0.0,0.12794612794612795,19
+Jsoup-23,Jsoup,tech1,19.0,253.0,0.0,0.13058419243986255,19
+Jsoup-23,Jsoup,tech2,19.0,145.0,0.0,0.20765027322404372,19
+Jsoup-23,Jsoup,cov_sim,18.0,118.0,1.0,0.23225806451612904,19
+Jsoup-23,Jsoup,TriCoCo,1.0,0.0,18.0,0.1,19
+Jsoup-23,Jsoup,"TriCoCo, tuned",2.0,0.0,17.0,0.19047619047619047,19
+Jsoup-24,Jsoup,LFP-R,0.0,51.0,0.0,0.0,0
+Jsoup-24,Jsoup,LFP-R-noname,0.0,0.0,0.0,1.0,0
+Jsoup-24,Jsoup,"location posterior, F1 decision",0.0,1.0,0.0,0.0,0
+Jsoup-24,Jsoup,"reach posterior, threshold",0.0,51.0,0.0,0.0,0
+Jsoup-24,Jsoup,"LFP-1, retrained",0.0,33.0,0.0,0.0,0
+Jsoup-24,Jsoup,"LFP-1, 16 Dec",0.0,4.0,0.0,0.0,0
+Jsoup-24,Jsoup,"LFP-1-noname, 16 Dec",0.0,5.0,0.0,0.0,0
+Jsoup-24,Jsoup,direct,0.0,160.0,0.0,0.0,0
+Jsoup-24,Jsoup,direct-noname,0.0,9.0,0.0,0.0,0
+Jsoup-24,Jsoup,FPCC,0.0,1.0,0.0,0.0,0
+Jsoup-24,Jsoup,all_pass,0.0,274.0,0.0,0.0,0
+Jsoup-24,Jsoup,tech1,0.0,263.0,0.0,0.0,0
+Jsoup-24,Jsoup,tech2,0.0,158.0,0.0,0.0,0
+Jsoup-24,Jsoup,cov_sim,0.0,264.0,0.0,0.0,0
+Jsoup-24,Jsoup,TriCoCo,0.0,5.0,0.0,0.0,0
+Jsoup-24,Jsoup,"TriCoCo, tuned",0.0,19.0,0.0,0.0,0
+Jsoup-25,Jsoup,LFP-R,240.0,0.0,43.0,0.9177820267686424,283
+Jsoup-25,Jsoup,LFP-R-noname,24.0,0.0,259.0,0.1563517915309446,283
+Jsoup-25,Jsoup,"location posterior, F1 decision",23.0,0.0,260.0,0.1503267973856209,283
+Jsoup-25,Jsoup,"reach posterior, threshold",240.0,0.0,43.0,0.9177820267686424,283
+Jsoup-25,Jsoup,"LFP-1, retrained",218.0,0.0,65.0,0.8702594810379242,283
+Jsoup-25,Jsoup,"LFP-1, 16 Dec",86.0,0.0,197.0,0.46612466124661245,283
+Jsoup-25,Jsoup,"LFP-1-noname, 16 Dec",96.0,0.0,187.0,0.5065963060686016,283
+Jsoup-25,Jsoup,direct,244.0,0.0,39.0,0.9259962049335864,283
+Jsoup-25,Jsoup,direct-noname,218.0,0.0,65.0,0.8702594810379242,283
+Jsoup-25,Jsoup,FPCC,24.0,0.0,259.0,0.1563517915309446,283
+Jsoup-25,Jsoup,all_pass,283.0,11.0,0.0,0.9809358752166378,283
+Jsoup-25,Jsoup,tech1,271.0,1.0,12.0,0.9765765765765766,283
+Jsoup-25,Jsoup,tech2,164.0,0.0,119.0,0.7337807606263982,283
+Jsoup-25,Jsoup,cov_sim,269.0,0.0,14.0,0.9746376811594203,283
+Jsoup-25,Jsoup,TriCoCo,23.0,0.0,260.0,0.1503267973856209,283
+Jsoup-25,Jsoup,"TriCoCo, tuned",24.0,0.0,259.0,0.1563517915309446,283
+Jsoup-27,Jsoup,LFP-R,3.0,0.0,0.0,1.0,3
+Jsoup-27,Jsoup,LFP-R-noname,3.0,0.0,0.0,1.0,3
+Jsoup-27,Jsoup,"location posterior, F1 decision",3.0,0.0,0.0,1.0,3
+Jsoup-27,Jsoup,"reach posterior, threshold",3.0,0.0,0.0,1.0,3
+Jsoup-27,Jsoup,"LFP-1, retrained",3.0,0.0,0.0,1.0,3
+Jsoup-27,Jsoup,"LFP-1, 16 Dec",3.0,0.0,0.0,1.0,3
+Jsoup-27,Jsoup,"LFP-1-noname, 16 Dec",3.0,0.0,0.0,1.0,3
+Jsoup-27,Jsoup,direct,3.0,0.0,0.0,1.0,3
+Jsoup-27,Jsoup,direct-noname,3.0,0.0,0.0,1.0,3
+Jsoup-27,Jsoup,FPCC,3.0,0.0,0.0,1.0,3
+Jsoup-27,Jsoup,all_pass,3.0,14.0,0.0,0.3,3
+Jsoup-27,Jsoup,tech1,3.0,9.0,0.0,0.4,3
+Jsoup-27,Jsoup,tech2,3.0,5.0,0.0,0.5454545454545454,3
+Jsoup-27,Jsoup,cov_sim,3.0,0.0,0.0,1.0,3
+Jsoup-27,Jsoup,TriCoCo,3.0,0.0,0.0,1.0,3
+Jsoup-27,Jsoup,"TriCoCo, tuned",3.0,0.0,0.0,1.0,3
+Jsoup-28,Jsoup,LFP-R,21.0,122.0,1.0,0.2545454545454545,22
+Jsoup-28,Jsoup,LFP-R-noname,22.0,122.0,0.0,0.26506024096385544,22
+Jsoup-28,Jsoup,"location posterior, F1 decision",3.0,0.0,19.0,0.24,22
+Jsoup-28,Jsoup,"reach posterior, threshold",21.0,122.0,1.0,0.2545454545454545,22
+Jsoup-28,Jsoup,"LFP-1, retrained",22.0,72.0,0.0,0.3793103448275862,22
+Jsoup-28,Jsoup,"LFP-1, 16 Dec",21.0,122.0,1.0,0.2545454545454545,22
+Jsoup-28,Jsoup,"LFP-1-noname, 16 Dec",21.0,122.0,1.0,0.2545454545454545,22
+Jsoup-28,Jsoup,direct,22.0,207.0,0.0,0.1752988047808765,22
+Jsoup-28,Jsoup,direct-noname,19.0,141.0,3.0,0.2087912087912088,22
+Jsoup-28,Jsoup,FPCC,21.0,122.0,1.0,0.2545454545454545,22
+Jsoup-28,Jsoup,all_pass,22.0,287.0,0.0,0.13293051359516617,22
+Jsoup-28,Jsoup,tech1,21.0,122.0,1.0,0.2545454545454545,22
+Jsoup-28,Jsoup,tech2,18.0,68.0,4.0,0.3333333333333333,22
+Jsoup-28,Jsoup,cov_sim,22.0,254.0,0.0,0.1476510067114094,22
+Jsoup-28,Jsoup,TriCoCo,21.0,122.0,1.0,0.2545454545454545,22
+Jsoup-28,Jsoup,"TriCoCo, tuned",21.0,122.0,1.0,0.2545454545454545,22
+Jsoup-29,Jsoup,LFP-R,0.0,1.0,7.0,0.0,7
+Jsoup-29,Jsoup,LFP-R-noname,7.0,235.0,0.0,0.05622489959839357,7
+Jsoup-29,Jsoup,"location posterior, F1 decision",0.0,1.0,7.0,0.0,7
+Jsoup-29,Jsoup,"reach posterior, threshold",7.0,1.0,0.0,0.9333333333333333,7
+Jsoup-29,Jsoup,"LFP-1, retrained",7.0,2.0,0.0,0.875,7
+Jsoup-29,Jsoup,"LFP-1, 16 Dec",0.0,1.0,7.0,0.0,7
+Jsoup-29,Jsoup,"LFP-1-noname, 16 Dec",7.0,24.0,0.0,0.3684210526315789,7
+Jsoup-29,Jsoup,direct,7.0,189.0,0.0,0.06896551724137931,7
+Jsoup-29,Jsoup,direct-noname,7.0,22.0,0.0,0.3888888888888889,7
+Jsoup-29,Jsoup,FPCC,1.0,1.0,6.0,0.2222222222222222,7
+Jsoup-29,Jsoup,all_pass,7.0,294.0,0.0,0.045454545454545456,7
+Jsoup-29,Jsoup,tech1,7.0,278.0,0.0,0.04794520547945205,7
+Jsoup-29,Jsoup,tech2,7.0,164.0,0.0,0.07865168539325842,7
+Jsoup-29,Jsoup,cov_sim,7.0,267.0,0.0,0.0498220640569395,7
+Jsoup-29,Jsoup,TriCoCo,7.0,14.0,0.0,0.5,7
+Jsoup-29,Jsoup,"TriCoCo, tuned",7.0,23.0,0.0,0.3783783783783784,7
+Jsoup-3,Jsoup,LFP-R,126.0,0.0,15.0,0.9438202247191011,141
+Jsoup-3,Jsoup,LFP-R-noname,35.0,0.0,106.0,0.3977272727272727,141
+Jsoup-3,Jsoup,"location posterior, F1 decision",40.0,0.0,101.0,0.4419889502762431,141
+Jsoup-3,Jsoup,"reach posterior, threshold",129.0,0.0,12.0,0.9555555555555556,141
+Jsoup-3,Jsoup,"LFP-1, retrained",111.0,0.0,30.0,0.8809523809523809,141
+Jsoup-3,Jsoup,"LFP-1, 16 Dec",41.0,0.0,100.0,0.45054945054945056,141
+Jsoup-3,Jsoup,"LFP-1-noname, 16 Dec",40.0,0.0,101.0,0.4419889502762431,141
+Jsoup-3,Jsoup,direct,129.0,0.0,12.0,0.9555555555555556,141
+Jsoup-3,Jsoup,direct-noname,62.0,0.0,79.0,0.6108374384236454,141
+Jsoup-3,Jsoup,FPCC,39.0,0.0,102.0,0.43333333333333335,141
+Jsoup-3,Jsoup,all_pass,141.0,2.0,0.0,0.9929577464788732,141
+Jsoup-3,Jsoup,tech1,131.0,1.0,10.0,0.9597069597069597,141
+Jsoup-3,Jsoup,tech2,80.0,0.0,61.0,0.7239819004524887,141
+Jsoup-3,Jsoup,cov_sim,130.0,0.0,11.0,0.959409594095941,141
+Jsoup-3,Jsoup,TriCoCo,9.0,0.0,132.0,0.12,141
+Jsoup-3,Jsoup,"TriCoCo, tuned",9.0,0.0,132.0,0.12,141
+Jsoup-30,Jsoup,LFP-R,0.0,0.0,21.0,0.0,21
+Jsoup-30,Jsoup,LFP-R-noname,20.0,0.0,1.0,0.975609756097561,21
+Jsoup-30,Jsoup,"location posterior, F1 decision",0.0,0.0,21.0,0.0,21
+Jsoup-30,Jsoup,"reach posterior, threshold",0.0,0.0,21.0,0.0,21
+Jsoup-30,Jsoup,"LFP-1, retrained",0.0,0.0,21.0,0.0,21
+Jsoup-30,Jsoup,"LFP-1, 16 Dec",0.0,0.0,21.0,0.0,21
+Jsoup-30,Jsoup,"LFP-1-noname, 16 Dec",10.0,0.0,11.0,0.6451612903225806,21
+Jsoup-30,Jsoup,direct,18.0,0.0,3.0,0.9230769230769231,21
+Jsoup-30,Jsoup,direct-noname,13.0,0.0,8.0,0.7647058823529411,21
+Jsoup-30,Jsoup,FPCC,1.0,0.0,20.0,0.09090909090909091,21
+Jsoup-30,Jsoup,all_pass,21.0,0.0,0.0,1.0,21
+Jsoup-30,Jsoup,tech1,21.0,0.0,0.0,1.0,21
+Jsoup-30,Jsoup,tech2,13.0,0.0,8.0,0.7647058823529411,21
+Jsoup-30,Jsoup,cov_sim,7.0,0.0,14.0,0.5,21
+Jsoup-30,Jsoup,TriCoCo,0.0,0.0,21.0,0.0,21
+Jsoup-30,Jsoup,"TriCoCo, tuned",4.0,0.0,17.0,0.32,21
+Jsoup-32,Jsoup,LFP-R,5.0,22.0,0.0,0.3125,5
+Jsoup-32,Jsoup,LFP-R-noname,5.0,219.0,0.0,0.043668122270742356,5
+Jsoup-32,Jsoup,"location posterior, F1 decision",5.0,0.0,0.0,1.0,5
+Jsoup-32,Jsoup,"reach posterior, threshold",5.0,22.0,0.0,0.3125,5
+Jsoup-32,Jsoup,"LFP-1, retrained",5.0,165.0,0.0,0.05714285714285714,5
+Jsoup-32,Jsoup,"LFP-1, 16 Dec",5.0,22.0,0.0,0.3125,5
+Jsoup-32,Jsoup,"LFP-1-noname, 16 Dec",5.0,42.0,0.0,0.19230769230769232,5
+Jsoup-32,Jsoup,direct,5.0,236.0,0.0,0.04065040650406504,5
+Jsoup-32,Jsoup,direct-noname,5.0,98.0,0.0,0.09259259259259259,5
+Jsoup-32,Jsoup,FPCC,5.0,10.0,0.0,0.5,5
+Jsoup-32,Jsoup,all_pass,5.0,324.0,0.0,0.029940119760479042,5
+Jsoup-32,Jsoup,tech1,5.0,293.0,0.0,0.033003300330033,5
+Jsoup-32,Jsoup,tech2,4.0,175.0,1.0,0.043478260869565216,5
+Jsoup-32,Jsoup,cov_sim,5.0,281.0,0.0,0.03436426116838488,5
+Jsoup-32,Jsoup,TriCoCo,3.0,0.0,2.0,0.75,5
+Jsoup-32,Jsoup,"TriCoCo, tuned",5.0,0.0,0.0,1.0,5
+Jsoup-34,Jsoup,LFP-R,9.0,0.0,0.0,1.0,9
+Jsoup-34,Jsoup,LFP-R-noname,9.0,0.0,0.0,1.0,9
+Jsoup-34,Jsoup,"location posterior, F1 decision",9.0,0.0,0.0,1.0,9
+Jsoup-34,Jsoup,"reach posterior, threshold",9.0,0.0,0.0,1.0,9
+Jsoup-34,Jsoup,"LFP-1, retrained",9.0,0.0,0.0,1.0,9
+Jsoup-34,Jsoup,"LFP-1, 16 Dec",9.0,0.0,0.0,1.0,9
+Jsoup-34,Jsoup,"LFP-1-noname, 16 Dec",9.0,0.0,0.0,1.0,9
+Jsoup-34,Jsoup,direct,9.0,0.0,0.0,1.0,9
+Jsoup-34,Jsoup,direct-noname,9.0,0.0,0.0,1.0,9
+Jsoup-34,Jsoup,FPCC,9.0,0.0,0.0,1.0,9
+Jsoup-34,Jsoup,all_pass,9.0,348.0,0.0,0.04918032786885246,9
+Jsoup-34,Jsoup,tech1,9.0,0.0,0.0,1.0,9
+Jsoup-34,Jsoup,tech2,6.0,0.0,3.0,0.8,9
+Jsoup-34,Jsoup,cov_sim,9.0,317.0,0.0,0.05373134328358209,9
+Jsoup-34,Jsoup,TriCoCo,7.0,0.0,2.0,0.875,9
+Jsoup-34,Jsoup,"TriCoCo, tuned",7.0,0.0,2.0,0.875,9
+Jsoup-36,Jsoup,LFP-R,4.0,0.0,9.0,0.47058823529411764,13
+Jsoup-36,Jsoup,LFP-R-noname,4.0,0.0,9.0,0.47058823529411764,13
+Jsoup-36,Jsoup,"location posterior, F1 decision",4.0,0.0,9.0,0.47058823529411764,13
+Jsoup-36,Jsoup,"reach posterior, threshold",4.0,0.0,9.0,0.47058823529411764,13
+Jsoup-36,Jsoup,"LFP-1, retrained",9.0,0.0,4.0,0.8181818181818182,13
+Jsoup-36,Jsoup,"LFP-1, 16 Dec",5.0,0.0,8.0,0.5555555555555556,13
+Jsoup-36,Jsoup,"LFP-1-noname, 16 Dec",11.0,0.0,2.0,0.9166666666666666,13
+Jsoup-36,Jsoup,direct,13.0,0.0,0.0,1.0,13
+Jsoup-36,Jsoup,direct-noname,13.0,0.0,0.0,1.0,13
+Jsoup-36,Jsoup,FPCC,13.0,0.0,0.0,1.0,13
+Jsoup-36,Jsoup,all_pass,13.0,7.0,0.0,0.7878787878787878,13
+Jsoup-36,Jsoup,tech1,13.0,0.0,0.0,1.0,13
+Jsoup-36,Jsoup,tech2,8.0,0.0,5.0,0.7619047619047619,13
+Jsoup-36,Jsoup,cov_sim,10.0,0.0,3.0,0.8695652173913043,13
+Jsoup-36,Jsoup,TriCoCo,0.0,0.0,13.0,0.0,13
+Jsoup-36,Jsoup,"TriCoCo, tuned",0.0,0.0,13.0,0.0,13
+Jsoup-37,Jsoup,LFP-R,128.0,11.0,4.0,0.9446494464944649,132
+Jsoup-37,Jsoup,LFP-R-noname,125.0,97.0,7.0,0.7062146892655368,132
+Jsoup-37,Jsoup,"location posterior, F1 decision",128.0,10.0,4.0,0.9481481481481482,132
+Jsoup-37,Jsoup,"reach posterior, threshold",130.0,11.0,2.0,0.9523809523809523,132
+Jsoup-37,Jsoup,"LFP-1, retrained",131.0,47.0,1.0,0.8451612903225807,132
+Jsoup-37,Jsoup,"LFP-1, 16 Dec",128.0,11.0,4.0,0.9446494464944649,132
+Jsoup-37,Jsoup,"LFP-1-noname, 16 Dec",127.0,81.0,5.0,0.7470588235294118,132
+Jsoup-37,Jsoup,direct,130.0,188.0,2.0,0.5777777777777777,132
+Jsoup-37,Jsoup,direct-noname,116.0,166.0,16.0,0.5603864734299517,132
+Jsoup-37,Jsoup,FPCC,119.0,16.0,13.0,0.8913857677902621,132
+Jsoup-37,Jsoup,all_pass,132.0,238.0,0.0,0.5258964143426295,132
+Jsoup-37,Jsoup,tech1,132.0,208.0,0.0,0.559322033898305,132
+Jsoup-37,Jsoup,tech2,89.0,115.0,43.0,0.5297619047619048,132
+Jsoup-37,Jsoup,cov_sim,132.0,193.0,0.0,0.5776805251641138,132
+Jsoup-37,Jsoup,TriCoCo,2.0,0.0,130.0,0.029850746268656716,132
+Jsoup-37,Jsoup,"TriCoCo, tuned",3.0,0.0,129.0,0.044444444444444446,132
+Jsoup-4,Jsoup,LFP-R,162.0,0.0,0.0,1.0,162
+Jsoup-4,Jsoup,LFP-R-noname,162.0,0.0,0.0,1.0,162
+Jsoup-4,Jsoup,"location posterior, F1 decision",56.0,0.0,106.0,0.5137614678899083,162
+Jsoup-4,Jsoup,"reach posterior, threshold",162.0,0.0,0.0,1.0,162
+Jsoup-4,Jsoup,"LFP-1, retrained",162.0,0.0,0.0,1.0,162
+Jsoup-4,Jsoup,"LFP-1, 16 Dec",162.0,0.0,0.0,1.0,162
+Jsoup-4,Jsoup,"LFP-1-noname, 16 Dec",162.0,0.0,0.0,1.0,162
+Jsoup-4,Jsoup,direct,56.0,0.0,106.0,0.5137614678899083,162
+Jsoup-4,Jsoup,direct-noname,60.0,0.0,102.0,0.5405405405405406,162
+Jsoup-4,Jsoup,FPCC,55.0,0.0,107.0,0.5069124423963134,162
+Jsoup-4,Jsoup,all_pass,162.0,6.0,0.0,0.9818181818181818,162
+Jsoup-4,Jsoup,tech1,56.0,0.0,106.0,0.5137614678899083,162
+Jsoup-4,Jsoup,tech2,34.0,0.0,128.0,0.3469387755102041,162
+Jsoup-4,Jsoup,cov_sim,162.0,0.0,0.0,1.0,162
+Jsoup-4,Jsoup,TriCoCo,5.0,0.0,157.0,0.059880239520958084,162
+Jsoup-4,Jsoup,"TriCoCo, tuned",5.0,0.0,157.0,0.059880239520958084,162
+Jsoup-40,Jsoup,LFP-R,18.0,0.0,0.0,1.0,18
+Jsoup-40,Jsoup,LFP-R-noname,0.0,0.0,18.0,0.0,18
+Jsoup-40,Jsoup,"location posterior, F1 decision",0.0,0.0,18.0,0.0,18
+Jsoup-40,Jsoup,"reach posterior, threshold",18.0,291.0,0.0,0.11009174311926606,18
+Jsoup-40,Jsoup,"LFP-1, retrained",16.0,27.0,2.0,0.5245901639344263,18
+Jsoup-40,Jsoup,"LFP-1, 16 Dec",18.0,0.0,0.0,1.0,18
+Jsoup-40,Jsoup,"LFP-1-noname, 16 Dec",14.0,0.0,4.0,0.875,18
+Jsoup-40,Jsoup,direct,18.0,307.0,0.0,0.10495626822157435,18
+Jsoup-40,Jsoup,direct-noname,18.0,290.0,0.0,0.11042944785276074,18
+Jsoup-40,Jsoup,FPCC,18.0,41.0,0.0,0.4675324675324675,18
+Jsoup-40,Jsoup,all_pass,18.0,339.0,0.0,0.096,18
+Jsoup-40,Jsoup,tech1,18.0,41.0,0.0,0.4675324675324675,18
+Jsoup-40,Jsoup,tech2,18.0,18.0,0.0,0.6666666666666666,18
+Jsoup-40,Jsoup,cov_sim,17.0,317.0,1.0,0.09659090909090909,18
+Jsoup-40,Jsoup,TriCoCo,18.0,0.0,0.0,1.0,18
+Jsoup-40,Jsoup,"TriCoCo, tuned",18.0,41.0,0.0,0.4675324675324675,18
+Jsoup-41,Jsoup,LFP-R,9.0,24.0,0.0,0.42857142857142855,9
+Jsoup-41,Jsoup,LFP-R-noname,9.0,254.0,0.0,0.0661764705882353,9
+Jsoup-41,Jsoup,"location posterior, F1 decision",9.0,0.0,0.0,1.0,9
+Jsoup-41,Jsoup,"reach posterior, threshold",9.0,52.0,0.0,0.2571428571428571,9
+Jsoup-41,Jsoup,"LFP-1, retrained",9.0,21.0,0.0,0.46153846153846156,9
+Jsoup-41,Jsoup,"LFP-1, 16 Dec",9.0,1.0,0.0,0.9473684210526315,9
+Jsoup-41,Jsoup,"LFP-1-noname, 16 Dec",9.0,157.0,0.0,0.10285714285714286,9
+Jsoup-41,Jsoup,direct,9.0,157.0,0.0,0.10285714285714286,9
+Jsoup-41,Jsoup,direct-noname,9.0,47.0,0.0,0.27692307692307694,9
+Jsoup-41,Jsoup,FPCC,9.0,10.0,0.0,0.6428571428571429,9
+Jsoup-41,Jsoup,all_pass,9.0,387.0,0.0,0.044444444444444446,9
+Jsoup-41,Jsoup,tech1,9.0,358.0,0.0,0.047872340425531915,9
+Jsoup-41,Jsoup,tech2,9.0,212.0,0.0,0.0782608695652174,9
+Jsoup-41,Jsoup,cov_sim,9.0,339.0,0.0,0.05042016806722689,9
+Jsoup-41,Jsoup,TriCoCo,1.0,0.0,8.0,0.2,9
+Jsoup-41,Jsoup,"TriCoCo, tuned",9.0,3.0,0.0,0.8571428571428571,9
+Jsoup-42,Jsoup,LFP-R,0.0,0.0,0.0,1.0,0
+Jsoup-42,Jsoup,LFP-R-noname,0.0,0.0,0.0,1.0,0
+Jsoup-42,Jsoup,"location posterior, F1 decision",0.0,0.0,0.0,1.0,0
+Jsoup-42,Jsoup,"reach posterior, threshold",0.0,3.0,0.0,0.0,0
+Jsoup-42,Jsoup,"LFP-1, retrained",0.0,3.0,0.0,0.0,0
+Jsoup-42,Jsoup,"LFP-1, 16 Dec",0.0,3.0,0.0,0.0,0
+Jsoup-42,Jsoup,"LFP-1-noname, 16 Dec",0.0,3.0,0.0,0.0,0
+Jsoup-42,Jsoup,direct,0.0,16.0,0.0,0.0,0
+Jsoup-42,Jsoup,direct-noname,0.0,4.0,0.0,0.0,0
+Jsoup-42,Jsoup,FPCC,0.0,14.0,0.0,0.0,0
+Jsoup-42,Jsoup,all_pass,0.0,390.0,0.0,0.0,0
+Jsoup-42,Jsoup,tech1,0.0,365.0,0.0,0.0,0
+Jsoup-42,Jsoup,tech2,0.0,219.0,0.0,0.0,0
+Jsoup-42,Jsoup,cov_sim,0.0,348.0,0.0,0.0,0
+Jsoup-42,Jsoup,TriCoCo,0.0,15.0,0.0,0.0,0
+Jsoup-42,Jsoup,"TriCoCo, tuned",0.0,21.0,0.0,0.0,0
+Jsoup-43,Jsoup,LFP-R,26.0,0.0,0.0,1.0,26
+Jsoup-43,Jsoup,LFP-R-noname,26.0,296.0,0.0,0.14942528735632185,26
+Jsoup-43,Jsoup,"location posterior, F1 decision",26.0,0.0,0.0,1.0,26
+Jsoup-43,Jsoup,"reach posterior, threshold",26.0,0.0,0.0,1.0,26
+Jsoup-43,Jsoup,"LFP-1, retrained",26.0,5.0,0.0,0.9122807017543859,26
+Jsoup-43,Jsoup,"LFP-1, 16 Dec",26.0,2.0,0.0,0.9629629629629629,26
+Jsoup-43,Jsoup,"LFP-1-noname, 16 Dec",26.0,246.0,0.0,0.174496644295302,26
+Jsoup-43,Jsoup,direct,26.0,95.0,0.0,0.35374149659863946,26
+Jsoup-43,Jsoup,direct-noname,26.0,10.0,0.0,0.8387096774193549,26
+Jsoup-43,Jsoup,FPCC,26.0,5.0,0.0,0.9122807017543859,26
+Jsoup-43,Jsoup,all_pass,26.0,387.0,0.0,0.11845102505694761,26
+Jsoup-43,Jsoup,tech1,26.0,346.0,0.0,0.1306532663316583,26
+Jsoup-43,Jsoup,tech2,26.0,198.0,0.0,0.208,26
+Jsoup-43,Jsoup,cov_sim,26.0,326.0,0.0,0.13756613756613756,26
+Jsoup-43,Jsoup,TriCoCo,9.0,0.0,17.0,0.5142857142857142,26
+Jsoup-43,Jsoup,"TriCoCo, tuned",9.0,0.0,17.0,0.5142857142857142,26
+Jsoup-45,Jsoup,LFP-R,76.0,1.0,0.0,0.9934640522875817,76
+Jsoup-45,Jsoup,LFP-R-noname,24.0,1.0,52.0,0.4752475247524752,76
+Jsoup-45,Jsoup,"location posterior, F1 decision",0.0,0.0,76.0,0.0,76
+Jsoup-45,Jsoup,"reach posterior, threshold",73.0,1.0,3.0,0.9733333333333334,76
+Jsoup-45,Jsoup,"LFP-1, retrained",34.0,1.0,42.0,0.6126126126126126,76
+Jsoup-45,Jsoup,"LFP-1, 16 Dec",24.0,0.0,52.0,0.48,76
+Jsoup-45,Jsoup,"LFP-1-noname, 16 Dec",24.0,1.0,52.0,0.4752475247524752,76
+Jsoup-45,Jsoup,direct,70.0,221.0,6.0,0.3814713896457766,76
+Jsoup-45,Jsoup,direct-noname,39.0,167.0,37.0,0.2765957446808511,76
+Jsoup-45,Jsoup,FPCC,4.0,0.0,72.0,0.1,76
+Jsoup-45,Jsoup,all_pass,76.0,337.0,0.0,0.310838445807771,76
+Jsoup-45,Jsoup,tech1,76.0,300.0,0.0,0.336283185840708,76
+Jsoup-45,Jsoup,tech2,44.0,182.0,32.0,0.2913907284768212,76
+Jsoup-45,Jsoup,cov_sim,76.0,281.0,0.0,0.3510392609699769,76
+Jsoup-45,Jsoup,TriCoCo,23.0,0.0,53.0,0.46464646464646464,76
+Jsoup-45,Jsoup,"TriCoCo, tuned",24.0,1.0,52.0,0.4752475247524752,76
+Jsoup-46,Jsoup,LFP-R,0.0,190.0,0.0,0.0,0
+Jsoup-46,Jsoup,LFP-R-noname,0.0,224.0,0.0,0.0,0
+Jsoup-46,Jsoup,"location posterior, F1 decision",0.0,0.0,0.0,1.0,0
+Jsoup-46,Jsoup,"reach posterior, threshold",0.0,172.0,0.0,0.0,0
+Jsoup-46,Jsoup,"LFP-1, retrained",0.0,26.0,0.0,0.0,0
+Jsoup-46,Jsoup,"LFP-1, 16 Dec",0.0,7.0,0.0,0.0,0
+Jsoup-46,Jsoup,"LFP-1-noname, 16 Dec",0.0,8.0,0.0,0.0,0
+Jsoup-46,Jsoup,direct,0.0,174.0,0.0,0.0,0
+Jsoup-46,Jsoup,direct-noname,0.0,132.0,0.0,0.0,0
+Jsoup-46,Jsoup,FPCC,0.0,5.0,0.0,0.0,0
+Jsoup-46,Jsoup,all_pass,0.0,407.0,0.0,0.0,0
+Jsoup-46,Jsoup,tech1,0.0,402.0,0.0,0.0,0
+Jsoup-46,Jsoup,tech2,0.0,242.0,0.0,0.0,0
+Jsoup-46,Jsoup,cov_sim,0.0,366.0,0.0,0.0,0
+Jsoup-46,Jsoup,TriCoCo,0.0,6.0,0.0,0.0,0
+Jsoup-46,Jsoup,"TriCoCo, tuned",0.0,21.0,0.0,0.0,0
+Jsoup-47,Jsoup,LFP-R,8.0,158.0,0.0,0.09195402298850575,8
+Jsoup-47,Jsoup,LFP-R-noname,8.0,180.0,0.0,0.08163265306122448,8
+Jsoup-47,Jsoup,"location posterior, F1 decision",8.0,157.0,0.0,0.09248554913294797,8
+Jsoup-47,Jsoup,"reach posterior, threshold",8.0,158.0,0.0,0.09195402298850575,8
+Jsoup-47,Jsoup,"LFP-1, retrained",8.0,156.0,0.0,0.09302325581395349,8
+Jsoup-47,Jsoup,"LFP-1, 16 Dec",6.0,8.0,2.0,0.5454545454545454,8
+Jsoup-47,Jsoup,"LFP-1-noname, 16 Dec",8.0,128.0,0.0,0.1111111111111111,8
+Jsoup-47,Jsoup,direct,8.0,159.0,0.0,0.09142857142857143,8
+Jsoup-47,Jsoup,direct-noname,5.0,122.0,3.0,0.07407407407407407,8
+Jsoup-47,Jsoup,FPCC,2.0,9.0,6.0,0.21052631578947367,8
+Jsoup-47,Jsoup,all_pass,8.0,402.0,0.0,0.03827751196172249,8
+Jsoup-47,Jsoup,tech1,8.0,387.0,0.0,0.03970223325062035,8
+Jsoup-47,Jsoup,tech2,5.0,232.0,3.0,0.04081632653061224,8
+Jsoup-47,Jsoup,cov_sim,7.0,355.0,1.0,0.03783783783783784,8
+Jsoup-47,Jsoup,TriCoCo,1.0,9.0,7.0,0.1111111111111111,8
+Jsoup-47,Jsoup,"TriCoCo, tuned",2.0,14.0,6.0,0.16666666666666666,8
+Jsoup-48,Jsoup,LFP-R,0.0,5.0,0.0,0.0,0
+Jsoup-48,Jsoup,LFP-R-noname,0.0,5.0,0.0,0.0,0
+Jsoup-48,Jsoup,"location posterior, F1 decision",0.0,5.0,0.0,0.0,0
+Jsoup-48,Jsoup,"reach posterior, threshold",0.0,5.0,0.0,0.0,0
+Jsoup-48,Jsoup,"LFP-1, retrained",0.0,5.0,0.0,0.0,0
+Jsoup-48,Jsoup,"LFP-1, 16 Dec",0.0,5.0,0.0,0.0,0
+Jsoup-48,Jsoup,"LFP-1-noname, 16 Dec",0.0,5.0,0.0,0.0,0
+Jsoup-48,Jsoup,direct,0.0,3.0,0.0,0.0,0
+Jsoup-48,Jsoup,direct-noname,0.0,0.0,0.0,1.0,0
+Jsoup-48,Jsoup,FPCC,0.0,2.0,0.0,0.0,0
+Jsoup-48,Jsoup,all_pass,0.0,25.0,0.0,0.0,0
+Jsoup-48,Jsoup,tech1,0.0,22.0,0.0,0.0,0
+Jsoup-48,Jsoup,tech2,0.0,14.0,0.0,0.0,0
+Jsoup-48,Jsoup,cov_sim,0.0,4.0,0.0,0.0,0
+Jsoup-48,Jsoup,TriCoCo,0.0,3.0,0.0,0.0,0
+Jsoup-48,Jsoup,"TriCoCo, tuned",0.0,5.0,0.0,0.0,0
+Jsoup-49,Jsoup,LFP-R,8.0,45.0,22.0,0.1927710843373494,30
+Jsoup-49,Jsoup,LFP-R-noname,27.0,143.0,3.0,0.27,30
+Jsoup-49,Jsoup,"location posterior, F1 decision",4.0,0.0,26.0,0.23529411764705882,30
+Jsoup-49,Jsoup,"reach posterior, threshold",8.0,44.0,22.0,0.1951219512195122,30
+Jsoup-49,Jsoup,"LFP-1, retrained",8.0,3.0,22.0,0.3902439024390244,30
+Jsoup-49,Jsoup,"LFP-1, 16 Dec",8.0,0.0,22.0,0.42105263157894735,30
+Jsoup-49,Jsoup,"LFP-1-noname, 16 Dec",27.0,118.0,3.0,0.30857142857142855,30
+Jsoup-49,Jsoup,direct,30.0,147.0,0.0,0.2898550724637681,30
+Jsoup-49,Jsoup,direct-noname,27.0,144.0,3.0,0.26865671641791045,30
+Jsoup-49,Jsoup,FPCC,14.0,1.0,16.0,0.6222222222222222,30
+Jsoup-49,Jsoup,all_pass,30.0,403.0,0.0,0.12958963282937366,30
+Jsoup-49,Jsoup,tech1,30.0,345.0,0.0,0.14814814814814814,30
+Jsoup-49,Jsoup,tech2,30.0,195.0,0.0,0.23529411764705882,30
+Jsoup-49,Jsoup,cov_sim,25.0,137.0,5.0,0.2604166666666667,30
+Jsoup-49,Jsoup,TriCoCo,13.0,0.0,17.0,0.6046511627906976,30
+Jsoup-49,Jsoup,"TriCoCo, tuned",26.0,33.0,4.0,0.5842696629213483,30
+Jsoup-5,Jsoup,LFP-R,1.0,103.0,0.0,0.01904761904761905,1
+Jsoup-5,Jsoup,LFP-R-noname,1.0,118.0,0.0,0.016666666666666666,1
+Jsoup-5,Jsoup,"location posterior, F1 decision",1.0,0.0,0.0,1.0,1
+Jsoup-5,Jsoup,"reach posterior, threshold",1.0,103.0,0.0,0.01904761904761905,1
+Jsoup-5,Jsoup,"LFP-1, retrained",1.0,152.0,0.0,0.012987012987012988,1
+Jsoup-5,Jsoup,"LFP-1, 16 Dec",1.0,103.0,0.0,0.01904761904761905,1
+Jsoup-5,Jsoup,"LFP-1-noname, 16 Dec",1.0,127.0,0.0,0.015503875968992248,1
+Jsoup-5,Jsoup,direct,1.0,163.0,0.0,0.012121212121212121,1
+Jsoup-5,Jsoup,direct-noname,1.0,148.0,0.0,0.013333333333333334,1
+Jsoup-5,Jsoup,FPCC,1.0,103.0,0.0,0.01904761904761905,1
+Jsoup-5,Jsoup,all_pass,1.0,166.0,0.0,0.011904761904761904,1
+Jsoup-5,Jsoup,tech1,1.0,162.0,0.0,0.012195121951219513,1
+Jsoup-5,Jsoup,tech2,1.0,97.0,0.0,0.020202020202020204,1
+Jsoup-5,Jsoup,cov_sim,0.0,161.0,1.0,0.0,1
+Jsoup-5,Jsoup,TriCoCo,1.0,0.0,0.0,1.0,1
+Jsoup-5,Jsoup,"TriCoCo, tuned",1.0,0.0,0.0,1.0,1
+Jsoup-50,Jsoup,LFP-R,19.0,0.0,1.0,0.9743589743589743,20
+Jsoup-50,Jsoup,LFP-R-noname,20.0,104.0,0.0,0.2777777777777778,20
+Jsoup-50,Jsoup,"location posterior, F1 decision",19.0,0.0,1.0,0.9743589743589743,20
+Jsoup-50,Jsoup,"reach posterior, threshold",20.0,0.0,0.0,1.0,20
+Jsoup-50,Jsoup,"LFP-1, retrained",20.0,10.0,0.0,0.8,20
+Jsoup-50,Jsoup,"LFP-1, 16 Dec",19.0,0.0,1.0,0.9743589743589743,20
+Jsoup-50,Jsoup,"LFP-1-noname, 16 Dec",19.0,17.0,1.0,0.6785714285714286,20
+Jsoup-50,Jsoup,direct,20.0,53.0,0.0,0.43010752688172044,20
+Jsoup-50,Jsoup,direct-noname,18.0,49.0,2.0,0.41379310344827586,20
+Jsoup-50,Jsoup,FPCC,12.0,2.0,8.0,0.7058823529411765,20
+Jsoup-50,Jsoup,all_pass,20.0,138.0,0.0,0.2247191011235955,20
+Jsoup-50,Jsoup,tech1,20.0,136.0,0.0,0.22727272727272727,20
+Jsoup-50,Jsoup,tech2,19.0,75.0,1.0,0.3333333333333333,20
+Jsoup-50,Jsoup,cov_sim,20.0,115.0,0.0,0.25806451612903225,20
+Jsoup-50,Jsoup,TriCoCo,8.0,0.0,12.0,0.5714285714285714,20
+Jsoup-50,Jsoup,"TriCoCo, tuned",9.0,8.0,11.0,0.4864864864864865,20
+Jsoup-51,Jsoup,LFP-R,327.0,9.0,36.0,0.9356223175965666,363
+Jsoup-51,Jsoup,LFP-R-noname,328.0,8.0,35.0,0.9384835479256081,363
+Jsoup-51,Jsoup,"location posterior, F1 decision",326.0,9.0,37.0,0.9340974212034384,363
+Jsoup-51,Jsoup,"reach posterior, threshold",348.0,9.0,15.0,0.9666666666666667,363
+Jsoup-51,Jsoup,"LFP-1, retrained",308.0,8.0,55.0,0.9072164948453608,363
+Jsoup-51,Jsoup,"LFP-1, 16 Dec",47.0,0.0,316.0,0.22926829268292684,363
+Jsoup-51,Jsoup,"LFP-1-noname, 16 Dec",154.0,0.0,209.0,0.5957446808510638,363
+Jsoup-51,Jsoup,direct,353.0,7.0,10.0,0.9764868603042877,363
+Jsoup-51,Jsoup,direct-noname,330.0,1.0,33.0,0.9510086455331412,363
+Jsoup-51,Jsoup,FPCC,5.0,0.0,358.0,0.02717391304347826,363
+Jsoup-51,Jsoup,all_pass,363.0,70.0,0.0,0.9120603015075377,363
+Jsoup-51,Jsoup,tech1,363.0,41.0,0.0,0.9465449804432855,363
+Jsoup-51,Jsoup,tech2,243.0,0.0,120.0,0.801980198019802,363
+Jsoup-51,Jsoup,cov_sim,362.0,10.0,1.0,0.9850340136054422,363
+Jsoup-51,Jsoup,TriCoCo,4.0,0.0,359.0,0.021798365122615803,363
+Jsoup-51,Jsoup,"TriCoCo, tuned",13.0,0.0,350.0,0.06914893617021277,363
+Jsoup-52,Jsoup,LFP-R,0.0,0.0,3.0,0.0,3
+Jsoup-52,Jsoup,LFP-R-noname,0.0,0.0,3.0,0.0,3
+Jsoup-52,Jsoup,"location posterior, F1 decision",0.0,0.0,3.0,0.0,3
+Jsoup-52,Jsoup,"reach posterior, threshold",0.0,4.0,3.0,0.0,3
+Jsoup-52,Jsoup,"LFP-1, retrained",0.0,7.0,3.0,0.0,3
+Jsoup-52,Jsoup,"LFP-1, 16 Dec",0.0,0.0,3.0,0.0,3
+Jsoup-52,Jsoup,"LFP-1-noname, 16 Dec",0.0,0.0,3.0,0.0,3
+Jsoup-52,Jsoup,direct,0.0,2.0,3.0,0.0,3
+Jsoup-52,Jsoup,direct-noname,0.0,1.0,3.0,0.0,3
+Jsoup-52,Jsoup,FPCC,3.0,214.0,0.0,0.02727272727272727,3
+Jsoup-52,Jsoup,all_pass,3.0,435.0,0.0,0.013605442176870748,3
+Jsoup-52,Jsoup,tech1,3.0,391.0,0.0,0.015113350125944584,3
+Jsoup-52,Jsoup,tech2,3.0,234.0,0.0,0.025,3
+Jsoup-52,Jsoup,cov_sim,3.0,387.0,0.0,0.015267175572519083,3
+Jsoup-52,Jsoup,TriCoCo,0.0,0.0,3.0,0.0,3
+Jsoup-52,Jsoup,"TriCoCo, tuned",0.0,76.0,3.0,0.0,3
+Jsoup-56,Jsoup,LFP-R,8.0,1.0,11.0,0.5714285714285714,19
+Jsoup-56,Jsoup,LFP-R-noname,0.0,0.0,19.0,0.0,19
+Jsoup-56,Jsoup,"location posterior, F1 decision",8.0,1.0,11.0,0.5714285714285714,19
+Jsoup-56,Jsoup,"reach posterior, threshold",14.0,1.0,5.0,0.8235294117647058,19
+Jsoup-56,Jsoup,"LFP-1, retrained",18.0,1.0,1.0,0.9473684210526315,19
+Jsoup-56,Jsoup,"LFP-1, 16 Dec",7.0,1.0,12.0,0.5185185185185185,19
+Jsoup-56,Jsoup,"LFP-1-noname, 16 Dec",7.0,0.0,12.0,0.5384615384615384,19
+Jsoup-56,Jsoup,direct,18.0,6.0,1.0,0.8372093023255814,19
+Jsoup-56,Jsoup,direct-noname,14.0,3.0,5.0,0.7777777777777778,19
+Jsoup-56,Jsoup,FPCC,7.0,0.0,12.0,0.5384615384615384,19
+Jsoup-56,Jsoup,all_pass,19.0,444.0,0.0,0.07883817427385892,19
+Jsoup-56,Jsoup,tech1,19.0,419.0,0.0,0.08315098468271334,19
+Jsoup-56,Jsoup,tech2,19.0,244.0,0.0,0.1347517730496454,19
+Jsoup-56,Jsoup,cov_sim,19.0,371.0,0.0,0.09290953545232274,19
+Jsoup-56,Jsoup,TriCoCo,10.0,0.0,9.0,0.6896551724137931,19
+Jsoup-56,Jsoup,"TriCoCo, tuned",19.0,20.0,0.0,0.6551724137931034,19
+Jsoup-57,Jsoup,LFP-R,1.0,0.0,0.0,1.0,1
+Jsoup-57,Jsoup,LFP-R-noname,1.0,0.0,0.0,1.0,1
+Jsoup-57,Jsoup,"location posterior, F1 decision",1.0,0.0,0.0,1.0,1
+Jsoup-57,Jsoup,"reach posterior, threshold",1.0,0.0,0.0,1.0,1
+Jsoup-57,Jsoup,"LFP-1, retrained",1.0,273.0,0.0,0.007272727272727273,1
+Jsoup-57,Jsoup,"LFP-1, 16 Dec",1.0,79.0,0.0,0.024691358024691357,1
+Jsoup-57,Jsoup,"LFP-1-noname, 16 Dec",1.0,72.0,0.0,0.02702702702702703,1
+Jsoup-57,Jsoup,direct,1.0,228.0,0.0,0.008695652173913044,1
+Jsoup-57,Jsoup,direct-noname,1.0,200.0,0.0,0.009900990099009901,1
+Jsoup-57,Jsoup,FPCC,1.0,82.0,0.0,0.023809523809523808,1
+Jsoup-57,Jsoup,all_pass,1.0,470.0,0.0,0.00423728813559322,1
+Jsoup-57,Jsoup,tech1,1.0,435.0,0.0,0.004576659038901602,1
+Jsoup-57,Jsoup,tech2,1.0,261.0,0.0,0.0076045627376425855,1
+Jsoup-57,Jsoup,cov_sim,1.0,390.0,0.0,0.00510204081632653,1
+Jsoup-57,Jsoup,TriCoCo,0.0,4.0,1.0,0.0,1
+Jsoup-57,Jsoup,"TriCoCo, tuned",1.0,14.0,0.0,0.125,1
+Jsoup-58,Jsoup,LFP-R,1.0,0.0,0.0,1.0,1
+Jsoup-58,Jsoup,LFP-R-noname,1.0,0.0,0.0,1.0,1
+Jsoup-58,Jsoup,"location posterior, F1 decision",1.0,0.0,0.0,1.0,1
+Jsoup-58,Jsoup,"reach posterior, threshold",1.0,0.0,0.0,1.0,1
+Jsoup-58,Jsoup,"LFP-1, retrained",1.0,0.0,0.0,1.0,1
+Jsoup-58,Jsoup,"LFP-1, 16 Dec",1.0,0.0,0.0,1.0,1
+Jsoup-58,Jsoup,"LFP-1-noname, 16 Dec",1.0,21.0,0.0,0.08695652173913043,1
+Jsoup-58,Jsoup,direct,1.0,27.0,0.0,0.06896551724137931,1
+Jsoup-58,Jsoup,direct-noname,1.0,108.0,0.0,0.01818181818181818,1
+Jsoup-58,Jsoup,FPCC,1.0,20.0,0.0,0.09090909090909091,1
+Jsoup-58,Jsoup,all_pass,1.0,469.0,0.0,0.004246284501061571,1
+Jsoup-58,Jsoup,tech1,1.0,440.0,0.0,0.004524886877828055,1
+Jsoup-58,Jsoup,tech2,1.0,264.0,0.0,0.007518796992481203,1
+Jsoup-58,Jsoup,cov_sim,1.0,394.0,0.0,0.005050505050505051,1
+Jsoup-58,Jsoup,TriCoCo,1.0,20.0,0.0,0.09090909090909091,1
+Jsoup-58,Jsoup,"TriCoCo, tuned",1.0,50.0,0.0,0.038461538461538464,1
+Jsoup-6,Jsoup,LFP-R,13.0,165.0,0.0,0.13612565445026178,13
+Jsoup-6,Jsoup,LFP-R-noname,13.0,0.0,0.0,1.0,13
+Jsoup-6,Jsoup,"location posterior, F1 decision",13.0,0.0,0.0,1.0,13
+Jsoup-6,Jsoup,"reach posterior, threshold",13.0,165.0,0.0,0.13612565445026178,13
+Jsoup-6,Jsoup,"LFP-1, retrained",13.0,165.0,0.0,0.13612565445026178,13
+Jsoup-6,Jsoup,"LFP-1, 16 Dec",13.0,165.0,0.0,0.13612565445026178,13
+Jsoup-6,Jsoup,"LFP-1-noname, 16 Dec",13.0,162.0,0.0,0.13829787234042554,13
+Jsoup-6,Jsoup,direct,13.0,162.0,0.0,0.13829787234042554,13
+Jsoup-6,Jsoup,direct-noname,13.0,162.0,0.0,0.13829787234042554,13
+Jsoup-6,Jsoup,FPCC,13.0,0.0,0.0,1.0,13
+Jsoup-6,Jsoup,all_pass,13.0,171.0,0.0,0.1319796954314721,13
+Jsoup-6,Jsoup,tech1,13.0,2.0,0.0,0.9285714285714286,13
+Jsoup-6,Jsoup,tech2,9.0,0.0,4.0,0.8181818181818182,13
+Jsoup-6,Jsoup,cov_sim,13.0,165.0,0.0,0.13612565445026178,13
+Jsoup-6,Jsoup,TriCoCo,5.0,0.0,8.0,0.5555555555555556,13
+Jsoup-6,Jsoup,"TriCoCo, tuned",5.0,0.0,8.0,0.5555555555555556,13
+Jsoup-61,Jsoup,LFP-R,27.0,0.0,0.0,1.0,27
+Jsoup-61,Jsoup,LFP-R-noname,26.0,317.0,1.0,0.14054054054054055,27
+Jsoup-61,Jsoup,"location posterior, F1 decision",27.0,0.0,0.0,1.0,27
+Jsoup-61,Jsoup,"reach posterior, threshold",27.0,206.0,0.0,0.2076923076923077,27
+Jsoup-61,Jsoup,"LFP-1, retrained",27.0,84.0,0.0,0.391304347826087,27
+Jsoup-61,Jsoup,"LFP-1, 16 Dec",27.0,102.0,0.0,0.34615384615384615,27
+Jsoup-61,Jsoup,"LFP-1-noname, 16 Dec",27.0,276.0,0.0,0.16363636363636364,27
+Jsoup-61,Jsoup,direct,26.0,84.0,1.0,0.3795620437956204,27
+Jsoup-61,Jsoup,direct-noname,26.0,266.0,1.0,0.16300940438871472,27
+Jsoup-61,Jsoup,FPCC,27.0,76.0,0.0,0.4153846153846154,27
+Jsoup-61,Jsoup,all_pass,27.0,457.0,0.0,0.10567514677103718,27
+Jsoup-61,Jsoup,tech1,27.0,423.0,0.0,0.11320754716981132,27
+Jsoup-61,Jsoup,tech2,26.0,244.0,1.0,0.1750841750841751,27
+Jsoup-61,Jsoup,cov_sim,26.0,376.0,1.0,0.12121212121212122,27
+Jsoup-61,Jsoup,TriCoCo,2.0,0.0,25.0,0.13793103448275862,27
+Jsoup-61,Jsoup,"TriCoCo, tuned",2.0,0.0,25.0,0.13793103448275862,27
+Jsoup-62,Jsoup,LFP-R,82.0,283.0,0.0,0.3668903803131991,82
+Jsoup-62,Jsoup,LFP-R-noname,82.0,201.0,0.0,0.44931506849315067,82
+Jsoup-62,Jsoup,"location posterior, F1 decision",82.0,25.0,0.0,0.8677248677248677,82
+Jsoup-62,Jsoup,"reach posterior, threshold",82.0,251.0,0.0,0.39518072289156625,82
+Jsoup-62,Jsoup,"LFP-1, retrained",82.0,154.0,0.0,0.5157232704402516,82
+Jsoup-62,Jsoup,"LFP-1, 16 Dec",20.0,5.0,62.0,0.37383177570093457,82
+Jsoup-62,Jsoup,"LFP-1-noname, 16 Dec",63.0,18.0,19.0,0.7730061349693251,82
+Jsoup-62,Jsoup,direct,82.0,277.0,0.0,0.37188208616780044,82
+Jsoup-62,Jsoup,direct-noname,78.0,170.0,4.0,0.4727272727272727,82
+Jsoup-62,Jsoup,FPCC,10.0,4.0,72.0,0.20833333333333334,82
+Jsoup-62,Jsoup,all_pass,82.0,384.0,0.0,0.29927007299270075,82
+Jsoup-62,Jsoup,tech1,82.0,366.0,0.0,0.30943396226415093,82
+Jsoup-62,Jsoup,tech2,81.0,188.0,1.0,0.46153846153846156,82
+Jsoup-62,Jsoup,cov_sim,82.0,328.0,0.0,0.3333333333333333,82
+Jsoup-62,Jsoup,TriCoCo,8.0,0.0,74.0,0.17777777777777778,82
+Jsoup-62,Jsoup,"TriCoCo, tuned",21.0,3.0,61.0,0.39622641509433965,82
+Jsoup-63,Jsoup,LFP-R,3.0,0.0,421.0,0.01405152224824356,424
+Jsoup-63,Jsoup,LFP-R-noname,396.0,0.0,28.0,0.9658536585365853,424
+Jsoup-63,Jsoup,"location posterior, F1 decision",3.0,0.0,421.0,0.01405152224824356,424
+Jsoup-63,Jsoup,"reach posterior, threshold",267.0,0.0,157.0,0.7727930535455861,424
+Jsoup-63,Jsoup,"LFP-1, retrained",263.0,0.0,161.0,0.7656477438136827,424
+Jsoup-63,Jsoup,"LFP-1, 16 Dec",15.0,0.0,409.0,0.0683371298405467,424
+Jsoup-63,Jsoup,"LFP-1-noname, 16 Dec",318.0,0.0,106.0,0.8571428571428571,424
+Jsoup-63,Jsoup,direct,295.0,0.0,129.0,0.8205841446453408,424
+Jsoup-63,Jsoup,direct-noname,11.0,0.0,413.0,0.05057471264367816,424
+Jsoup-63,Jsoup,FPCC,34.0,0.0,390.0,0.14847161572052403,424
+Jsoup-63,Jsoup,all_pass,424.0,66.0,0.0,0.9277899343544858,424
+Jsoup-63,Jsoup,tech1,423.0,34.0,1.0,0.960272417707151,424
+Jsoup-63,Jsoup,tech2,275.0,0.0,149.0,0.7868383404864091,424
+Jsoup-63,Jsoup,cov_sim,415.0,0.0,9.0,0.9892729439809297,424
+Jsoup-63,Jsoup,TriCoCo,2.0,0.0,422.0,0.009389671361502348,424
+Jsoup-63,Jsoup,"TriCoCo, tuned",5.0,0.0,419.0,0.023310023310023312,424
+Jsoup-64,Jsoup,LFP-R,15.0,386.0,0.0,0.07211538461538461,15
+Jsoup-64,Jsoup,LFP-R-noname,15.0,13.0,0.0,0.6976744186046512,15
+Jsoup-64,Jsoup,"location posterior, F1 decision",15.0,1.0,0.0,0.967741935483871,15
+Jsoup-64,Jsoup,"reach posterior, threshold",15.0,360.0,0.0,0.07692307692307693,15
+Jsoup-64,Jsoup,"LFP-1, retrained",15.0,93.0,0.0,0.24390243902439024,15
+Jsoup-64,Jsoup,"LFP-1, 16 Dec",15.0,14.0,0.0,0.6818181818181818,15
+Jsoup-64,Jsoup,"LFP-1-noname, 16 Dec",15.0,12.0,0.0,0.7142857142857143,15
+Jsoup-64,Jsoup,direct,15.0,207.0,0.0,0.12658227848101267,15
+Jsoup-64,Jsoup,direct-noname,15.0,172.0,0.0,0.1485148514851485,15
+Jsoup-64,Jsoup,FPCC,15.0,1.0,0.0,0.967741935483871,15
+Jsoup-64,Jsoup,all_pass,15.0,459.0,0.0,0.06134969325153374,15
+Jsoup-64,Jsoup,tech1,15.0,439.0,0.0,0.06396588486140725,15
+Jsoup-64,Jsoup,tech2,15.0,258.0,0.0,0.10416666666666667,15
+Jsoup-64,Jsoup,cov_sim,15.0,403.0,0.0,0.06928406466512702,15
+Jsoup-64,Jsoup,TriCoCo,15.0,11.0,0.0,0.7317073170731707,15
+Jsoup-64,Jsoup,"TriCoCo, tuned",15.0,26.0,0.0,0.5357142857142857,15
+Jsoup-65,Jsoup,LFP-R,27.0,1.0,0.0,0.9818181818181818,27
+Jsoup-65,Jsoup,LFP-R-noname,27.0,0.0,0.0,1.0,27
+Jsoup-65,Jsoup,"location posterior, F1 decision",0.0,0.0,27.0,0.0,27
+Jsoup-65,Jsoup,"reach posterior, threshold",27.0,4.0,0.0,0.9310344827586207,27
+Jsoup-65,Jsoup,"LFP-1, retrained",27.0,4.0,0.0,0.9310344827586207,27
+Jsoup-65,Jsoup,"LFP-1, 16 Dec",15.0,0.0,12.0,0.7142857142857143,27
+Jsoup-65,Jsoup,"LFP-1-noname, 16 Dec",17.0,0.0,10.0,0.7727272727272727,27
+Jsoup-65,Jsoup,direct,27.0,1.0,0.0,0.9818181818181818,27
+Jsoup-65,Jsoup,direct-noname,18.0,0.0,9.0,0.8,27
+Jsoup-65,Jsoup,FPCC,3.0,0.0,24.0,0.2,27
+Jsoup-65,Jsoup,all_pass,27.0,479.0,0.0,0.10131332082551595,27
+Jsoup-65,Jsoup,tech1,27.0,465.0,0.0,0.10404624277456648,27
+Jsoup-65,Jsoup,tech2,27.0,269.0,0.0,0.16718266253869968,27
+Jsoup-65,Jsoup,cov_sim,27.0,402.0,0.0,0.11842105263157894,27
+Jsoup-65,Jsoup,TriCoCo,11.0,0.0,16.0,0.5789473684210527,27
+Jsoup-65,Jsoup,"TriCoCo, tuned",27.0,15.0,0.0,0.782608695652174,27
+Jsoup-66,Jsoup,LFP-R,4.0,0.0,451.0,0.017429193899782137,455
+Jsoup-66,Jsoup,LFP-R-noname,419.0,0.0,36.0,0.9588100686498856,455
+Jsoup-66,Jsoup,"location posterior, F1 decision",4.0,0.0,451.0,0.017429193899782137,455
+Jsoup-66,Jsoup,"reach posterior, threshold",4.0,0.0,451.0,0.017429193899782137,455
+Jsoup-66,Jsoup,"LFP-1, retrained",7.0,0.0,448.0,0.030303030303030304,455
+Jsoup-66,Jsoup,"LFP-1, 16 Dec",4.0,0.0,451.0,0.017429193899782137,455
+Jsoup-66,Jsoup,"LFP-1-noname, 16 Dec",17.0,0.0,438.0,0.07203389830508475,455
+Jsoup-66,Jsoup,direct,48.0,0.0,407.0,0.1908548707753479,455
+Jsoup-66,Jsoup,direct-noname,3.0,0.0,452.0,0.013100436681222707,455
+Jsoup-66,Jsoup,FPCC,4.0,0.0,451.0,0.017429193899782137,455
+Jsoup-66,Jsoup,all_pass,455.0,71.0,0.0,0.9276248725790011,455
+Jsoup-66,Jsoup,tech1,454.0,42.0,1.0,0.9547844374342797,455
+Jsoup-66,Jsoup,tech2,296.0,2.0,159.0,0.7861885790172642,455
+Jsoup-66,Jsoup,cov_sim,438.0,0.0,17.0,0.9809630459126539,455
+Jsoup-66,Jsoup,TriCoCo,12.0,0.0,443.0,0.05139186295503212,455
+Jsoup-66,Jsoup,"TriCoCo, tuned",38.0,1.0,417.0,0.15384615384615385,455
+Jsoup-68,Jsoup,LFP-R,389.0,0.0,0.0,1.0,389
+Jsoup-68,Jsoup,LFP-R-noname,389.0,0.0,0.0,1.0,389
+Jsoup-68,Jsoup,"location posterior, F1 decision",382.0,6.0,7.0,0.9832689832689833,389
+Jsoup-68,Jsoup,"reach posterior, threshold",389.0,0.0,0.0,1.0,389
+Jsoup-68,Jsoup,"LFP-1, retrained",388.0,50.0,1.0,0.9383313180169287,389
+Jsoup-68,Jsoup,"LFP-1, 16 Dec",378.0,33.0,11.0,0.945,389
+Jsoup-68,Jsoup,"LFP-1-noname, 16 Dec",378.0,18.0,11.0,0.9630573248407643,389
+Jsoup-68,Jsoup,direct,389.0,50.0,0.0,0.9396135265700483,389
+Jsoup-68,Jsoup,direct-noname,382.0,53.0,7.0,0.9271844660194175,389
+Jsoup-68,Jsoup,FPCC,296.0,6.0,93.0,0.8567293777134588,389
+Jsoup-68,Jsoup,all_pass,389.0,148.0,0.0,0.8401727861771058,389
+Jsoup-68,Jsoup,tech1,389.0,83.0,0.0,0.9036004645760743,389
+Jsoup-68,Jsoup,tech2,278.0,6.0,111.0,0.826151560178306,389
+Jsoup-68,Jsoup,cov_sim,389.0,67.0,0.0,0.9207100591715977,389
+Jsoup-68,Jsoup,TriCoCo,2.0,0.0,387.0,0.010230179028132993,389
+Jsoup-68,Jsoup,"TriCoCo, tuned",4.0,0.0,385.0,0.020356234096692113,389
+Jsoup-70,Jsoup,LFP-R,123.0,18.0,152.0,0.5913461538461539,275
+Jsoup-70,Jsoup,LFP-R-noname,244.0,129.0,31.0,0.7530864197530864,275
+Jsoup-70,Jsoup,"location posterior, F1 decision",121.0,18.0,154.0,0.5845410628019324,275
+Jsoup-70,Jsoup,"reach posterior, threshold",148.0,21.0,127.0,0.6666666666666666,275
+Jsoup-70,Jsoup,"LFP-1, retrained",242.0,115.0,33.0,0.7658227848101266,275
+Jsoup-70,Jsoup,"LFP-1, 16 Dec",156.0,38.0,119.0,0.6652452025586354,275
+Jsoup-70,Jsoup,"LFP-1-noname, 16 Dec",100.0,58.0,175.0,0.4618937644341801,275
+Jsoup-70,Jsoup,direct,150.0,28.0,125.0,0.6622516556291391,275
+Jsoup-70,Jsoup,direct-noname,248.0,154.0,27.0,0.7326440177252584,275
+Jsoup-70,Jsoup,FPCC,51.0,13.0,224.0,0.3008849557522124,275
+Jsoup-70,Jsoup,all_pass,275.0,281.0,0.0,0.6618531889290012,275
+Jsoup-70,Jsoup,tech1,275.0,228.0,0.0,0.7069408740359897,275
+Jsoup-70,Jsoup,tech2,215.0,87.0,60.0,0.7452339688041595,275
+Jsoup-70,Jsoup,cov_sim,269.0,196.0,6.0,0.727027027027027,275
+Jsoup-70,Jsoup,TriCoCo,24.0,10.0,251.0,0.1553398058252427,275
+Jsoup-70,Jsoup,"TriCoCo, tuned",51.0,16.0,224.0,0.2982456140350877,275
+Jsoup-73,Jsoup,LFP-R,4.0,0.0,0.0,1.0,4
+Jsoup-73,Jsoup,LFP-R-noname,4.0,0.0,0.0,1.0,4
+Jsoup-73,Jsoup,"location posterior, F1 decision",0.0,0.0,4.0,0.0,4
+Jsoup-73,Jsoup,"reach posterior, threshold",4.0,0.0,0.0,1.0,4
+Jsoup-73,Jsoup,"LFP-1, retrained",4.0,0.0,0.0,1.0,4
+Jsoup-73,Jsoup,"LFP-1, 16 Dec",4.0,0.0,0.0,1.0,4
+Jsoup-73,Jsoup,"LFP-1-noname, 16 Dec",4.0,0.0,0.0,1.0,4
+Jsoup-73,Jsoup,direct,4.0,0.0,0.0,1.0,4
+Jsoup-73,Jsoup,direct-noname,4.0,0.0,0.0,1.0,4
+Jsoup-73,Jsoup,FPCC,2.0,0.0,2.0,0.6666666666666666,4
+Jsoup-73,Jsoup,all_pass,4.0,0.0,0.0,1.0,4
+Jsoup-73,Jsoup,tech1,4.0,0.0,0.0,1.0,4
+Jsoup-73,Jsoup,tech2,3.0,0.0,1.0,0.8571428571428571,4
+Jsoup-73,Jsoup,cov_sim,3.0,0.0,1.0,0.8571428571428571,4
+Jsoup-73,Jsoup,TriCoCo,2.0,0.0,2.0,0.6666666666666666,4
+Jsoup-73,Jsoup,"TriCoCo, tuned",2.0,0.0,2.0,0.6666666666666666,4
+Jsoup-74,Jsoup,LFP-R,140.0,24.0,17.0,0.8722741433021807,157
+Jsoup-74,Jsoup,LFP-R-noname,17.0,19.0,140.0,0.17616580310880828,157
+Jsoup-74,Jsoup,"location posterior, F1 decision",122.0,20.0,35.0,0.8160535117056856,157
+Jsoup-74,Jsoup,"reach posterior, threshold",140.0,50.0,17.0,0.8069164265129684,157
+Jsoup-74,Jsoup,"LFP-1, retrained",124.0,50.0,33.0,0.7492447129909365,157
+Jsoup-74,Jsoup,"LFP-1, 16 Dec",17.0,14.0,140.0,0.18085106382978725,157
+Jsoup-74,Jsoup,"LFP-1-noname, 16 Dec",25.0,21.0,132.0,0.24630541871921183,157
+Jsoup-74,Jsoup,direct,148.0,140.0,9.0,0.6651685393258427,157
+Jsoup-74,Jsoup,direct-noname,18.0,18.0,139.0,0.18652849740932642,157
+Jsoup-74,Jsoup,FPCC,16.0,13.0,141.0,0.17204301075268819,157
+Jsoup-74,Jsoup,all_pass,157.0,407.0,0.0,0.435506241331484,157
+Jsoup-74,Jsoup,tech1,157.0,372.0,0.0,0.4577259475218659,157
+Jsoup-74,Jsoup,tech2,143.0,175.0,14.0,0.6021052631578947,157
+Jsoup-74,Jsoup,cov_sim,156.0,316.0,1.0,0.4960254372019078,157
+Jsoup-74,Jsoup,TriCoCo,5.0,1.0,152.0,0.06134969325153374,157
+Jsoup-74,Jsoup,"TriCoCo, tuned",5.0,1.0,152.0,0.06134969325153374,157
+Jsoup-75,Jsoup,LFP-R,79.0,331.0,1.0,0.3224489795918367,80
+Jsoup-75,Jsoup,LFP-R-noname,73.0,320.0,7.0,0.3086680761099366,80
+Jsoup-75,Jsoup,"location posterior, F1 decision",1.0,0.0,79.0,0.024691358024691357,80
+Jsoup-75,Jsoup,"reach posterior, threshold",78.0,293.0,2.0,0.3458980044345898,80
+Jsoup-75,Jsoup,"LFP-1, retrained",73.0,152.0,7.0,0.4786885245901639,80
+Jsoup-75,Jsoup,"LFP-1, 16 Dec",3.0,6.0,77.0,0.06741573033707865,80
+Jsoup-75,Jsoup,"LFP-1-noname, 16 Dec",12.0,12.0,68.0,0.23076923076923078,80
+Jsoup-75,Jsoup,direct,65.0,138.0,15.0,0.45936395759717313,80
+Jsoup-75,Jsoup,direct-noname,11.0,24.0,69.0,0.19130434782608696,80
+Jsoup-75,Jsoup,FPCC,3.0,4.0,77.0,0.06896551724137931,80
+Jsoup-75,Jsoup,all_pass,80.0,507.0,0.0,0.239880059970015,80
+Jsoup-75,Jsoup,tech1,80.0,463.0,0.0,0.2568218298555377,80
+Jsoup-75,Jsoup,tech2,71.0,255.0,9.0,0.3497536945812808,80
+Jsoup-75,Jsoup,cov_sim,73.0,420.0,7.0,0.2547993019197208,80
+Jsoup-75,Jsoup,TriCoCo,0.0,0.0,80.0,0.0,80
+Jsoup-75,Jsoup,"TriCoCo, tuned",3.0,22.0,77.0,0.05714285714285714,80
+Jsoup-77,Jsoup,LFP-R,13.0,0.0,0.0,1.0,13
+Jsoup-77,Jsoup,LFP-R-noname,13.0,0.0,0.0,1.0,13
+Jsoup-77,Jsoup,"location posterior, F1 decision",13.0,0.0,0.0,1.0,13
+Jsoup-77,Jsoup,"reach posterior, threshold",13.0,4.0,0.0,0.8666666666666667,13
+Jsoup-77,Jsoup,"LFP-1, retrained",13.0,5.0,0.0,0.8387096774193549,13
+Jsoup-77,Jsoup,"LFP-1, 16 Dec",13.0,0.0,0.0,1.0,13
+Jsoup-77,Jsoup,"LFP-1-noname, 16 Dec",13.0,4.0,0.0,0.8666666666666667,13
+Jsoup-77,Jsoup,direct,13.0,48.0,0.0,0.35135135135135137,13
+Jsoup-77,Jsoup,direct-noname,13.0,74.0,0.0,0.26,13
+Jsoup-77,Jsoup,FPCC,13.0,4.0,0.0,0.8666666666666667,13
+Jsoup-77,Jsoup,all_pass,13.0,573.0,0.0,0.04340567612687813,13
+Jsoup-77,Jsoup,tech1,13.0,542.0,0.0,0.045774647887323945,13
+Jsoup-77,Jsoup,tech2,13.0,320.0,0.0,0.07514450867052024,13
+Jsoup-77,Jsoup,cov_sim,13.0,498.0,0.0,0.04961832061068702,13
+Jsoup-77,Jsoup,TriCoCo,13.0,2.0,0.0,0.9285714285714286,13
+Jsoup-77,Jsoup,"TriCoCo, tuned",13.0,5.0,0.0,0.8387096774193549,13
+Jsoup-79,Jsoup,LFP-R,0.0,0.0,0.0,1.0,0
+Jsoup-79,Jsoup,LFP-R-noname,0.0,429.0,0.0,0.0,0
+Jsoup-79,Jsoup,"location posterior, F1 decision",0.0,0.0,0.0,1.0,0
+Jsoup-79,Jsoup,"reach posterior, threshold",0.0,79.0,0.0,0.0,0
+Jsoup-79,Jsoup,"LFP-1, retrained",0.0,454.0,0.0,0.0,0
+Jsoup-79,Jsoup,"LFP-1, 16 Dec",0.0,263.0,0.0,0.0,0
+Jsoup-79,Jsoup,"LFP-1-noname, 16 Dec",0.0,323.0,0.0,0.0,0
+Jsoup-79,Jsoup,direct,0.0,271.0,0.0,0.0,0
+Jsoup-79,Jsoup,direct-noname,0.0,284.0,0.0,0.0,0
+Jsoup-79,Jsoup,FPCC,0.0,237.0,0.0,0.0,0
+Jsoup-79,Jsoup,all_pass,0.0,600.0,0.0,0.0,0
+Jsoup-79,Jsoup,tech1,0.0,546.0,0.0,0.0,0
+Jsoup-79,Jsoup,tech2,0.0,328.0,0.0,0.0,0
+Jsoup-79,Jsoup,cov_sim,0.0,500.0,0.0,0.0,0
+Jsoup-79,Jsoup,TriCoCo,0.0,20.0,0.0,0.0,0
+Jsoup-79,Jsoup,"TriCoCo, tuned",0.0,20.0,0.0,0.0,0
+Jsoup-8,Jsoup,LFP-R,0.0,0.0,70.0,0.0,70
+Jsoup-8,Jsoup,LFP-R-noname,69.0,110.0,1.0,0.5542168674698795,70
+Jsoup-8,Jsoup,"location posterior, F1 decision",0.0,0.0,70.0,0.0,70
+Jsoup-8,Jsoup,"reach posterior, threshold",0.0,0.0,70.0,0.0,70
+Jsoup-8,Jsoup,"LFP-1, retrained",38.0,0.0,32.0,0.7037037037037037,70
+Jsoup-8,Jsoup,"LFP-1, 16 Dec",0.0,0.0,70.0,0.0,70
+Jsoup-8,Jsoup,"LFP-1-noname, 16 Dec",48.0,1.0,22.0,0.8067226890756303,70
+Jsoup-8,Jsoup,direct,67.0,0.0,3.0,0.9781021897810219,70
+Jsoup-8,Jsoup,direct-noname,48.0,0.0,22.0,0.8135593220338984,70
+Jsoup-8,Jsoup,FPCC,26.0,1.0,44.0,0.5360824742268041,70
+Jsoup-8,Jsoup,all_pass,70.0,114.0,0.0,0.5511811023622047,70
+Jsoup-8,Jsoup,tech1,70.0,114.0,0.0,0.5511811023622047,70
+Jsoup-8,Jsoup,tech2,57.0,54.0,13.0,0.6298342541436464,70
+Jsoup-8,Jsoup,cov_sim,68.0,111.0,2.0,0.5461847389558233,70
+Jsoup-8,Jsoup,TriCoCo,1.0,0.0,69.0,0.028169014084507043,70
+Jsoup-8,Jsoup,"TriCoCo, tuned",14.0,2.0,56.0,0.32558139534883723,70
+Jsoup-83,Jsoup,LFP-R,475.0,3.0,19.0,0.977366255144033,494
+Jsoup-83,Jsoup,LFP-R-noname,470.0,8.0,24.0,0.9670781893004116,494
+Jsoup-83,Jsoup,"location posterior, F1 decision",2.0,0.0,492.0,0.008064516129032258,494
+Jsoup-83,Jsoup,"reach posterior, threshold",476.0,4.0,18.0,0.9774127310061602,494
+Jsoup-83,Jsoup,"LFP-1, retrained",390.0,3.0,104.0,0.8793686583990981,494
+Jsoup-83,Jsoup,"LFP-1, 16 Dec",34.0,0.0,460.0,0.12878787878787878,494
+Jsoup-83,Jsoup,"LFP-1-noname, 16 Dec",200.0,3.0,294.0,0.5738880918220947,494
+Jsoup-83,Jsoup,direct,489.0,0.0,5.0,0.9949135300101729,494
+Jsoup-83,Jsoup,direct-noname,393.0,0.0,101.0,0.8861330326944757,494
+Jsoup-83,Jsoup,FPCC,116.0,0.0,378.0,0.380327868852459,494
+Jsoup-83,Jsoup,all_pass,494.0,118.0,0.0,0.8933092224231465,494
+Jsoup-83,Jsoup,tech1,494.0,72.0,0.0,0.9320754716981132,494
+Jsoup-83,Jsoup,tech2,336.0,4.0,158.0,0.8057553956834532,494
+Jsoup-83,Jsoup,cov_sim,494.0,17.0,0.0,0.9830845771144279,494
+Jsoup-83,Jsoup,TriCoCo,2.0,0.0,492.0,0.008064516129032258,494
+Jsoup-83,Jsoup,"TriCoCo, tuned",7.0,0.0,487.0,0.027944111776447105,494
+Jsoup-84,Jsoup,LFP-R,5.0,0.0,0.0,1.0,5
+Jsoup-84,Jsoup,LFP-R-noname,5.0,0.0,0.0,1.0,5
+Jsoup-84,Jsoup,"location posterior, F1 decision",5.0,0.0,0.0,1.0,5
+Jsoup-84,Jsoup,"reach posterior, threshold",5.0,0.0,0.0,1.0,5
+Jsoup-84,Jsoup,"LFP-1, retrained",5.0,0.0,0.0,1.0,5
+Jsoup-84,Jsoup,"LFP-1, 16 Dec",5.0,0.0,0.0,1.0,5
+Jsoup-84,Jsoup,"LFP-1-noname, 16 Dec",5.0,0.0,0.0,1.0,5
+Jsoup-84,Jsoup,direct,5.0,0.0,0.0,1.0,5
+Jsoup-84,Jsoup,direct-noname,5.0,0.0,0.0,1.0,5
+Jsoup-84,Jsoup,FPCC,3.0,0.0,2.0,0.75,5
+Jsoup-84,Jsoup,all_pass,5.0,0.0,0.0,1.0,5
+Jsoup-84,Jsoup,tech1,5.0,0.0,0.0,1.0,5
+Jsoup-84,Jsoup,tech2,3.0,0.0,2.0,0.75,5
+Jsoup-84,Jsoup,cov_sim,4.0,0.0,1.0,0.8888888888888888,5
+Jsoup-84,Jsoup,TriCoCo,0.0,0.0,5.0,0.0,5
+Jsoup-84,Jsoup,"TriCoCo, tuned",2.0,0.0,3.0,0.5714285714285714,5
+Jsoup-85,Jsoup,LFP-R,57.0,0.0,0.0,1.0,57
+Jsoup-85,Jsoup,LFP-R-noname,8.0,0.0,49.0,0.24615384615384617,57
+Jsoup-85,Jsoup,"location posterior, F1 decision",57.0,0.0,0.0,1.0,57
+Jsoup-85,Jsoup,"reach posterior, threshold",57.0,0.0,0.0,1.0,57
+Jsoup-85,Jsoup,"LFP-1, retrained",57.0,0.0,0.0,1.0,57
+Jsoup-85,Jsoup,"LFP-1, 16 Dec",57.0,0.0,0.0,1.0,57
+Jsoup-85,Jsoup,"LFP-1-noname, 16 Dec",57.0,0.0,0.0,1.0,57
+Jsoup-85,Jsoup,direct,57.0,62.0,0.0,0.6477272727272727,57
+Jsoup-85,Jsoup,direct-noname,57.0,0.0,0.0,1.0,57
+Jsoup-85,Jsoup,FPCC,57.0,0.0,0.0,1.0,57
+Jsoup-85,Jsoup,all_pass,57.0,565.0,0.0,0.16789396170839468,57
+Jsoup-85,Jsoup,tech1,57.0,62.0,0.0,0.6477272727272727,57
+Jsoup-85,Jsoup,tech2,57.0,15.0,0.0,0.8837209302325582,57
+Jsoup-85,Jsoup,cov_sim,57.0,0.0,0.0,1.0,57
+Jsoup-85,Jsoup,TriCoCo,8.0,0.0,49.0,0.24615384615384617,57
+Jsoup-85,Jsoup,"TriCoCo, tuned",8.0,0.0,49.0,0.24615384615384617,57
+Jsoup-86,Jsoup,LFP-R,6.0,16.0,0.0,0.42857142857142855,6
+Jsoup-86,Jsoup,LFP-R-noname,6.0,0.0,0.0,1.0,6
+Jsoup-86,Jsoup,"location posterior, F1 decision",5.0,1.0,1.0,0.8333333333333334,6
+Jsoup-86,Jsoup,"reach posterior, threshold",6.0,17.0,0.0,0.41379310344827586,6
+Jsoup-86,Jsoup,"LFP-1, retrained",6.0,19.0,0.0,0.3870967741935484,6
+Jsoup-86,Jsoup,"LFP-1, 16 Dec",6.0,14.0,0.0,0.46153846153846156,6
+Jsoup-86,Jsoup,"LFP-1-noname, 16 Dec",6.0,11.0,0.0,0.5217391304347826,6
+Jsoup-86,Jsoup,direct,6.0,458.0,0.0,0.02553191489361702,6
+Jsoup-86,Jsoup,direct-noname,6.0,46.0,0.0,0.20689655172413793,6
+Jsoup-86,Jsoup,FPCC,6.0,2.0,0.0,0.8571428571428571,6
+Jsoup-86,Jsoup,all_pass,6.0,603.0,0.0,0.01951219512195122,6
+Jsoup-86,Jsoup,tech1,6.0,544.0,0.0,0.02158273381294964,6
+Jsoup-86,Jsoup,tech2,6.0,324.0,0.0,0.03571428571428571,6
+Jsoup-86,Jsoup,cov_sim,6.0,511.0,0.0,0.022944550669216062,6
+Jsoup-86,Jsoup,TriCoCo,6.0,0.0,0.0,1.0,6
+Jsoup-86,Jsoup,"TriCoCo, tuned",6.0,26.0,0.0,0.3157894736842105,6
+Jsoup-87,Jsoup,LFP-R,446.0,39.0,4.0,0.9540106951871657,450
+Jsoup-87,Jsoup,LFP-R-noname,422.0,42.0,28.0,0.9234135667396062,450
+Jsoup-87,Jsoup,"location posterior, F1 decision",170.0,3.0,280.0,0.5457463884430177,450
+Jsoup-87,Jsoup,"reach posterior, threshold",447.0,40.0,3.0,0.9541088580576307,450
+Jsoup-87,Jsoup,"LFP-1, retrained",191.0,14.0,259.0,0.583206106870229,450
+Jsoup-87,Jsoup,"LFP-1, 16 Dec",24.0,1.0,426.0,0.10105263157894737,450
+Jsoup-87,Jsoup,"LFP-1-noname, 16 Dec",87.0,9.0,363.0,0.31868131868131866,450
+Jsoup-87,Jsoup,direct,449.0,47.0,1.0,0.9492600422832981,450
+Jsoup-87,Jsoup,direct-noname,187.0,7.0,263.0,0.5807453416149069,450
+Jsoup-87,Jsoup,FPCC,3.0,0.0,447.0,0.013245033112582781,450
+Jsoup-87,Jsoup,all_pass,450.0,185.0,0.0,0.8294930875576036,450
+Jsoup-87,Jsoup,tech1,450.0,144.0,0.0,0.8620689655172413,450
+Jsoup-87,Jsoup,tech2,330.0,27.0,120.0,0.8178438661710037,450
+Jsoup-87,Jsoup,cov_sim,450.0,67.0,0.0,0.9307135470527405,450
+Jsoup-87,Jsoup,TriCoCo,2.0,0.0,448.0,0.008849557522123894,450
+Jsoup-87,Jsoup,"TriCoCo, tuned",18.0,4.0,432.0,0.07627118644067797,450
+Jsoup-88,Jsoup,LFP-R,38.0,478.0,0.0,0.1371841155234657,38
+Jsoup-88,Jsoup,LFP-R-noname,36.0,468.0,2.0,0.13284132841328414,38
+Jsoup-88,Jsoup,"location posterior, F1 decision",38.0,12.0,0.0,0.8636363636363636,38
+Jsoup-88,Jsoup,"reach posterior, threshold",38.0,426.0,0.0,0.15139442231075698,38
+Jsoup-88,Jsoup,"LFP-1, retrained",36.0,293.0,2.0,0.19618528610354224,38
+Jsoup-88,Jsoup,"LFP-1, 16 Dec",34.0,22.0,4.0,0.723404255319149,38
+Jsoup-88,Jsoup,"LFP-1-noname, 16 Dec",23.0,63.0,15.0,0.3709677419354839,38
+Jsoup-88,Jsoup,direct,35.0,266.0,3.0,0.20648967551622419,38
+Jsoup-88,Jsoup,direct-noname,29.0,100.0,9.0,0.3473053892215569,38
+Jsoup-88,Jsoup,FPCC,7.0,26.0,31.0,0.19718309859154928,38
+Jsoup-88,Jsoup,all_pass,38.0,590.0,0.0,0.11411411411411411,38
+Jsoup-88,Jsoup,tech1,38.0,520.0,0.0,0.12751677852348994,38
+Jsoup-88,Jsoup,tech2,26.0,309.0,12.0,0.13941018766756033,38
+Jsoup-88,Jsoup,cov_sim,34.0,485.0,4.0,0.12208258527827648,38
+Jsoup-88,Jsoup,TriCoCo,6.0,55.0,32.0,0.12121212121212122,38
+Jsoup-88,Jsoup,"TriCoCo, tuned",9.0,86.0,29.0,0.13533834586466165,38
+Jsoup-89,Jsoup,LFP-R,1.0,1.0,13.0,0.125,14
+Jsoup-89,Jsoup,LFP-R-noname,1.0,2.0,13.0,0.11764705882352941,14
+Jsoup-89,Jsoup,"location posterior, F1 decision",1.0,1.0,13.0,0.125,14
+Jsoup-89,Jsoup,"reach posterior, threshold",1.0,2.0,13.0,0.11764705882352941,14
+Jsoup-89,Jsoup,"LFP-1, retrained",1.0,2.0,13.0,0.11764705882352941,14
+Jsoup-89,Jsoup,"LFP-1, 16 Dec",1.0,2.0,13.0,0.11764705882352941,14
+Jsoup-89,Jsoup,"LFP-1-noname, 16 Dec",1.0,2.0,13.0,0.11764705882352941,14
+Jsoup-89,Jsoup,direct,14.0,7.0,0.0,0.8,14
+Jsoup-89,Jsoup,direct-noname,14.0,2.0,0.0,0.9333333333333333,14
+Jsoup-89,Jsoup,FPCC,1.0,2.0,13.0,0.11764705882352941,14
+Jsoup-89,Jsoup,all_pass,14.0,615.0,0.0,0.04354587869362364,14
+Jsoup-89,Jsoup,tech1,14.0,107.0,0.0,0.2074074074074074,14
+Jsoup-89,Jsoup,tech2,14.0,59.0,0.0,0.3218390804597701,14
+Jsoup-89,Jsoup,cov_sim,14.0,45.0,0.0,0.3835616438356164,14
+Jsoup-89,Jsoup,TriCoCo,1.0,2.0,13.0,0.11764705882352941,14
+Jsoup-89,Jsoup,"TriCoCo, tuned",1.0,9.0,13.0,0.08333333333333333,14
+Jsoup-9,Jsoup,LFP-R,183.0,0.0,0.0,1.0,183
+Jsoup-9,Jsoup,LFP-R-noname,183.0,0.0,0.0,1.0,183
+Jsoup-9,Jsoup,"location posterior, F1 decision",15.0,0.0,168.0,0.15151515151515152,183
+Jsoup-9,Jsoup,"reach posterior, threshold",183.0,0.0,0.0,1.0,183
+Jsoup-9,Jsoup,"LFP-1, retrained",17.0,0.0,166.0,0.17,183
+Jsoup-9,Jsoup,"LFP-1, 16 Dec",17.0,0.0,166.0,0.17,183
+Jsoup-9,Jsoup,"LFP-1-noname, 16 Dec",183.0,0.0,0.0,1.0,183
+Jsoup-9,Jsoup,direct,179.0,0.0,4.0,0.988950276243094,183
+Jsoup-9,Jsoup,direct-noname,17.0,0.0,166.0,0.17,183
+Jsoup-9,Jsoup,FPCC,15.0,0.0,168.0,0.15151515151515152,183
+Jsoup-9,Jsoup,all_pass,183.0,5.0,0.0,0.9865229110512129,183
+Jsoup-9,Jsoup,tech1,17.0,0.0,166.0,0.17,183
+Jsoup-9,Jsoup,tech2,11.0,0.0,172.0,0.1134020618556701,183
+Jsoup-9,Jsoup,cov_sim,183.0,0.0,0.0,1.0,183
+Jsoup-9,Jsoup,TriCoCo,5.0,0.0,178.0,0.05319148936170213,183
+Jsoup-9,Jsoup,"TriCoCo, tuned",5.0,0.0,178.0,0.05319148936170213,183
+Jsoup-92,Jsoup,LFP-R,310.0,203.0,33.0,0.7242990654205608,343
+Jsoup-92,Jsoup,LFP-R-noname,312.0,122.0,31.0,0.803088803088803,343
+Jsoup-92,Jsoup,"location posterior, F1 decision",310.0,196.0,33.0,0.7302709069493521,343
+Jsoup-92,Jsoup,"reach posterior, threshold",314.0,212.0,29.0,0.7226697353279632,343
+Jsoup-92,Jsoup,"LFP-1, retrained",316.0,153.0,27.0,0.7783251231527094,343
+Jsoup-92,Jsoup,"LFP-1, 16 Dec",83.0,13.0,260.0,0.37813211845102507,343
+Jsoup-92,Jsoup,"LFP-1-noname, 16 Dec",106.0,27.0,237.0,0.44537815126050423,343
+Jsoup-92,Jsoup,direct,320.0,213.0,23.0,0.730593607305936,343
+Jsoup-92,Jsoup,direct-noname,226.0,17.0,117.0,0.7713310580204779,343
+Jsoup-92,Jsoup,FPCC,17.0,12.0,326.0,0.0913978494623656,343
+Jsoup-92,Jsoup,all_pass,343.0,315.0,0.0,0.6853146853146853,343
+Jsoup-92,Jsoup,tech1,343.0,265.0,0.0,0.7213459516298633,343
+Jsoup-92,Jsoup,tech2,264.0,101.0,79.0,0.7457627118644068,343
+Jsoup-92,Jsoup,cov_sim,314.0,213.0,29.0,0.7218390804597701,343
+Jsoup-92,Jsoup,TriCoCo,10.0,12.0,333.0,0.0547945205479452,343
+Jsoup-92,Jsoup,"TriCoCo, tuned",16.0,12.0,327.0,0.0862533692722372,343
