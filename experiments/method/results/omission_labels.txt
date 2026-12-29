@@ -1,0 +1,18 @@
+Agreement of the rule with the manual labels, omission bugs of Defects4J v1.2
+
+|                    |    both |    next |   previous |
+|:-------------------|--------:|--------:|-----------:|
+| bugs               | 113     | 113     |    113     |
+| share_common_line  |   0.938 |   0.885 |      0.593 |
+| cc_f1_mean         |   0.9   |   0.833 |      0.773 |
+| cc_f1_median       |   1     |   1     |      1     |
+| cc_f1_ge_09        |   0.832 |   0.743 |      0.673 |
+| both_ranked        | 113     | 112     |    109     |
+| rank_same          |   0.867 |   0.85  |      0.575 |
+| rank_factor_le_1_5 |   0.912 |   0.876 |      0.646 |
+| median_rank_rule   |  14     |  15.5   |     42.5   |
+| median_rank_manual |  15     |  15     |     15     |
+| lines              |   2.699 |   1.522 |      1.522 |
+| lines_manual       |   3.009 |   3.009 |      3.009 |
+
+no label by the rule (0): []
