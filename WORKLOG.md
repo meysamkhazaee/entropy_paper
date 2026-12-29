@@ -19,7 +19,7 @@ without CC labels on the target bug. Task 2 is fault localization (FL): rank the
 | EFL of the thesis (n-gram cross-entropy + clustering) | On Siemens about as good as "every passing test is CC"; order information does not help CC detection |
 | FPCC (coverage-based fault posterior, label-free) | Better than TriCoCo on our traces (v1.2 test); no FL gain |
 | Flaky tests (sequence models) | Beats published baselines in part, never beats the stack trace |
-| **LFP-R (revised LFP)**, current method | On V3-new better than TriCoCo, FPCC, a direct classifier (CC) and Ochiai (FL); gain over LFP and CC detection without names not confirmed (3.21, 3.22) |
+| **LFP-R (revised LFP)**, current method | On V3-new better than TriCoCo, FPCC, a direct classifier (CC) and Ochiai (FL); gain over LFP and CC detection without names not confirmed (3.21, 3.22). On 70 omission bugs (3.23) also better than LFP in ranking, not in CC detection |
 | **LFP (learned fault posterior)**, first version | Confirmed on the fresh set (3.6) and on the v1.2 test bugs (3.18): better than TriCoCo and FPCC in per-bug CC F1 and better than Ochiai in FL, also without names. Pooled F1 is best on v1.2 test but below simple baselines on the fresh set. On Python bugs (3.20) LFP holds in all three hypotheses; without names only the ranking gain holds |
 
 **Working rules of the owner**
@@ -38,6 +38,7 @@ without CC labels on the target bug. Task 2 is fault localization (FL): rank the
 | Fresh: Defects4J v2 | 229 (171 eligible) | **used once** for LFP on 2026-12-16, rules in `paper/preregistration_fresh.md`; a further method needs other held-out data | `work/d4j_v2`, `work/method/features_fresh` |
 | BugsInPy (Python) | 231 traced (198 eligible) | **used once** for LFP on 2026-12-21, rules in `paper/preregistration_bugsinpy.md` | `work/bugsinpy`, `work/method/features_bugsinpy` |
 | V3-new: Defects4J, 4 further projects | 237 traced (155 eligible) | **used once** for LFP-R on 2026-12-24, rules in `paper/preregistration_v3new.md`; all sets are now used | `work/d4j_v3`, `work/method/features_v3new` |
+| Omission bugs: excluded from V3-new (70) and V2-fresh (56) | 126 | **used once** for LFP-R on 2026-12-29, rules in `paper/preregistration_omission.md` | `work/method/features_omission`, `work/method/lfpx/omission` |
 | Flaky tests (IDoFT) | ID: 27 test fixes; OD: 19 test fixes | secondary study, **used** | `work/flaky` |
 
 `work/` and `docs/` are gitignored: a fresh clone has the code, protocols and summary tables, not the traces.
@@ -461,6 +462,28 @@ TriCoCo finished on all 155. Models and hypotheses at 5e6b7d4, results at 8cc253
 - Read with 3.20: CC detection without names has now failed to beat TriCoCo on two held-out sets in a row. The paper says so in abstract and conclusion.
 - Infrastructure: `lfpx_eval.py build` hung for almost three hours (worker replacement in ProcessPoolExecutor); replaced by a multiprocessing pool. No method was touched.
 
+### 3.23 Frozen LFP-R on omission faults (29 Dec), hypotheses in `paper/preregistration_omission.md`, run once: five of seven hold
+Bugs excluded from V3-new and V2-fresh because the fix only adds code. Label rule: executable lines next to the insertion in the same method (`om_labels.py`),
+checked against the manual labels of v1.2 (`results/omission_labels.txt`). Same frozen models, `om_eval.py`, `results/omission/summary.md`. TriCoCo finished on all 126 bugs.
+
+| Set | Method | CC F1 per bug | median rank | Top-1 |
+|---|---|---|---|---|
+| Primary, V3-new, 70 bugs (67 with CC tests) | **LFP-R** | **0.471** | **6.5** | **16** |
+| | LFP-R-noname | 0.422 | 13.5 | 14 |
+| | LFP-1 retrained | 0.407 | 19.8 | 4 |
+| | direct classifier | 0.406 | | |
+| | FPCC / TriCoCo | 0.284 / 0.232 | | |
+| | Ochiai | | 29.5 | 2 |
+| Secondary, V2-fresh, 56 bugs (55 ranked) | **LFP-R** | **0.644** | 12 | 9 |
+| | LFP-1 retrained / direct | 0.549 / 0.481 | 14 / - | 5 / - |
+| | FPCC / TriCoCo / Ochiai | 0.406 / 0.308 / - | - / - / 29.5 | - / - / 4 |
+
+- Hold (primary set, Holm): F1 vs TriCoCo (+0.239) and FPCC (+0.187); rank vs Ochiai (x0.41) and vs LFP-1 retrained (x0.58); LFP-R-noname rank vs Ochiai (x0.57).
+- Do **not** hold: F1 vs the direct classifier (+0.065, p 0.32) and vs LFP-1 retrained (+0.064, p 0.28). So the gain of LFP-R over LFP-1 is confirmed for ranking, not for CC detection.
+- Secondary set (training data contains other bugs of these projects): the same, and the direct classifier is beaten too (+0.163, Holm p 0.005); LFP-1 in F1 again not (p 0.13).
+- 70 bugs instead of the 71 announced: the test for whole members was extended to annotations before the registration, but the number in the text was the older one (JacksonDatabind-20).
+- Still outside: 11 bugs of V3-new and 1 of V2-fresh whose fix adds only whole members, one without inserted code, one without a failing test; all of BugsInPy's omission faults (no manual labels to check the rule on Python).
+
 ## 4. Running things
 
 - Python: `work/method/.venv/bin/python`, run from `experiments/method/`.
@@ -545,3 +568,4 @@ TriCoCo finished on all 155. Models and hypotheses at 5e6b7d4, results at 8cc253
 | 2026-12-24 | Replication package extended with LFP-R and V3-new | `lfpx_repro.py` recomputes LFP-R, LFP-R-noname and the retrained LFP from the trace features: identical on all 155 bugs. The direct classifier is not shipped, only its per-bug results. Not published |
 | 2026-12-24 | All three archives rebuilt (1085 bugs) and tested in a new folder | `reproduce.sh quick` and `v3new`: identical results on V3-new. `fresh`, `v12`, `python` and `train` not repeated after this rebuild. Not published |
 | 2026-12-29 | Omission faults: label rule, bugs and seven hypotheses fixed before any run | Bugs excluded so far because the fix only adds code. Rule (executable lines next to the insertion, `om_labels.py`) agrees with the manual labels of v1.2: 113 bugs, common line 94 %, CC F1 0.90 mean / 1 median, same Ochiai rank 87 %. `paper/preregistration_omission.md`, `om_eval.py` |
+| 2026-12-29 | LFP-R evaluated once on omission faults | **five of seven hypotheses hold**; 3.23, `results/omission/`. Not yet in the paper |

@@ -1,0 +1,141 @@
+set,bug,status
+fresh,Cli-16,ok
+fresh,Cli-17,ok
+fresh,Cli-21,ok
+fresh,Cli-35,ok
+fresh,Cli-5,ok
+fresh,Closure-135,ok
+fresh,Closure-142,ok
+fresh,Closure-143,no label: no inserted code
+fresh,Closure-145,ok
+fresh,Closure-151,ok
+fresh,Closure-161,ok
+fresh,Closure-164,ok
+fresh,Closure-166,ok
+fresh,Closure-172,ok
+fresh,Codec-12,ok
+fresh,Codec-5,ok
+fresh,Compress-1,ok
+fresh,Compress-11,ok
+fresh,Compress-13,ok
+fresh,Compress-18,ok
+fresh,Compress-25,ok
+fresh,Compress-26,ok
+fresh,Compress-29,ok
+fresh,Compress-3,ok
+fresh,Compress-30,ok
+fresh,Compress-33,ok
+fresh,Compress-36,ok
+fresh,Compress-44,ok
+fresh,Csv-10,ok
+fresh,Csv-2,ok
+fresh,Csv-3,ok
+fresh,Csv-5,ok
+fresh,Csv-6,ok
+fresh,Csv-7,ok
+fresh,Csv-9,ok
+fresh,Gson-1,ok
+fresh,Gson-11,ok
+fresh,Gson-12,ok
+fresh,Gson-14,ok
+fresh,Gson-16,ok
+fresh,Gson-18,ok
+fresh,Gson-5,ok
+fresh,Gson-6,ok
+fresh,Gson-8,ok
+fresh,JacksonCore-11,ok
+fresh,JacksonCore-13,no label: whole member
+fresh,JacksonCore-15,ok
+fresh,JacksonCore-19,ok
+fresh,JacksonCore-21,ok
+fresh,JacksonCore-23,ok
+fresh,JacksonCore-26,ok
+fresh,JacksonCore-3,ok
+fresh,JacksonCore-7,ok
+fresh,JacksonCore-9,ok
+fresh,JxPath-14,ok
+fresh,JxPath-2,ok
+fresh,JxPath-3,ok
+fresh,JxPath-8,ok
+v3new,Collections-1,ok
+v3new,Collections-10,no label: whole member
+v3new,Collections-11,no label: whole member
+v3new,Collections-18,no failing test
+v3new,Collections-24,ok
+v3new,Collections-27,no label: whole member
+v3new,Collections-28,no label: whole member
+v3new,JacksonDatabind-1,ok
+v3new,JacksonDatabind-104,ok
+v3new,JacksonDatabind-106,ok
+v3new,JacksonDatabind-109,ok
+v3new,JacksonDatabind-13,ok
+v3new,JacksonDatabind-19,ok
+v3new,JacksonDatabind-2,ok
+v3new,JacksonDatabind-20,no label: whole member
+v3new,JacksonDatabind-21,ok
+v3new,JacksonDatabind-23,no label: whole member
+v3new,JacksonDatabind-26,no label: whole member
+v3new,JacksonDatabind-29,ok
+v3new,JacksonDatabind-30,ok
+v3new,JacksonDatabind-32,ok
+v3new,JacksonDatabind-36,ok
+v3new,JacksonDatabind-39,ok
+v3new,JacksonDatabind-4,ok
+v3new,JacksonDatabind-40,ok
+v3new,JacksonDatabind-42,ok
+v3new,JacksonDatabind-44,ok
+v3new,JacksonDatabind-47,ok
+v3new,JacksonDatabind-48,ok
+v3new,JacksonDatabind-49,ok
+v3new,JacksonDatabind-5,ok
+v3new,JacksonDatabind-50,ok
+v3new,JacksonDatabind-51,ok
+v3new,JacksonDatabind-58,ok
+v3new,JacksonDatabind-59,ok
+v3new,JacksonDatabind-61,ok
+v3new,JacksonDatabind-62,ok
+v3new,JacksonDatabind-7,ok
+v3new,JacksonDatabind-72,no label: whole member
+v3new,JacksonDatabind-74,ok
+v3new,JacksonDatabind-77,ok
+v3new,JacksonDatabind-78,ok
+v3new,JacksonDatabind-80,ok
+v3new,JacksonDatabind-84,no label: whole member
+v3new,JacksonDatabind-86,no label: whole member
+v3new,JacksonDatabind-88,ok
+v3new,JacksonDatabind-92,ok
+v3new,JacksonDatabind-94,ok
+v3new,JacksonDatabind-99,ok
+v3new,JacksonXml-6,ok
+v3new,Jsoup-10,ok
+v3new,Jsoup-11,ok
+v3new,Jsoup-13,ok
+v3new,Jsoup-14,ok
+v3new,Jsoup-19,ok
+v3new,Jsoup-2,ok
+v3new,Jsoup-20,ok
+v3new,Jsoup-26,ok
+v3new,Jsoup-31,ok
+v3new,Jsoup-33,ok
+v3new,Jsoup-35,ok
+v3new,Jsoup-38,ok
+v3new,Jsoup-39,ok
+v3new,Jsoup-44,ok
+v3new,Jsoup-53,ok
+v3new,Jsoup-54,ok
+v3new,Jsoup-55,ok
+v3new,Jsoup-59,ok
+v3new,Jsoup-60,ok
+v3new,Jsoup-67,ok
+v3new,Jsoup-69,no label: whole member
+v3new,Jsoup-7,ok
+v3new,Jsoup-71,ok
+v3new,Jsoup-72,ok
+v3new,Jsoup-76,ok
+v3new,Jsoup-78,ok
+v3new,Jsoup-80,ok
+v3new,Jsoup-81,ok
+v3new,Jsoup-82,ok
+v3new,Jsoup-90,ok
+v3new,Jsoup-91,ok
+v3new,Jsoup-93,ok
