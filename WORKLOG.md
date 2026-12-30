@@ -483,6 +483,8 @@ checked against the manual labels of v1.2 (`results/omission_labels.txt`). Same 
 - Secondary set (training data contains other bugs of these projects): the same, and the direct classifier is beaten too (+0.163, Holm p 0.005); LFP-1 in F1 again not (p 0.13).
 - 70 bugs instead of the 71 announced: the test for whole members was extended to annotations before the registration, but the number in the text was the older one (JacksonDatabind-20).
 - Still outside: 11 bugs of V3-new and 1 of V2-fresh whose fix adds only whole members, one without inserted code, one without a failing test; all of BugsInPy's omission faults (no manual labels to check the rule on Python).
+- Post hoc (`om_posthoc.py`, `results/omission/posthoc.txt`), V3-new and the 70 omission bugs together, 225 bugs, uncorrected: LFP-R vs LFP-1 retrained F1 +0.072 (p 0.017), rank x0.72;
+  LFP-R-noname vs TriCoCo +0.116 (p 0.0007), vs FPCC +0.080 (p 0.066). A sign of a small gain, not a confirmation.
 
 ## 4. Running things
 
@@ -568,4 +570,5 @@ checked against the manual labels of v1.2 (`results/omission_labels.txt`). Same 
 | 2026-12-24 | Replication package extended with LFP-R and V3-new | `lfpx_repro.py` recomputes LFP-R, LFP-R-noname and the retrained LFP from the trace features: identical on all 155 bugs. The direct classifier is not shipped, only its per-bug results. Not published |
 | 2026-12-24 | All three archives rebuilt (1085 bugs) and tested in a new folder | `reproduce.sh quick` and `v3new`: identical results on V3-new. `fresh`, `v12`, `python` and `train` not repeated after this rebuild. Not published |
 | 2026-12-29 | Omission faults: label rule, bugs and seven hypotheses fixed before any run | Bugs excluded so far because the fix only adds code. Rule (executable lines next to the insertion, `om_labels.py`) agrees with the manual labels of v1.2: 113 bugs, common line 94 %, CC F1 0.90 mean / 1 median, same Ochiai rank 87 %. `paper/preregistration_omission.md`, `om_eval.py` |
-| 2026-12-29 | LFP-R evaluated once on omission faults | **five of seven hypotheses hold**; 3.23, `results/omission/`. Not yet in the paper |
+| 2026-12-29 | LFP-R evaluated once on omission faults | **five of seven hypotheses hold**; 3.23, `results/omission/` |
+| 2026-12-30 | Paper restructured around LFP-R; omission result added | LFP-R is the method, LFP its first version (Section 3.5); five research questions instead of seven, each over all sets; 11 tables instead of 15; all 34 primary hypotheses (26 hold) in Tables 5 and 9. Precision/recall, Top-3/5 and per-set tables moved out of the text (they are in `results/`). Values of Tables 4, 5, 8, 9 compared with the per-bug results: no mismatch. Word version, `make_docx.py` and replication package (table numbers, omission set) **not updated yet** |
