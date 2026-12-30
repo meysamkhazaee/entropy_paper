@@ -157,10 +157,10 @@ For a new bug, the model needs coverage, execution traces, test outcomes, names 
 The reach posterior is a distribution over fault hypotheses, each of which implies a set of CC tests. We predict the set $S$ with the highest expected F1:
 
 \begin{equation}
-S^{*} = \arg\max_{S} \sum_{e \in E} \pi(e)\, \frac{2\,|S \cap T_e|}{|S| + |T_e|},\label{eq:7}
+\hat{S} = \arg\max_{S} \sum_{e \in E} \pi(e)\, \frac{2\,|S \cap T_e|}{|S| + |T_e|},\label{eq:7}
 \end{equation}
 
-where the fraction is 1 if $S$ and $T_e$ are both empty. The search is limited to the prefixes of the tests ordered by $p(t)$. The size of $S^{*}$ adapts to the bug, and no constant is tuned. The empty set is a candidate, so the model can state that no passing test reaches the fault. A threshold on $p(t)$ can hardly do so: $\pi$ always sums to one, so tests that execute its top points always receive a high probability.
+where the fraction is 1 if $S$ and $T_e$ are both empty. The search is limited to the prefixes of the tests ordered by $p(t)$. The size of $\hat{S}$ adapts to the bug, and no constant is tuned. The empty set is a candidate, so the model can state that no passing test reaches the fault. A threshold on $p(t)$ can hardly do so: $\pi$ always sums to one, so tests that execute its top points always receive a high probability.
 
 \subsection{Features}\label{sec:3-4}
 

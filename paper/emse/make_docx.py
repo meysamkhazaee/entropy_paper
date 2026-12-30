@@ -46,7 +46,9 @@ b = b.replace(tikz, r"\includegraphics[width=0.95\textwidth]{fig1.png}")
 
 # numbers instead of automatic references
 b = re.sub(r"\\begin\{equation\}\s*(.*?)\\label\{eq:(\d)\}\s*\\end\{equation\}", r"\\[\1\\]\n\nEQNUM\2\n", b, flags=re.S)
-b = b.replace("|B|", r"\left| B \right|").replace(r"\mathrm{cov}", r"\text{cov}").replace(r"\mathrm{CC}", r"\text{CC}")
+for q in ("B", r"S \cap T_e", "S", "T_e"):
+    b = b.replace(f"|{q}|", rf"\left| {q} \right|")
+b = b.replace(r"\mathrm{cov}", r"\text{cov}").replace(r"\mathrm{CC}", r"\text{CC}")
 b = re.sub(r"\\(section|subsection)\{(.*)\}\\label\{([^}]*)\}", lambda m: rf"\{m[1]}{{{number(m[3])}~~{m[2]}}}", b)
 b = re.sub(r"\\caption\{(.*)\}\\label\{([^}]*)\}",
            lambda m: rf"\caption{{\textbf{{{'Fig.' if m[2][0] == 'f' else 'Table'} {number(m[2])}.}} {m[1]}}}", b)
@@ -64,7 +66,7 @@ def table(m):
 
 def plain(s):
     """simple math as text, so that it follows the size of the surrounding text"""
-    s = s.replace(r"$^{\dagger}$", r"\textsuperscript{†}").replace("$<$", "<").replace("$>$", ">").replace("$-$", "−").replace(r"\checkmark", "✓")
+    s = s.replace(r"$^{\dagger}$", r"\textsuperscript{†}").replace("$^{-}$", r"\textsuperscript{−}").replace("$<$", "<").replace("$>$", ">").replace("$-$", "−").replace(r"\checkmark", "✓")
     s = re.sub(r"\$p_\{\\mathrm\{Holm\}\}((?: *(?:\\le|<|=) *[\d.]+)?)\$",
                lambda m: r"\emph{p}\textsubscript{Holm}" + m[1].replace(r"\le", "≤"), s)
     s = re.sub(r"\$(p|\\lambda) *(=|\\le) *([\d.]+)\$", lambda m: f"\\emph{{{m[1].replace(chr(92) + 'lambda', 'λ')}}} {m[2].replace(chr(92) + 'le', '≤')} {m[3]}", s)
@@ -85,7 +87,8 @@ def lift(m):
 b = re.sub(r"\\begin\{table\}.*?\\end\{table\}", lift, b, flags=re.S)
 P = re.split(r"\n\s*\n", b)
 for n in sorted(T, key=int):                                   # each table follows the paragraph that mentions it first
-    i = next(i for i, q in enumerate(P) if re.search(rf"(?:Tables?|and)~{n}\b", q))
+    start = next(i for i, q in enumerate(P) if q.startswith("\\section{5~~")) if int(n) > 3 else 0      # result tables are announced in Section 4
+    i = next(i for i, q in enumerate(P) if i >= start and not q.startswith("\\begin{table}") and re.search(rf"(?:Tables?|and)~{n}\b", q))
     while i + 1 < len(P) and P[i + 1].startswith(("\\begin{table}", "\\[", "EQNUM")):
         i += 1
     P.insert(i + 1, T[n])
@@ -155,10 +158,9 @@ d = re.sub(r"<w:sectPr\b.*?</w:sectPr>|<w:sectPr ?/>", "", d, flags=re.S)
 d = d.replace("</w:body>", '<w:sectPr><w:footerReference w:type="default" r:id="rIdPageNo"/><w:pgSz w:w="11906" w:h="16838"/>'
               '<w:pgMar w:top="1440" w:right="1304" w:bottom="1440" w:left="1304" w:header="708" w:footer="708" w:gutter="0"/></w:sectPr></w:body>')
 WIDTH = 9298
-COLS = {1: (14, 9, 9, 13, 9, 9, 12, 10, 10), 2: (19, 57, 9, 15), 3: (11, 25, 9, 8, 20, 11, 16), 4: (32, 13, 13, 18, 12, 12),
-        5: (23, 10, 20, 9.5, 9, 19, 9.5), 6: (26, 10, 11, 10, 10, 12, 10, 11), 7: (34, 22, 22, 22), 8: (25, 16, 21.5, 16, 21.5), 9: (42, 28, 14, 16),
-        10: (24, 10, 12, 16, 14, 24), 11: (28, 12, 11, 17, 15, 21), 12: (32, 13, 27, 12, 9),
-        13: (33, 11, 10, 17, 14, 20), 14: (33, 12, 27, 12, 9), 15: (20, 8, 11, 16, 16, 11, 11)}
+COLS = {1: (14, 9, 9, 13, 9, 9, 12, 10, 10), 2: (18, 54, 7, 7, 7, 7), 3: (15, 25, 9, 8, 18, 10, 15), 4: (25, 15, 15.5, 15, 15, 15),
+        5: (28, 15, 12, 25, 10, 9), 6: (26, 10, 11, 10, 10, 12, 10, 11), 7: (34, 22, 22, 22), 8: (20, 17, 17, 17, 15, 15), 9: (28, 15, 12, 25, 10, 9),
+        10: (42, 28, 14, 16), 11: (9, 7, 6, 9.5, 7, 8, 6, 8, 9.5, 7, 8, 6, 9.5)}
 
 
 def fix_table(m):
@@ -203,7 +205,7 @@ def equation(m):
 
 
 d, k = re.subn(r"(<w:p>(?:(?!</w:p>).)*?<m:oMathPara>(?:(?!</w:p>).)*?</w:p>)\s*<w:p>(?:(?!</w:p>).)*?EQNUM(\d)(?:(?!</w:p>).)*?</w:p>", equation, d, flags=re.S)
-if k != 5 or "EQNUM" in d:
+if k != 7 or "EQNUM" in d:
     raise SystemExit(f"{k} equations numbered")
 
 

@@ -7,7 +7,7 @@ usage: om_labels.py check      agreement with the manual labels on v1.2 -> resul
 """
 from __future__ import annotations
 
-import json
+import os
 import re
 import sys
 from pathlib import Path
@@ -17,10 +17,10 @@ import pandas as pd
 
 import harness as H
 
-sys.path.insert(0, str(H.EP / "benchmarks_datasets/defects4j_instrumenter"))
+sys.path[:0] = [str(H.EP / d / "defects4j_instrumenter") for d in ("benchmarks_datasets", "tools")]      # repository, replication package
 from defects4j_efl_instrumenter import faultmap as FM, patch as PA          # noqa: E402
 
-FW = H.EP / "work/d4j_fix/framework/defects4j-3.0.1-0008a40ed495/framework/projects"
+FW = Path(os.environ.get("D4J_PROJECTS", H.EP / "work/d4j_fix/framework/defects4j-3.0.1-0008a40ed495/framework/projects"))
 MEMBER = re.compile(r"^\s*(?:@\w+[^;{]*\s+)*(?:(?:public|protected|private|static|abstract|synchronized|native|transient|volatile)\s+)+[^=;]*[({=;]"
                     r"|^\s*(?:final\s+)?(?:void|boolean|int|long|double|float|char|byte|short|[A-Z][\w.<>\[\], ?]*)\s+\w+\s*\([^;]*\)\s*(?:throws [\w., ]+)?\{?\s*$"
                     r"|^\s*@\w+|^\s*(?:\w+\s+)*(?:class|interface|enum)\s+\w+")

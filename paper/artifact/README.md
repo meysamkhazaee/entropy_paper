@@ -25,10 +25,11 @@ With the other two archives:
     ./reproduce.sh v12                     # LFP on V1-test
     ./reproduce.sh python                  # LFP on BugsInPy
     ./reproduce.sh v3new                   # LFP-R on V3-new
+    ./reproduce.sh omission                # LFP-R on V3-omission and V2-omission
     ./reproduce.sh train                   # learn LFP again on the Dev bugs
 
-`v3new` also needs a checkout of Defects4J 3.0.1, because the stack traces of the failing tests are read from its `trigger_tests` files:
-set `D4J_PROJECTS` to its `framework/projects` folder. It recomputes LFP-R, LFP-R-noname and the retrained LFP; the direct classifier is
+`v3new` and `omission` also need a checkout of Defects4J 3.0.1, because the stack traces of the failing tests are read from its `trigger_tests` files:
+set `D4J_PROJECTS` to its `framework/projects` folder. They recompute LFP-R, LFP-R-noname and the retrained LFP; the direct classifier is
 not shipped, only its per-bug results (`lfpx_base.py` and `lfpx_freeze.py` train it).
 
 Each of these compares its output with the shipped results and prints `OK` or `DIFFERENT`. On a desktop computer (Linux,
@@ -39,14 +40,15 @@ about 11 GB to `work/method/lfp/`; these are Python pickles made by your own run
 
 | Paper | Files in `experiments/method/results/` | Script in `experiments/method/` |
 |---|---|---|
-| Tables 4-6, 8, V1-test | `lfp_test_v12/` | `lfp_test_eval.py test` |
-| Tables 4, 5, 8, V2-fresh | `lfp_fresh/`, `lfp_fresh_sota/` | `lfp_eval.py`, `lfp_primary.py` |
-| Tables 11, 12, BugsInPy | `lfp_bugsinpy/`, `lfp_bugsinpy_sota/`, `lfp_bugsinpy_stats.txt`, `bugsinpy_excluded.csv` | `lfp_bugsinpy.py`, `lfp_eval.py`, `lfp_bugsinpy_stats.py` |
-| Tables 13-15, V3-new | `lfpx_v3new/`, `v3new_excluded.csv` | `lfpx_eval.py`, `lfpx_v3new_posthoc.py`, `lfpx_repro.py` |
+| Tables 4-6, 8, 9, V1-test | `lfp_test_v12/` | `lfp_test_eval.py test` |
+| Tables 4, 5, 8, 9, V2-fresh | `lfp_fresh/`, `lfp_fresh_sota/` | `lfp_eval.py`, `lfp_primary.py` |
+| Tables 4, 5, 8, 9, BugsInPy | `lfp_bugsinpy/`, `lfp_bugsinpy_sota/`, `lfp_bugsinpy_stats.txt`, `bugsinpy_excluded.csv` | `lfp_bugsinpy.py`, `lfp_eval.py`, `lfp_bugsinpy_stats.py` |
+| Tables 4, 5, 8, 9, 11, V3-new | `lfpx_v3new/`, `v3new_excluded.csv` | `lfpx_eval.py`, `lfpx_v3new_posthoc.py`, `lfpx_repro.py` |
+| Tables 4, 5, 8, 9, 11, V3-omission; V2-omission | `omission/` (`labels.json`: faulty points), `omission_labels.txt` (check of the label rule) | `om_labels.py`, `om_eval.py`, `om_posthoc.py`, `om_repro.py` |
 | Development of LFP-R | `lfpx_lopo.txt` | `lfpx_dev2.py`, `lfpx_lopo.py`, `lfpx_freeze.py` |
 | Table 7 | `lfp_dev_protocol_ab.txt`, `lfp_dev_protocol_core.txt` | `lfp_protocol.py` |
-| Table 9 | `lfp_fresh_rq3_frozen/` | `lfp_rq3_fresh.py`, `lfp_rq3_post.py` |
-| Table 10 | `lfp_fresh_rq5/` | `lfp_rq5.py` |
+| Table 10 | `lfp_fresh_rq3_frozen/` | `lfp_rq3_fresh.py`, `lfp_rq3_post.py` |
+| Table 11, V2-fresh | `lfp_fresh_rq5/` | `lfp_rq5.py` |
 | Learned formula combinations | `lfp_fresh_learned_frozen/`, `lfp_dev_learned.txt` | `lfp_learned_fresh.py` |
 | Generative posteriors | `lfp_fresh_bayes_frozen/`, `lfp_dev_bayes.txt` | `lfp_bayes_fresh.py` |
 | Public coverage | `uw/` | `uw_build.py`, `uw_eval.py` |
@@ -54,9 +56,11 @@ about 11 GB to `work/method/lfp/`; these are Python pickles made by your own run
 | Bugs with CC tests only | `lfp_withcc.txt` | `lfp_withcc.py` |
 | Attempts that failed | `lfp2_cv_LFP.txt`, `lfp_cal_cv.txt`, `lfp_dev_ef1.txt` | `lfp2.py`, `lfp_cal.py`, `lfp_ef1.py` |
 
+- Names in the result files: `LFP-1, 16 Dec` is LFP in the paper (dated by its freeze), `LFP-1, retrained` is "LFP, retrained", `FPCC-F1` is FPCC, `fresh` in
+  `omission/` is V2-omission and `v3new` there is V3-omission.
 - `experiments/method/lfp.py` holds the features and the model, `lfp_frozen.json` the frozen weights and thresholds;
   `lfpx.py`, `lfpx_data.py` and `lfpx_frozen.json` hold the same for LFP-R.
-- `paper/preregistration.md`, `paper/preregistration_fresh.md`, `paper/preregistration_bugsinpy.md` and `paper/preregistration_v3new.md` hold the hypotheses and their addenda. `PROVENANCE.txt` lists the
+- `paper/preregistration.md`, `paper/preregistration_fresh.md`, `paper/preregistration_bugsinpy.md`, `paper/preregistration_v3new.md` and `paper/preregistration_omission.md` hold the hypotheses and their addenda. `PROVENANCE.txt` lists the
   commits that changed them, with dates. The protocol is self-imposed and was not registered with a third party.
 - `EXPERIMENT_LOG.md` describes all experiments on CC detection and localization, including the failed ones.
 - `tools/defects4j_instrumenter/` records the Java traces, `experiments/bugsinpy/` the Python traces (Docker is needed).
@@ -79,7 +83,7 @@ describes the format and `lfp_order.py` reads it. The instrumenter records such 
 
 ## What is not included
 
-- The manual labels of omission faults of Pearson et al. (ICSE 2017) carry no licence. To run the instrumenter on v1.2 bugs, build
+- The manual labels of omission faults of Pearson et al. (ICSE 2017) carry no licence. The check of our label rule (`om_labels.py check`) uses the points derived from them. To run the instrumenter on v1.2 bugs, build
   `labels/fld.tsv` from https://bitbucket.org/rjust/fault-localization-data as described in its `PROVENANCE.txt`. The data archive already
   contains the resulting faulty points.
 - The public GZoltar coverage used in Section 5.1: https://fault-localization.cs.washington.edu. `uw_build.py` converts it.
